@@ -13,7 +13,9 @@ import {
   serializeCircuit,
   deserializeCircuit,
 } from "./engine.js";
-import { LEVELS, starsFor } from "./levels.js";
+import { LEVELS, starsFor, unlockedAfterSolve } from "./levels.js";
+import { buildParSolution, terminalYs } from "./solutions.js";
+import { buildReductionSteps } from "./reduce.js";
 import { LEVELS_CLOCKED } from "./clocked-levels.js";
 import { simulateClocked, evaluateClocked } from "./clocked.js";
 import { loadSave, persistSave } from "./store.js";
@@ -97,8 +99,15 @@ const state = {
   spawnOffset: 0,
   clockTick: 0,
   clockTraces: null,
+  viewingPar: false,
+  savedUserSnapshot: null,
+  reduceOpen: false,
+  reduceSteps: [],
+  reduceIdx: 0,
+  quickstartDismissed: false,
 };
 let clockTimer = null;
+let suppressPalClick = 0;
 
 const PIN_GEOM = {
   out: { dx: NODE_W, dy: null }, // dy = h/2 computed
@@ -129,8 +138,17 @@ function currentLevel() {
   return LEVELS[state.levelIndex];
 }
 
+function clearPostSolveView() {
+  state.viewingPar = false;
+  state.savedUserSnapshot = null;
+  state.reduceOpen = false;
+  state.reduceSteps = [];
+  state.reduceIdx = 0;
+}
+
 function loadLevel(index) {
   stopClock();
+  clearPostSolveView();
   state.levelIndex = Math.max(0, Math.min(LEVELS.length - 1, index));
   state.mode = "challenge";
   state.selected = null;
@@ -141,13 +159,15 @@ function loadLevel(index) {
   state.inputIds = [];
   state.outputIds = [];
   state.inputStates = {};
+  const inYs = terminalYs(level.inputs.length);
   level.inputs.forEach((name, i) => {
-    const n = addNode(c, "INPUT", 30, 50 + i * 100, { locked: true, name });
+    const n = addNode(c, "INPUT", 30, inYs[i], { locked: true, name });
     state.inputIds.push(n.id);
     state.inputStates[n.id] = 0;
   });
+  const outYs = terminalYs(level.outputs.length);
   level.outputs.forEach((name, i) => {
-    const n = addNode(c, "OUTPUT", W - NODE_W - 30, 50 + i * 100, { locked: true, name });
+    const n = addNode(c, "OUTPUT", W - NODE_W - 30, outYs[i], { locked: true, name });
     state.outputIds.push(n.id);
   });
   // Debug-ward prefill: pre-placed (possibly buggy) gates + wires.
@@ -188,6 +208,7 @@ function clockTicks() {
 
 function loadClocked(index) {
   stopClock();
+  clearPostSolveView();
   state.levelIndex = Math.max(0, Math.min(LEVELS_CLOCKED.length - 1, index));
   state.mode = "clocked";
   state.selected = null;
@@ -234,6 +255,7 @@ function loadSandbox() {
   save.mode = "sandbox";
   persistSave(save);
   stopClock();
+  clearPostSolveView();
   if (save.sandboxBench === "cmos") { cmos().enterPlayground(); return; }
   if (save.sandboxBench === "analog") { analog().enterPlayground(); return; }
   if (save.sandboxBench === "clocked") {
@@ -313,8 +335,8 @@ function renderPalette() {
   el.innerHTML = "";
   $("#palette-label").textContent = state.mode === "sandbox" ? "Parts (all unlocked)" : "Parts (this level's budget)";
   $("#palette-hint").textContent = inClockedBench()
-    ? "IN/CLK/OUT terminals are pre-placed — wire them up. Click a CLOCK to change its period."
-    : "INPUT/OUTPUT terminals are pre-placed on the left/right — wire them up. Clip a free PROBE onto any output to watch it live.";
+    ? "IN/CLK/OUT terminals are pre-placed — drag or click parts, then wire pins. Click a CLOCK to change its period."
+    : "Drag a part onto the bench (or click to add). Wire right outputs to left inputs. Free PROBE gives a big LED watchpoint.";
   $("#expr-toggle").style.display = "";
   for (const type of paletteEntries()) {
     const btn = document.createElement("button");
@@ -340,23 +362,102 @@ function renderPalette() {
       ? `${type} isn't part of this level`
       : remaining <= 0
         ? "Budget exhausted"
-        : `Add ${type}`;
+        : type === "PROBE"
+          ? "Drag or click to add a free PROBE — oversized LED watchpoint (fan-out is free, doesn't count against par)"
+          : `Drag onto bench or click to add ${type}`;
     btn.setAttribute("aria-label", `Add ${type} gate`);
-    btn.addEventListener("click", () => addGate(type));
+    btn.addEventListener("pointerdown", (e) => {
+      if (btn.disabled || (e.pointerType === "mouse" && e.button !== 0)) return;
+      startPaletteDrag(e, type, def);
+    });
+    btn.addEventListener("click", () => {
+      if (Date.now() - suppressPalClick < 400) return;
+      addGate(type);
+    });
     el.appendChild(btn);
   }
 }
 
-function addGate(type) {
+function startPaletteDrag(e, type, def) {
+  const startX = e.clientX;
+  const startY = e.clientY;
+  let dragging = false;
+  let ghost = null;
+  const canvas = $("#canvas");
+
+  const cleanup = () => {
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("pointercancel", onCancel);
+    if (ghost) ghost.remove();
+    ghost = null;
+    canvas?.classList.remove("drop-active");
+  };
+
+  const onMove = (ev) => {
+    const dist = Math.hypot(ev.clientX - startX, ev.clientY - startY);
+    if (!dragging && dist >= 8) {
+      dragging = true;
+      ghost = document.createElement("div");
+      ghost.className = "pal-drag-ghost";
+      ghost.innerHTML = `<span class="pal-sym">${def.symbol}</span><span>${type}</span>`;
+      document.body.appendChild(ghost);
+      canvas?.classList.add("drop-active");
+    }
+    if (dragging && ghost) {
+      ghost.style.left = `${ev.clientX}px`;
+      ghost.style.top = `${ev.clientY}px`;
+    }
+  };
+
+  const onUp = (ev) => {
+    const wasDragging = dragging;
+    cleanup();
+    if (!wasDragging) return;
+    suppressPalClick = Date.now();
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (
+      ev.clientX >= rect.left &&
+      ev.clientX <= rect.right &&
+      ev.clientY >= rect.top &&
+      ev.clientY <= rect.bottom
+    ) {
+      const scale = canvasScale();
+      const h = nodeHeight({ type });
+      const x = Math.round(Math.min(W - NODE_W, Math.max(0, (ev.clientX - rect.left) / scale - NODE_W / 2)));
+      const y = Math.round(Math.min(H - h, Math.max(0, (ev.clientY - rect.top) / scale - h / 2)));
+      addGate(type, x, y);
+    } else {
+      setStatus("Drop inside the bench to place a gate.");
+    }
+  };
+
+  const onCancel = () => cleanup();
+
+  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onCancel);
+}
+
+function addGate(type, dropX = null, dropY = null) {
+  if (state.viewingPar) {
+    state.viewingPar = false;
+    state.savedUserSnapshot = null;
+  }
   if ((state.mode === "challenge" || state.mode === "clocked") && type !== "PROBE") {
     const budget = (state.mode === "clocked" ? clockedLevel().allowed : currentLevel().allowed)[type] ?? 0;
     if (usedCount(type) >= budget) return;
   }
-  const gx = state.spawnOffset % 5, gy = Math.floor(state.spawnOffset / 5) % 3;
-  state.spawnOffset++;
-  const n = addNode(state.circuit, type,
-    Math.min(W - NODE_W - 10, 200 + gx * 140),
-    Math.min(H - 78, 110 + gy * 130));
+  let x = dropX;
+  let y = dropY;
+  if (x === null || y === null) {
+    const gx = state.spawnOffset % 5, gy = Math.floor(state.spawnOffset / 5) % 3;
+    state.spawnOffset++;
+    x = Math.min(W - NODE_W - 10, 200 + gx * 140);
+    y = Math.min(H - 78, 110 + gy * 130);
+  }
+  const n = addNode(state.circuit, type, x, y);
   if (type === "INPUT") {
     state.inputStates[n.id] = 0;
     if (state.mode === "sandbox") state.inputIds.push(n.id);
@@ -368,13 +469,30 @@ function addGate(type) {
 
 // ---------- Nodes & wires rendering ----------
 
+function pinOutVal(node, outPin = 0) {
+  let v = liveSim ? liveSim.nodeOutputs[node.id] ?? 0 : 0;
+  if (outPin === 1 && (node.type === "DFF" || node.type === "TFF")) v = v ? 0 : 1;
+  return v ? 1 : 0;
+}
+
+function currentHighlightSet() {
+  if (!state.reduceOpen || state.viewingPar) return null;
+  const step = state.reduceSteps[state.reduceIdx];
+  if (!step?.highlightNodeIds?.length) return null;
+  return new Set(step.highlightNodeIds);
+}
+
 function renderNodes() {
   const layer = $("#nodes");
   layer.innerHTML = "";
+  const hlSet = currentHighlightSet();
   for (const node of Object.values(state.circuit.nodes)) {
     const h = nodeHeight(node);
     const div = document.createElement("div");
-    div.className = `node type-${node.type}${state.selected?.kind === "node" && state.selected.id === node.id ? " selected" : ""}`;
+    div.className =
+      `node type-${node.type}` +
+      (state.selected?.kind === "node" && state.selected.id === node.id ? " selected" : "") +
+      (hlSet?.has(node.id) ? " reduce-hl" : "");
     div.style.left = `${node.x}px`;
     div.style.top = `${node.y}px`;
     div.style.height = `${h}px`;
@@ -424,15 +542,17 @@ function renderNodes() {
       const oy = nOut <= 1
         ? Math.round(h / 2)
         : Math.round((h * (o + 1)) / (nOut + 1));
+      const outV = pinOutVal(node, o);
       const p = document.createElement("button");
       p.className =
-        "pin out" +
+        `pin out v${outV}` +
         (state.pendingWire?.from === node.id && (state.pendingWire?.fromPin ?? 0) === o ? " pending" : "") +
         (state.pendingWire?.to ? " compat" : "");
+      p.textContent = String(outV);
       p.dataset.node = node.id;
       p.dataset.kind = "out";
       p.dataset.pin = String(o);
-      p.setAttribute("aria-label", `Output ${o} of ${node.name ?? node.id}. Activate to start or finish a wire.`);
+      p.setAttribute("aria-label", `Output ${o} of ${node.name ?? node.id}, value ${outV}. Activate to start or finish a wire.`);
       p.style.top = `${oy - PIN_R}px`;
       p.style.left = `${NODE_W - PIN_R}px`;
       p.addEventListener("pointerdown", (e) => {
@@ -449,9 +569,10 @@ function renderNodes() {
     }
     for (let i = 0; i < def.inputs; i++) {
       const g = PIN_GEOM.in(h, def.inputs, i);
+      const inV = liveSim?.pinValues?.[`${node.id}:${i}`] ? 1 : 0;
       const p = document.createElement("button");
       p.className =
-        "pin in" +
+        `pin in${inV ? " v1" : ""}` +
         (state.pendingWire?.to === node.id && state.pendingWire?.toPin === i
           ? " pending"
           : "") +
@@ -489,10 +610,6 @@ function renderNodes() {
     }
 
     // drag body + toggle for INPUT
-    div.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".pin") || e.target.closest(".node-del")) return;
-      startDrag(e, node.id);
-    });
     div.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".pin") || e.target.closest(".node-del")) return;
       bodyDownId = node.id;
@@ -534,6 +651,7 @@ const pinEventStamp = { key: null, t: 0 };
 // started on a pin that re-rendered away); require one for body clicks so
 // stray taps can't toggle inputs or cycle clocks.
 let bodyDownId = null;
+let canvasBgDown = false;
 
 function wirePathD(a, b) {
   const dx = Math.max(30, Math.abs(b.x - a.x) / 2);
@@ -544,6 +662,28 @@ function renderWires() {
   const svg = $("#wires");
   // clear
   while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  // Track connected output pins so unconnected outputs show a live green/grey stub wire
+  const connectedOut = new Set();
+  for (const wire of Object.values(state.circuit.wires)) {
+    connectedOut.add(`${wire.from}:${wire.fromPin ?? 0}`);
+  }
+  for (const node of Object.values(state.circuit.nodes)) {
+    const nOut = GATE_DEFS[node.type]?.outputs ?? 0;
+    for (let o = 0; o < nOut; o++) {
+      if (connectedOut.has(`${node.id}:${o}`)) continue;
+      if (state.pendingWire?.from === node.id && (state.pendingWire?.fromPin ?? 0) === o) continue;
+      const a = pinXY(node, "out", o);
+      const v = pinOutVal(node, o);
+      const stub = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      stub.setAttribute("d", `M ${a.x} ${a.y} L ${Math.min(W - 4, a.x + 26)} ${a.y}`);
+      stub.setAttribute("class", `wire-stub v${v}`);
+      stub.dataset.node = node.id;
+      stub.dataset.pin = String(o);
+      svg.appendChild(stub);
+    }
+  }
+
   for (const wire of Object.values(state.circuit.wires)) {
     const from = state.circuit.nodes[wire.from];
     const to = state.circuit.nodes[wire.to];
@@ -552,8 +692,7 @@ function renderWires() {
     const b = pinXY(to, "in", wire.toPin);
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("d", wirePathD(a, b));
-    let v = liveSim ? liveSim.nodeOutputs[wire.from] ?? 0 : 0;
-    if (wire.fromPin === 1 && (from.type === "DFF" || from.type === "TFF")) v = v ? 0 : 1;
+    const v = pinOutVal(from, wire.fromPin);
     path.setAttribute("class", `wire v${v}` + (state.selected?.kind === "wire" && state.selected.id === wire.id ? " selected" : ""));
     path.dataset.id = wire.id;
     const selectWire = (e) => {
@@ -589,6 +728,10 @@ function renderWires() {
       }
       badge.addEventListener("click", (e) => {
         e.stopPropagation();
+        if (state.viewingPar) {
+          state.viewingPar = false;
+          state.savedUserSnapshot = null;
+        }
         removeWire(state.circuit, wire.id);
         state.selected = null;
         setStatus("Wire removed.");
@@ -603,7 +746,7 @@ function renderWires() {
     if (state.pendingWire.from) {
       const from = state.circuit.nodes[state.pendingWire.from];
       if (from) {
-        const a = pinXY(from, "out", 0);
+        const a = pinXY(from, "out", state.pendingWire.fromPin ?? 0);
         ghost.setAttribute(
           "d",
           `M ${a.x} ${a.y} C ${a.x + 40} ${a.y}, ${a.x + 60} ${a.y + 30}, ${a.x + 80} ${a.y + 30}`
@@ -745,6 +888,10 @@ function onInputPin(nodeId, pin) {
 }
 
 function completeWire(fromId, toId, toPin, fromPin = 0) {
+  if (state.viewingPar) {
+    state.viewingPar = false;
+    state.savedUserSnapshot = null;
+  }
   // Replace existing feed if occupied (friendlier than error)
   const res = setInputWire(state.circuit, fromId, toId, toPin, fromPin);
   if (!res.ok) {
@@ -770,6 +917,10 @@ function deleteNode(nodeId) {
     setStatus("That terminal is locked.");
     return;
   }
+  if (state.viewingPar) {
+    state.viewingPar = false;
+    state.savedUserSnapshot = null;
+  }
   removeNode(state.circuit, nodeId);
   delete state.inputStates[nodeId];
   state.inputIds = state.inputIds.filter((id) => id !== nodeId);
@@ -782,6 +933,10 @@ function deleteNode(nodeId) {
 function deleteSelected() {
   if (!state.selected) return;
   if (state.selected.kind === "wire") {
+    if (state.viewingPar) {
+      state.viewingPar = false;
+      state.savedUserSnapshot = null;
+    }
     removeWire(state.circuit, state.selected.id);
     state.selected = null;
     afterMutation();
@@ -865,6 +1020,10 @@ function renderSpec() {
   $("#trace-view").hidden = !inClockedBench();
   if (inClockedBench()) $("#expr-toggle").style.display = "none";
   if (isClocked) {
+    $("#quickstart").hidden = true;
+    $("#par-banner").hidden = true;
+    $("#post-solve").hidden = true;
+    setCheckReady(false);
     const level = clockedLevel();
     $("#level-name").textContent = `K${state.levelIndex + 1}. ${level.name}`;
     $("#level-brief").textContent = level.briefing;
@@ -882,9 +1041,16 @@ function renderSpec() {
       .map(([t, n]) => `${t}×${n}`)
       .join(" · ");
     $("#level-budget").textContent = `Budget: ${budget} · Par: ${level.par} gates · Gates used: ${countGates(state.circuit)}`;
+    $("#quickstart").hidden = state.quickstartDismissed || state.levelIndex > 2 || !!save.stars[level.id];
+    $("#par-banner").hidden = !state.viewingPar;
     renderSegDisplay();
     renderTruthTable();
+    renderPostSolve();
   } else {
+    $("#quickstart").hidden = true;
+    $("#par-banner").hidden = true;
+    $("#post-solve").hidden = true;
+    setCheckReady(false);
     if (inClockedBench()) {
       $("#sandbox-info").textContent = `Parts: ${countGates(state.circuit)} · Wires: ${Object.keys(state.circuit.wires).length}${
         liveSim?.status && liveSim.status !== "STABLE" ? ` · ⚠ ${liveSim.status}` : ""
@@ -897,6 +1063,164 @@ function renderSpec() {
     }
   }
   renderExprView();
+}
+
+function setCheckReady(ready) {
+  for (const sel of ["#check-btn", "#bench-check-btn"]) {
+    const btn = $(sel);
+    if (!btn) continue;
+    btn.classList.toggle("ready", ready);
+    btn.textContent = ready ? "✓ Check solution" : "Check solution";
+  }
+}
+
+function refreshReductionSteps() {
+  const level = currentLevel();
+  const src = state.viewingPar && state.savedUserSnapshot
+    ? {
+        circuit: deserializeCircuit(state.savedUserSnapshot.circuit),
+        inputIds: state.savedUserSnapshot.inputIds,
+        outputIds: state.savedUserSnapshot.outputIds,
+      }
+    : {
+        circuit: state.circuit,
+        inputIds: state.inputIds,
+        outputIds: state.outputIds,
+      };
+  state.reduceSteps = buildReductionSteps(level, src.circuit, src.inputIds, src.outputIds);
+  state.reduceIdx = Math.max(0, Math.min(state.reduceSteps.length - 1, state.reduceIdx));
+}
+
+function enterParPreview() {
+  if (state.mode !== "challenge" || state.viewingPar) return;
+  const level = currentLevel();
+  state.savedUserSnapshot = {
+    circuit: serializeCircuit(state.circuit),
+    inputIds: [...state.inputIds],
+    outputIds: [...state.outputIds],
+    inputStates: { ...state.inputStates },
+  };
+  const oldVals = state.inputIds.map((id) => state.inputStates[id] ?? 0);
+  const sol = buildParSolution(level);
+  state.circuit = sol.circuit;
+  state.inputIds = sol.inputIds;
+  state.outputIds = sol.outputIds;
+  state.inputStates = {};
+  sol.inputIds.forEach((id, i) => {
+    state.inputStates[id] = oldVals[i] ?? 0;
+  });
+  state.selected = null;
+  state.pendingWire = null;
+  state.viewingPar = true;
+  setStatus(`Previewing par solution (${countGates(state.circuit)} gates). Click inputs to test live.`);
+  afterMutation({ structural: false });
+}
+
+function restoreUserCircuit() {
+  if (!state.viewingPar || !state.savedUserSnapshot) return;
+  const snap = state.savedUserSnapshot;
+  state.circuit = deserializeCircuit(snap.circuit);
+  state.inputIds = [...snap.inputIds];
+  state.outputIds = [...snap.outputIds];
+  state.inputStates = { ...snap.inputStates };
+  state.viewingPar = false;
+  state.savedUserSnapshot = null;
+  state.selected = null;
+  state.pendingWire = null;
+  setStatus("Restored your circuit.");
+  afterMutation({ structural: false });
+}
+
+function renderPostSolve() {
+  const box = $("#post-solve");
+  if (!box) return;
+  if (state.mode !== "challenge") {
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+  const level = currentLevel();
+  const solved = (save.stars[level.id] ?? 0) > 0;
+  if (!solved) {
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+  box.hidden = false;
+  box.innerHTML = "";
+  const actions = document.createElement("div");
+  actions.className = "post-solve-actions";
+
+  const parBtn = document.createElement("button");
+  parBtn.className = "btn" + (state.viewingPar ? " active" : "");
+  parBtn.id = "par-toggle-btn";
+  parBtn.textContent = state.viewingPar ? "Back to my circuit" : `Preview par solution (${level.par})`;
+  parBtn.addEventListener("click", () => {
+    if (state.viewingPar) restoreUserCircuit();
+    else enterParPreview();
+  });
+  actions.appendChild(parBtn);
+
+  const redBtn = document.createElement("button");
+  redBtn.className = "btn" + (state.reduceOpen ? " active" : "");
+  redBtn.id = "reduce-toggle-btn";
+  redBtn.textContent = state.reduceOpen ? "Hide steps" : "How to simplify";
+  redBtn.addEventListener("click", () => {
+    state.reduceOpen = !state.reduceOpen;
+    if (state.reduceOpen) {
+      state.reduceIdx = 0;
+      refreshReductionSteps();
+    }
+    renderNodes();
+    renderPostSolve();
+  });
+  actions.appendChild(redBtn);
+  box.appendChild(actions);
+
+  if (state.reduceOpen) {
+    refreshReductionSteps();
+    const step = state.reduceSteps[state.reduceIdx];
+    if (step) {
+      const card = document.createElement("div");
+      card.className = "reduce-card";
+      card.innerHTML =
+        `<div class="reduce-head"><span>Step ${state.reduceIdx + 1} of ${state.reduceSteps.length}</span></div>` +
+        `<div class="reduce-title">${step.title}</div>` +
+        `<p class="reduce-body">${step.body}</p>` +
+        (step.formula ? `<code class="reduce-formula">${step.formula}</code>` : "");
+      const nav = document.createElement("div");
+      nav.className = "reduce-nav";
+      const prev = document.createElement("button");
+      prev.className = "btn";
+      prev.textContent = "← Prev";
+      prev.disabled = state.reduceIdx <= 0;
+      prev.addEventListener("click", () => {
+        state.reduceIdx = Math.max(0, state.reduceIdx - 1);
+        renderNodes();
+        renderPostSolve();
+      });
+      const next = document.createElement("button");
+      next.className = "btn";
+      next.textContent = "Next →";
+      next.disabled = state.reduceIdx >= state.reduceSteps.length - 1;
+      next.addEventListener("click", () => {
+        state.reduceIdx = Math.min(state.reduceSteps.length - 1, state.reduceIdx + 1);
+        renderNodes();
+        renderPostSolve();
+      });
+      nav.appendChild(prev);
+      nav.appendChild(next);
+      if (step.isFinalPar && !state.viewingPar) {
+        const showBtn = document.createElement("button");
+        showBtn.className = "btn primary";
+        showBtn.textContent = "Preview par solution";
+        showBtn.addEventListener("click", enterParPreview);
+        nav.appendChild(showBtn);
+      }
+      card.appendChild(nav);
+      box.appendChild(card);
+    }
+  }
 }
 
 /** Live 7-seg display for seg levels: digit from wxyz toggles, target outlined. */
@@ -974,6 +1298,7 @@ function renderTruthTable() {
 
   const cur = currentInputVector().join("");
   const resByKey = new Map((state.lastResults ?? []).map((r) => [r.in.join(""), r]));
+  let allLiveMatch = true;
   for (const t of level.tests) {
     const tr = document.createElement("tr");
     if (t.in.join("") === cur) tr.className = "current-row";
@@ -993,6 +1318,11 @@ function renderTruthTable() {
       Object.fromEntries(state.inputIds.map((id, i) => [id, t.in[i]]))
     );
     const actual = state.outputIds.map((id) => sim.nodeOutputs[id] ?? 0);
+    const rowOk =
+      sim.status === "STABLE" &&
+      actual.length === t.out.length &&
+      actual.every((v, i) => v === (t.out[i] ? 1 : 0));
+    if (!rowOk) allLiveMatch = false;
     const td = document.createElement("td");
     td.textContent = sim.status === "UNSTABLE" ? "loop" : actual.join(" ");
     td.className = "live-cell";
@@ -1006,11 +1336,15 @@ function renderTruthTable() {
     }
     table.appendChild(tr);
   }
+  const readyToCheck = allLiveMatch && liveSim?.status === "STABLE" && !state.viewingPar;
+  setCheckReady(readyToCheck);
   const res = $("#check-results");
   if (liveSim?.status === "UNSTABLE") {
     res.innerHTML = `<span class="warn">⚠ Feedback loop detected — combinational circuits can't loop back. Remove the cycle.</span>`;
   } else if (!state.lastResults) {
-    res.innerHTML = `<span class="muted">Press “Check solution” to run all ${level.tests.length} cases.</span>`;
+    res.innerHTML = readyToCheck
+      ? `<span class="pass">All ${level.tests.length} rows match! Press “Check solution” to score & unlock next levels.</span>`
+      : `<span class="muted">Press “Check solution” to run all ${level.tests.length} cases.</span>`;
   }
   renderKmapHint();
 }
@@ -1187,6 +1521,10 @@ function renderTickColumn() {
 
 function checkSolution() {
   if (state.mode === "clocked") return checkClocked();
+  if (state.viewingPar) {
+    setStatus("Previewing par solution — click 'Back to my circuit' to score your own build.");
+    return;
+  }
   const level = currentLevel();
   const { passed, results, unstable } = evaluateLevel(
     state.circuit,
@@ -1201,10 +1539,10 @@ function checkSolution() {
   if (passed) {
     const stars = starsFor(level, gates);
     res.innerHTML = `<span class="pass">✓ Solved! ${"★".repeat(stars)}${"☆".repeat(3 - stars)} (${gates} gates, par ${level.par})</span>`;
-    // persist progress
+    // persist progress (flat unlock: 1-by-1 for basics, +3 ahead from OR onward)
     const prev = save.stars[level.id] ?? 0;
     save.stars[level.id] = Math.max(prev, stars);
-    save.unlocked = Math.max(save.unlocked, Math.min(LEVELS.length, state.levelIndex + 2));
+    save.unlocked = unlockedAfterSolve(state.levelIndex, save.unlocked, LEVELS.length);
     persistSave(save);
     renderLevels();
     setStatus(`Level solved with ${stars} stars.`);
@@ -1223,7 +1561,9 @@ function checkSolution() {
     res.innerHTML = `<span class="fail">✗ Not yet — ${msg}</span>`;
     setStatus("Check failed. See highlighted rows.");
   }
+  $("#quickstart").hidden = state.quickstartDismissed || state.levelIndex > 2 || !!save.stars[level.id];
   renderTruthTable();
+  renderPostSolve();
   renderPalette();
 }
 
@@ -1276,6 +1616,14 @@ function syncTabs() {
   $("#mode-cmos").classList.toggle("active", state.mode === "cmos");
   $("#mode-analog").classList.toggle("active", state.mode === "analog");
   $("#mode-clocked").classList.toggle("active", state.mode === "clocked");
+  const benchCheck = $("#bench-check-btn");
+  if (benchCheck) benchCheck.hidden = state.mode === "sandbox";
+  if (state.mode !== "challenge") {
+    $("#quickstart").hidden = true;
+    $("#par-banner").hidden = true;
+    $("#post-solve").hidden = true;
+    setCheckReady(false);
+  }
 }
 
 function renderLevels() {
@@ -1355,6 +1703,12 @@ function bindGlobal() {
     return what === "check" ? checkSolution() : deleteSelected();
   };
   $("#check-btn").addEventListener("click", () => benchCall("check"));
+  $("#bench-check-btn").addEventListener("click", () => benchCall("check"));
+  $("#quickstart-close").addEventListener("click", () => {
+    state.quickstartDismissed = true;
+    $("#quickstart").hidden = true;
+  });
+  $("#par-restore-btn").addEventListener("click", restoreUserCircuit);
   $("#delete-btn").addEventListener("click", () => benchCall("del"));
   $("#expr-toggle").addEventListener("click", () => {
     if (activeBench() !== "gates") return; // expressions are a gates-mode aid
@@ -1366,6 +1720,7 @@ function bindGlobal() {
     if (b === "cmos") { cmos().onReset(); return; }
     if (b === "analog") { analog().onReset(); return; }
     if (state.mode === "challenge") loadLevel(state.levelIndex);
+    else if (state.mode === "clocked") loadClocked(state.levelIndex);
     else {
       stopClock();
       state.circuit = createCircuit();
@@ -1378,11 +1733,16 @@ function bindGlobal() {
       afterMutation();
     }
   });
+  $("#canvas").addEventListener("pointerdown", (e) => {
+    canvasBgDown = !(e.target.closest(".node") || e.target.closest("button") || e.target.closest("path"));
+  });
   $("#canvas").addEventListener("click", (e) => {
     if (e.target.closest(".node") || e.target.closest("button") || e.target.closest("path")) {
       return;
     }
     if (e.target.closest("#canvas")) {
+      if (!canvasBgDown) return; // trailing click of a pin tap, not a background tap
+      canvasBgDown = false;
       const b = activeBench();
       if (b === "cmos") { cmos().onCanvasBackground(); return; }
       if (b === "analog") { analog().onCanvasBackground(); return; }

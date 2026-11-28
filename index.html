@@ -29,7 +29,7 @@
     <aside class="sidebar" aria-label="Levels">
       <h2>Levels</h2>
       <div id="level-list" class="level-list"></div>
-      <p class="hint">Solve a level to unlock the next. Stars: 3 at/under par.</p>
+      <p class="hint">Basics unlock 1 by 1; after OR, each solve opens 3 ahead. Stars: 3 at/under par.</p>
     </aside>
 
     <section class="bench">
@@ -39,15 +39,24 @@
         <code>python3 -m http.server 8000</code>) in this folder and open
         <code>http://localhost:8000</code>.
       </div>
+      <div id="quickstart" class="quickstart" hidden>
+        <span><b>Quick start:</b> 1) Drag or click a gate below · 2) Click an output pin (right) then an input pin (left) to wire · 3) Click A/B to test · 4) Press <b>Check solution</b>.</span>
+        <button id="quickstart-close" class="btn-link" aria-label="Dismiss quick start">×</button>
+      </div>
       <div class="palette-head">
         <span id="palette-label">Parts</span>
         <span class="hint" id="palette-hint">INPUT/OUTPUT terminals are pre-placed on the left/right — wire them up.</span>
       </div>
       <div id="palette" class="palette" aria-label="Parts palette"></div>
       <div class="canvas-toolbar">
+        <button id="bench-check-btn" class="btn primary check-cta">Check solution</button>
         <button id="delete-btn" class="btn danger" disabled>Delete selected (Del)</button>
         <button id="expr-toggle" class="btn" aria-pressed="false" title="Show each output as a boolean expression">fx: expressions</button>
         <span id="status" class="status" role="status"></span>
+      </div>
+      <div id="par-banner" class="banner info" hidden>
+        <span><b>Par solution preview</b> — click inputs on the left to test it live.</span>
+        <button id="par-restore-btn" class="btn primary">Back to my circuit</button>
       </div>
       <div class="canvas-scroll">
       <div id="canvas" aria-label="Circuit canvas. Drag gates to move.">
@@ -78,6 +87,7 @@
           <button id="check-btn" class="btn primary">Check solution</button>
         </div>
         <div id="check-results" class="results"></div>
+        <div id="post-solve" class="post-solve" hidden></div>
         <div id="seg-display" class="seg-display" hidden></div>
         <h3>Truth table</h3>
         <div class="table-wrap"><table id="truth-table"></table></div>
@@ -103,11 +113,11 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-label="How to play">
       <h2>How to play</h2>
       <ol>
-        <li><b>Add</b> gates from the palette (budgets shown per level).</li>
-        <li><b>Wire:</b> click <i>any</i> pin — an output (right dot) or an input (left dots) — then click the other end. Each input takes one wire — rewiring replaces it. Tap a wire to select it, then the <b>×</b> badge or Del to remove it.</li>
-        <li><b>Move:</b> drag a gate. <b>Toggle:</b> click an INPUT. <b>Lamps</b> show OUTPUT (also 0/1 text).</li>
-        <li><b>Probe:</b> place a free PROBE and wire any output dot to it — fan-out is free, so the original wire stays. Big LED: glowing green <b>1</b>, dark hollow <b>0</b>.</li>
-        <li><b>Check solution</b> runs every hidden test case. Green = pass.</li>
+        <li><b>Add:</b> drag a gate from the Parts bar straight onto the bench, or click it to place it.</li>
+        <li><b>Wire:</b> click <i>any</i> pin — an output (right square) or an input (left dot) — then click the other end. Each input takes one wire — rewiring replaces it. Tap a wire to select it, then the <b>×</b> badge or Del to remove it.</li>
+        <li><b>Live signal flow:</b> every gate's output pin shows <b>0</b> or <b>1</b> (green when high), and unconnected outputs extend a short green/grey stub wire so you can see each gate's state immediately. Click an <b>INPUT</b> to toggle it.</li>
+        <li><b>Probe:</b> place a free PROBE and wire any output to it for an oversized LED watchpoint — fan-out is free, so your existing wire stays intact and probes never count against par.</li>
+        <li><b>Check solution</b> (above the bench or in the right panel) turns green once every truth-table row matches. After solving, unlock <b>How to simplify</b> (step-by-step reduction) and <b>Preview par solution</b>.</li>
         <li><b>fx: expressions</b> shows each output as a live boolean formula — handy for checking your wiring reads the way you think.</li>
         <li><b>Hint: Karnaugh map</b> under the truth table regroups 2–4 input levels to help plan gates.</li>
       </ol>

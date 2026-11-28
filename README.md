@@ -1,8 +1,11 @@
 # Circuit Coder — browser remake
 
 An iPad-style logic-circuit challenge game for the browser. Build combinational
-circuits from gates, watch live signal flow, and solve 112 truth-table
-challenges across 11 chapters plus a free sandbox. No dependencies, no build step.
+circuits from gates, watch live signal flow on every gate output and stub wire,
+and solve 113 truth-table challenges across 14 chapters plus a free sandbox.
+No dependencies, no build step.
+
+**Play online:** https://snoe925.github.io/circuitcoder/ (deployed via `.github/workflows/pages.yml` on push to `main`).
 
 ![Solved 7-seg level: wired NOT/OR gates, live seven-segment display, passing truth table](docs/gameplay.png)
 
@@ -10,24 +13,35 @@ challenges across 11 chapters plus a free sandbox. No dependencies, no build ste
 
 ## Play
 
+Open https://snoe925.github.io/circuitcoder/, or run locally:
+
 ```bash
 npm run serve   # then open http://localhost:8000
 # or: npx serve . / python3 -m http.server 8000
 # (ES modules need http:// — file:// won't load them)
 ```
 
-- **Challenges:** pick a level → add gates from the palette → click an output
-  pin then an input pin to wire → click INPUTs to toggle → **Check solution**.
+- **Challenges:** pick a level → drag gates from the palette onto the bench (or
+  click to place) → click an output pin then an input pin to wire → click INPUTs
+  to toggle → **Check solution** (turns green as soon as every row matches).
+- **Live gate states & stub wires:** every gate's output square shows live `0`/`1`
+  and unconnected outputs extend a short green/grey stub wire so you can see
+  each gate's state immediately without confusing it with ANSI inversion bubbles.
+- **Post-solve tools:** once solved, unlock **How to simplify** (step-by-step
+  reduction tailored to your circuit) and **Preview par solution** (live optimal
+  circuit on the bench with one-click restore).
+- **Flat +3 unlocking:** basics (`NOT → AND → OR`) unlock 1 by 1; after `OR`,
+  solving a level unlocks up to 3 levels ahead.
 - **fx: expressions** toggle shows each output as a live boolean formula.
 - **Hint: Karnaugh map** under the truth table (2–4 input levels) regroups
   expected outputs to help plan gates.
 - **Sandbox:** everything unlocked, autosaved to `localStorage`.
-- Wires glow green for 1; lamps show 0/1 text too (color is never the only cue).
+- Wires glow green for 1; lamps and output pins show 0/1 text too (color is never the only cue).
 - Progress + stars persist in `localStorage` (`circuitcoder.v1`).
 
 ## Modes
 
-- **Gates:** 112 challenges (Pack 1 + Pack 2).
+- **Gates:** 113 challenges (Core ramp + Pack 2).
 - **CMOS Lab:** 12 challenges (rails → transistors → CMOS gates → DTL →
   transmission gate → SR latch). Transistors are
   voltage-controlled switches: amber wires float, red means short.
@@ -39,11 +53,15 @@ npm run serve   # then open http://localhost:8000
   shift/latch → Johnson → PWM) + bench. Tick simulator with rising edges,
   timing-diagram traces, transport (run/play/scrub), click-to-cycle clocks.
 
-## Gates levels (112)
+## Gates levels (113)
 
-Pack 1: NOT → AND → OR → XOR-from-scratch → NAND-only XOR → NOR-only XOR →
-XNOR → Half Adder → Full Adder → 2:1 MUX → Majority → 2-bit Equality.
-Pack 2 (N01–N100, `src/pack2.js`): Fluency → NAND/NOR Workshops → De Morgan &
+Core campaign (`src/levels.js`):
+1. **First Gates:** NOT → AND → OR → Meet XOR → XOR From Scratch
+2. **Universal NAND:** Meet NAND → Build a NAND Gate → NOT from NAND → AND from NAND → OR from NAND → XOR from NAND
+3. **Universal NOR:** Meet NOR → NOT from NOR → OR from NOR → AND from NOR → XOR from NOR
+4. **Building Blocks:** Meet XNOR → Equivalence → Half Adder → Full Adder → 2:1 MUX → Majority Vote → 2-bit Equality
+
+Pack 2 (`src/pack2.js`, 90 levels): Fluency → NAND/NOR Workshops → De Morgan &
 Parity → Everyday Logic stories → Routing → Arithmetic → Codes & Detectors →
 Seven Segments → Debug Ward (fix-the-circuit via `prefill`).
 Details: `plans/03-levels-progression.md`, `plans/puzzles.md`, `plans/puzzles2.md`.

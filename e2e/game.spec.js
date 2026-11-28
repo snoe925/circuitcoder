@@ -32,12 +32,13 @@ async function solveLevel1(page) {
 
 test("level list shows the full campaign with progression lock", async ({ page }) => {
   const cards = page.locator(".level-card");
-  await expect(cards).toHaveCount(112);
+  await expect(cards).toHaveCount(113);
   await expect(cards.nth(0)).toBeEnabled();
   await expect(cards.nth(0)).toContainText("NOT Trader");
   // Fresh save: only level 1 unlocked
   await expect(cards.nth(1)).toBeDisabled();
-  await expect(cards.nth(111)).toContainText("Flipped Parity");
+  await expect(cards.nth(3)).toContainText("Meet XOR");
+  await expect(cards.nth(112)).toContainText("Flipped Parity");
 });
 
 test("level 1 renders palette budget and truth table", async ({ page }) => {
@@ -197,11 +198,11 @@ test("narrow screens keep a usable canvas (scrolls instead of shrinking pins)", 
   expect(pin.width).toBeGreaterThanOrEqual(12);
 });
 
-test("level select groups 112 levels into chapters", async ({ page }) => {
-  await expect(page.locator(".level-card")).toHaveCount(112);
+test("level select groups 113 levels into 14 chapters", async ({ page }) => {
+  await expect(page.locator(".level-card")).toHaveCount(113);
   const chapters = page.locator(".lvl-chapter");
-  await expect(chapters).toHaveCount(11);
-  await expect(page.locator(".lvl-chapter").first()).toContainText("Pack 1");
+  await expect(chapters).toHaveCount(14);
+  await expect(page.locator(".lvl-chapter").first()).toContainText("1 · First Gates");
 });
 
 async function unlockAll(page) {
@@ -284,7 +285,7 @@ test("K-map hint shows on 2-input levels, hides on 1-input", async ({ page }) =>
   // Level 1 has a single input: no map
   await expect(page.locator("#hint-details")).toBeHidden();
   await unlockAll(page);
-  await page.locator(".level-card", { hasText: "AND Gate" }).click();
+  await page.locator(".level-card", { hasText: "AND Gate" }).first().click();
   await expect(page.locator("#hint-details")).toBeVisible();
   await page.locator("#hint-details summary").click();
   await expect(page.locator("#kmap-pre")).toContainText("Y:");
@@ -405,8 +406,8 @@ test("free play opens every level and persists", async ({ page }) => {
   await expect(page.locator(".level-card").nth(1)).toBeDisabled();
   await page.locator("#freeplay").check();
   await expect(page.locator(".level-card").nth(1)).toBeEnabled();
-  await expect(page.locator(".level-card").nth(111)).toBeEnabled();
-  await page.locator(".level-card").nth(111).click();
+  await expect(page.locator(".level-card").nth(112)).toBeEnabled();
+  await page.locator(".level-card").nth(112).click();
   await expect(page.locator("#level-name")).toContainText("Flipped Parity");
   // CMOS Lab honors it too
   await page.locator("#mode-cmos").click();
@@ -650,4 +651,135 @@ test("reset button clears a placed gate", async ({ page }) => {
   await page.locator("#reset-btn").click();
   await expect(page.locator(".node.type-NOT")).toHaveCount(0);
   await expect(page.locator("#level-budget")).toContainText("Gates used: 0");
+});
+
+test("gate output pins show live 0/1 and unconnected outputs show green/grey stub wires", async ({ page }) => {
+  await page.locator('.pal-btn[data-type="NOT"]').click();
+  const inId = await nodeId(page, ".node.type-INPUT");
+  const notId = await nodeId(page, ".node.type-NOT");
+  // Unconnected NOT has input 0 -> output 1 -> pin shows "1", green stub wire visible
+  const outPin = page.locator(`.node[data-id="${notId}"] .pin.out`);
+  await expect(outPin).toHaveText("1");
+  await expect(outPin).toHaveClass(/v1/);
+  const stub = page.locator(`#wires path.wire-stub[data-node="${notId}"]`);
+  await expect(stub).toHaveCount(1);
+  await expect(stub).toHaveClass(/v1/);
+  // Wire A -> NOT, toggle A=1 -> NOT outputs 0 -> pin shows "0", stub turns v0
+  await wire(page, inId, notId, 0);
+  await page.locator(`.node[data-id="${inId}"]`).click();
+  await expect(outPin).toHaveText("0");
+  await expect(outPin).toHaveClass(/v0/);
+  await expect(stub).toHaveClass(/v0/);
+  // Connecting NOT -> Y removes NOT's stub wire
+  const outId = await nodeId(page, ".node.type-OUTPUT");
+  await wire(page, notId, outId, 0);
+  await expect(stub).toHaveCount(0);
+});
+
+test("drag gate from palette drops it at target coordinates on canvas", async ({ page }) => {
+  const pal = await page.locator('.pal-btn[data-type="NOT"]').boundingBox();
+  const canvas = await page.locator("#canvas").boundingBox();
+  const dropX = canvas.x + canvas.width * 0.6;
+  const dropY = canvas.y + canvas.height * 0.55;
+  await page.mouse.move(pal.x + pal.width / 2, pal.y + pal.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(dropX, dropY, { steps: 8 });
+  await expect(page.locator(".pal-drag-ghost")).toBeVisible();
+  await page.mouse.up();
+  await expect(page.locator(".pal-drag-ghost")).toHaveCount(0);
+  await expect(page.locator(".node.type-NOT")).toHaveCount(1);
+  const box = await page.locator(".node.type-NOT").boundingBox();
+  expect(Math.abs(box.x + box.width / 2 - dropX)).toBeLessThan(25);
+  expect(Math.abs(box.y + box.height / 2 - dropY)).toBeLessThan(25);
+});
+
+test("toolbar Check button lights ready when solved live and quick-start dismisses", async ({ page }) => {
+  await expect(page.locator("#quickstart")).toBeVisible();
+  await expect(page.locator("#bench-check-btn")).not.toHaveClass(/ready/);
+  await page.locator('.pal-btn[data-type="NOT"]').click();
+  const inId = await nodeId(page, ".node.type-INPUT");
+  const outId = await nodeId(page, ".node.type-OUTPUT");
+  const notId = await nodeId(page, ".node.type-NOT");
+  await wire(page, inId, notId, 0);
+  await wire(page, notId, outId, 0);
+  await expect(page.locator("#bench-check-btn")).toHaveClass(/ready/);
+  await page.locator("#bench-check-btn").click();
+  await expect(page.locator("#check-results")).toContainText("Solved!");
+  await expect(page.locator("#quickstart")).toBeHidden();
+});
+
+test("flat +3 unlocking after OR opens Meet XOR, XOR From Scratch, and Meet NAND", async ({ page }) => {
+  // Seed unlock up to Level 3 (OR Gate)
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "circuitcoder.v1",
+      JSON.stringify({ unlocked: 3, stars: { not: 3, and: 3 }, sandbox: null })
+    )
+  );
+  await page.reload();
+  await page.locator(".level-card").nth(2).click();
+  await expect(page.locator("#level-name")).toContainText("3. OR Gate");
+  await page.locator('.pal-btn[data-type="OR"]').click();
+  const inputs = await page.locator(".node.type-INPUT").evaluateAll((els) => els.map((e) => e.dataset.id));
+  const orId = await nodeId(page, ".node.type-OR");
+  const outId = await nodeId(page, ".node.type-OUTPUT");
+  await wire(page, inputs[0], orId, 0);
+  await wire(page, inputs[1], orId, 1);
+  await wire(page, orId, outId, 0);
+  await page.locator("#bench-check-btn").click();
+  await expect(page.locator("#check-results")).toContainText("Solved!");
+  // Levels 4 (Meet XOR), 5 (XOR From Scratch), and 6 (Meet NAND) are all unlocked
+  await expect(page.locator(".level-card").nth(3)).toBeEnabled();
+  await expect(page.locator(".level-card").nth(4)).toBeEnabled();
+  await expect(page.locator(".level-card").nth(5)).toBeEnabled();
+  await expect(page.locator(".level-card").nth(6)).toBeDisabled();
+});
+
+test("post-solve simplification steps and par solution preview/restore work", async ({ page }) => {
+  await unlockAll(page);
+  await page.locator(".level-card", { hasText: "XOR From Scratch" }).click();
+  // Before solving, post-solve panel is hidden
+  await expect(page.locator("#post-solve")).toBeHidden();
+  // Solve with an over-par 6-gate circuit (classic 5-gate XOR + 1 unused NOT gate)
+  for (const t of ["NOT", "NOT", "NOT", "AND", "AND", "OR"]) {
+    await page.locator(`.pal-btn[data-type="${t}"]`).click();
+  }
+  const ins = await page.locator(".node.type-INPUT").evaluateAll((els) => els.map((e) => e.dataset.id));
+  const nots = await page.locator(".node.type-NOT").evaluateAll((els) => els.map((e) => e.dataset.id));
+  const ands = await page.locator(".node.type-AND").evaluateAll((els) => els.map((e) => e.dataset.id));
+  const orId = await nodeId(page, ".node.type-OR");
+  const outId = await nodeId(page, ".node.type-OUTPUT");
+  await wire(page, ins[0], nots[0], 0);
+  await wire(page, ins[1], nots[1], 0);
+  await wire(page, ins[0], ands[0], 0);
+  await wire(page, nots[1], ands[0], 1);
+  await wire(page, nots[0], ands[1], 0);
+  await wire(page, ins[1], ands[1], 1);
+  await wire(page, ands[0], orId, 0);
+  await wire(page, ands[1], orId, 1);
+  await wire(page, orId, outId, 0);
+  await page.locator("#check-btn").click();
+  await expect(page.locator("#check-results")).toContainText("Solved!");
+  await expect(page.locator("#post-solve")).toBeVisible();
+  // Open reduction walkthrough: flags 1 unused gate on step 2
+  await page.locator("#reduce-toggle-btn").click();
+  await expect(page.locator(".reduce-card")).toContainText("6 gates");
+  await page.locator(".reduce-nav button", { hasText: "Next" }).click();
+  await expect(page.locator(".reduce-card")).toContainText("Remove 1 unused gate");
+  await expect(page.locator(`.node[data-id="${nots[2]}"]`)).toHaveClass(/reduce-hl/);
+  // Preview par solution (5 gates), test an input live, then restore user's 6-gate circuit
+  await page.locator("#par-toggle-btn").click();
+  await expect(page.locator("#par-banner")).toBeVisible();
+  await expect(page.locator("#level-budget")).toContainText("Gates used: 5");
+  await page.locator("#par-restore-btn").click();
+  await expect(page.locator("#par-banner")).toBeHidden();
+  await expect(page.locator("#level-budget")).toContainText("Gates used: 6");
+});
+
+test("clocked mode reset reloads terminals instead of wiping them", async ({ page }) => {
+  await page.locator("#mode-clocked").click();
+  await expect(page.locator("#level-name")).toContainText("K1. Blink");
+  await page.locator("#reset-btn").click();
+  await expect(page.locator("#nodes .node.type-CLOCK")).toHaveCount(1);
+  await expect(page.locator("#nodes .node.type-OUTPUT")).toHaveCount(1);
 });

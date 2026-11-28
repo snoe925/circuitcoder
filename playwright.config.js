@@ -6,12 +6,12 @@ export default defineConfig({
   fullyParallel: true,
   reporter: [["list"]],
   use: {
-    baseURL: "http://localhost:8000",
+    baseURL: "http://127.0.0.1:8000",
     trace: "on-first-retry",
   },
   webServer: {
-    command: "python3 -m http.server 8000",
-    url: "http://localhost:8000",
+    command: "node scripts/serve.mjs 8000",
+    url: "http://127.0.0.1:8000",
     reuseExistingServer: true,
   },
   projects: [{ name: "chromium", use: { browserName: "chromium" } }],

@@ -82,23 +82,7 @@ function segEntry(seg, allowed, par) {
 }
 
 export const LEVELS_PACK2 = [
-  // ================= A. Fluency (N01–N12) =================
-  { id: "nand1", chapter: CH.fluency, name: "Meet NAND", tag: "Place it",
-    briefing: "Y = ¬(A∧B). Place one NAND gate and wire A, B → NAND → Y.",
-    allowed: { NAND: 1 }, par: 1, inputs: ["A", "B"], outputs: ["Y"],
-    tests: buildTests(2, ([a, b]) => [(a & b ? 0 : 1)]) },
-  { id: "nor1", chapter: CH.fluency, name: "Meet NOR", tag: "Place it",
-    briefing: "Y = ¬(A∨B). Place one NOR gate and wire it up.",
-    allowed: { NOR: 1 }, par: 1, inputs: ["A", "B"], outputs: ["Y"],
-    tests: buildTests(2, ([a, b]) => [(a | b ? 0 : 1)]) },
-  { id: "xor1", chapter: CH.fluency, name: "Meet XOR", tag: "Place it",
-    briefing: "Y = A⊕B (1 when inputs differ). Place one XOR gate.",
-    allowed: { XOR: 1 }, par: 1, inputs: ["A", "B"], outputs: ["Y"],
-    tests: buildTests(2, ([a, b]) => [a ^ b]) },
-  { id: "xnor1", chapter: CH.fluency, name: "Meet XNOR", tag: "Place it",
-    briefing: "Y = 1 when A equals B. Place one XNOR gate.",
-    allowed: { XNOR: 1 }, par: 1, inputs: ["A", "B"], outputs: ["Y"],
-    tests: buildTests(2, ([a, b]) => [(a ^ b ? 0 : 1)]) },
+  // ================= A. Fluency =================
   { id: "and3", chapter: CH.fluency, name: "AND ×3", tag: "Chain",
     briefing: "Y = A∧B∧C from two 2-input ANDs: first AND two inputs, then AND the result with the third.",
     allowed: { AND: 2 }, par: 2, inputs: ["A", "B", "C"], outputs: ["Y"],
@@ -132,19 +116,7 @@ export const LEVELS_PACK2 = [
     allowed: { NOT: 1, AND: 1 }, par: 2, inputs: ["A", "B"], outputs: ["Y"],
     tests: buildTests(2, ([a, b]) => [(a && !b ? 1 : 0)]) },
 
-  // ================= B. NAND workshop (N13–N20) =================
-  { id: "not-nand", chapter: CH.nand, name: "NOT from NAND", tag: "Universal",
-    briefing: "Tie both NAND inputs to A: Y = A⊼A = ¬A.",
-    allowed: { NAND: 1 }, par: 1, inputs: ["A"], outputs: ["Y"],
-    tests: buildTests(1, ([a]) => [a ? 0 : 1]) },
-  { id: "and-nand", chapter: CH.nand, name: "AND from NAND", tag: "Universal",
-    briefing: "AND = NAND followed by NOT-from-NAND (tie the second gate's inputs).",
-    allowed: { NAND: 2 }, par: 2, inputs: ["A", "B"], outputs: ["Y"],
-    tests: buildTests(2, ([a, b]) => [a & b]) },
-  { id: "or-nand", chapter: CH.nand, name: "OR from NAND", tag: "Universal",
-    briefing: "A∨B = (¬A)⊼(¬B). Invert both inputs with tied NANDs, then NAND the results.",
-    allowed: { NAND: 3 }, par: 3, inputs: ["A", "B"], outputs: ["Y"],
-    tests: buildTests(2, ([a, b]) => [a | b]) },
+  // ================= B. NAND workshop (advanced) =================
   { id: "xnor-nand", chapter: CH.nand, name: "XNOR from NAND", tag: "Universal",
     briefing: "Build the 4-NAND XOR, then invert its output with a tied NAND.",
     allowed: { NAND: 5 }, par: 5, inputs: ["A", "B"], outputs: ["Y"],
@@ -166,19 +138,7 @@ export const LEVELS_PACK2 = [
     allowed: { NAND: 4 }, par: 4, inputs: ["A", "B", "C"], outputs: ["Y"],
     tests: buildTests(3, ([a, b, c]) => [a & b & c]) },
 
-  // ================= C. NOR workshop (N21–N27) =================
-  { id: "not-nor", chapter: CH.nor, name: "NOT from NOR", tag: "Universal II",
-    briefing: "Y = A⊽A. Tie both inputs.",
-    allowed: { NOR: 1 }, par: 1, inputs: ["A"], outputs: ["Y"],
-    tests: buildTests(1, ([a]) => [a ? 0 : 1]) },
-  { id: "or-nor", chapter: CH.nor, name: "OR from NOR", tag: "Universal II",
-    briefing: "OR = NOR followed by NOT-from-NOR.",
-    allowed: { NOR: 2 }, par: 2, inputs: ["A", "B"], outputs: ["Y"],
-    tests: buildTests(2, ([a, b]) => [a | b]) },
-  { id: "and-nor", chapter: CH.nor, name: "AND from NOR", tag: "Universal II",
-    briefing: "A∧B = (¬A)⊽(¬B). Invert both with tied NORs, then NOR.",
-    allowed: { NOR: 3 }, par: 3, inputs: ["A", "B"], outputs: ["Y"],
-    tests: buildTests(2, ([a, b]) => [a & b]) },
+  // ================= C. NOR workshop (advanced) =================
   { id: "xnor-nor", chapter: CH.nor, name: "XNOR from NOR", tag: "Universal II",
     briefing: "Build the 6-NOR XOR, then a tied-NOR inverter (7 total).",
     allowed: { NOR: 7 }, par: 7, inputs: ["A", "B"], outputs: ["Y"],

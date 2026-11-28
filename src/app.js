@@ -1373,12 +1373,12 @@ function renderConceptHint() {
   banner.hidden = false;
 }
 
-/** K-map hint regrouping the expected table (2–4 inputs, exhaustive only). */
+/** K-map hint regrouping the expected table (3–4 inputs, exhaustive only). */
 function renderKmapHint() {
   const details = $("#hint-details");
   const level = currentLevel();
   const n = level.inputs.length;
-  if (n < 2 || n > 4 || level.tests.length !== 2 ** n) {
+  if (n < 3 || n > 4 || level.tests.length !== 2 ** n) {
     details.hidden = true;
     return;
   }

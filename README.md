@@ -33,7 +33,7 @@ npm run serve   # then open http://localhost:8000
 - **Flat +3 unlocking:** basics (`NOT → AND → OR`) unlock 1 by 1; after `OR`,
   solving a level unlocks up to 3 levels ahead.
 - **fx: expressions** toggle shows each output as a live boolean formula.
-- **Hint: Karnaugh map** under the truth table (2–4 input levels) regroups
+- **Hint: Karnaugh map** under the truth table (3–4 input levels) regroups
   expected outputs to help plan gates.
 - **Sandbox:** everything unlocked, autosaved to `localStorage`.
 - Wires glow green for 1; lamps and output pins show 0/1 text too (color is never the only cue).

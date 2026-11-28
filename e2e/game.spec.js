@@ -281,11 +281,15 @@ test("expression view shows live formulas per output", async ({ page }) => {
   await expect(page.locator("#expr-view")).toBeHidden();
 });
 
-test("K-map hint shows on 2-input levels, hides on 1-input", async ({ page }) => {
+test("K-map hint shows on 3-input levels, hides on 2-input and 1-input", async ({ page }) => {
   // Level 1 has a single input: no map
   await expect(page.locator("#hint-details")).toBeHidden();
   await unlockAll(page);
+  // Two inputs is too small to be useful: no map
   await page.locator(".level-card", { hasText: "AND Gate" }).first().click();
+  await expect(page.locator("#hint-details")).toBeHidden();
+  // Three inputs: map appears
+  await page.locator(".level-card", { hasText: "Majority Vote" }).first().click();
   await expect(page.locator("#hint-details")).toBeVisible();
   await page.locator("#hint-details summary").click();
   await expect(page.locator("#kmap-pre")).toContainText("Y:");

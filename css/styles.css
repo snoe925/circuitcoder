@@ -149,6 +149,16 @@ body {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .quickstart[hidden] { display: none; }
+.concept-hint { align-items: flex-start; font-size: 13.5px; line-height: 1.5; }
+.concept-hint .concept-hint-text { flex: 1 1 320px; min-width: 0; }
+.concept-hint-title { font-weight: 800; color: #bfdbfe; }
+.concept-hint p { margin: 2px 0 8px; color: #dbeafe; }
+.concept-hint pre {
+  background: #0b1122; border: 1px solid #2e4b7a; border-radius: 6px;
+  padding: 8px 10px; margin: 0; font-size: 13px; line-height: 1.6;
+  overflow-x: auto; white-space: pre-wrap; color: #e2e8f0;
+}
+.concept-hint pre[hidden] { display: none; }
 .palette-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 #palette-label { font-weight: 800; }
 .canvas-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

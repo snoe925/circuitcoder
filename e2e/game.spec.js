@@ -785,15 +785,25 @@ test("clocked mode reset reloads terminals instead of wiping them", async ({ pag
   await expect(page.locator("#nodes .node.type-OUTPUT")).toHaveCount(1);
 });
 
-test("De Morgan's Laws hint expands on OR from NAND and hides on unrelated levels", async ({ page }) => {
+test("De Morgan's Laws hint banner shows every time OR from NAND opens", async ({ page }) => {
   await expect(page.locator("#concept-hint")).toBeHidden();
   await unlockAll(page);
   await page.locator(".level-card", { hasText: "De Morgan's trick" }).click();
   await expect(page.locator("#concept-hint")).toBeVisible();
+  await expect(page.locator("#concept-hint")).toHaveClass(/quickstart/);
   await expect(page.locator("#concept-hint-title")).toContainText("De Morgan's Laws");
-  await page.locator("#concept-hint summary").click();
+  await expect(page.locator("#concept-hint-body")).toContainText("not (both A and B)");
+  await expect(page.locator("#concept-hint-formulas")).toBeVisible();
   await expect(page.locator("#concept-hint-formulas")).toContainText("¬(A ∧ B) = ¬A ∨ ¬B");
   await expect(page.locator("#concept-hint-formulas")).toContainText("¬(A ∨ B) = ¬A ∧ ¬B");
+  // Dismissible for this visit...
+  await page.locator("#concept-hint-close").click();
+  await expect(page.locator("#concept-hint")).toBeHidden();
+  // ...but reopening the level brings it back.
+  await page.locator(".level-card", { hasText: "NOT Trader" }).click();
+  await expect(page.locator("#concept-hint")).toBeHidden();
+  await page.locator(".level-card", { hasText: "De Morgan's trick" }).click();
+  await expect(page.locator("#concept-hint")).toBeVisible();
 });
 
 test("reset progress modal erases stars and unlocks back to Level 1", async ({ page }) => {

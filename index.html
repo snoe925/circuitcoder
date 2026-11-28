@@ -44,6 +44,14 @@
         <span><b>Quick start:</b> 1) Drag or click a gate below · 2) Click an output pin (right) then an input pin (left) to wire · 3) Click A/B to test · 4) Press <b>Check solution</b>.</span>
         <button id="quickstart-close" class="btn-link" aria-label="Dismiss quick start">×</button>
       </div>
+      <div id="concept-hint" class="quickstart concept-hint" role="note" hidden>
+        <div class="concept-hint-text">
+          <div id="concept-hint-title" class="concept-hint-title">Hint</div>
+          <p id="concept-hint-body"></p>
+          <pre id="concept-hint-formulas"></pre>
+        </div>
+        <button id="concept-hint-close" class="btn-link" aria-label="Dismiss hint">×</button>
+      </div>
       <div class="palette-head">
         <span id="palette-label">Parts</span>
         <span class="hint" id="palette-hint">INPUT/OUTPUT terminals are pre-placed on the left/right — wire them up.</span>
@@ -96,11 +104,6 @@
           <h3>Transfer curve</h3>
           <svg id="xfer" role="img" aria-label="Output versus input sweep"></svg>
         </div>
-        <details id="concept-hint" class="hint-box" hidden>
-          <summary id="concept-hint-title">Hint</summary>
-          <p id="concept-hint-body" class="muted"></p>
-          <pre id="concept-hint-formulas"></pre>
-        </details>
         <details id="hint-details" class="hint-box" hidden>
           <summary>Hint: Karnaugh map</summary>
           <p class="muted">Same info as the table above, regrouped — spot the rectangles to plan your gates.</p>

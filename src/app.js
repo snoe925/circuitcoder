@@ -105,6 +105,7 @@ const state = {
   reduceSteps: [],
   reduceIdx: 0,
   quickstartDismissed: false,
+  hintDismissed: false,
 };
 let clockTimer = null;
 let suppressPalClick = 0;
@@ -144,8 +145,7 @@ function clearPostSolveView() {
   state.reduceOpen = false;
   state.reduceSteps = [];
   state.reduceIdx = 0;
-  const ch = $("#concept-hint");
-  if (ch) ch.open = false;
+  state.hintDismissed = false;
 }
 
 function loadLevel(index) {
@@ -1023,6 +1023,7 @@ function renderSpec() {
   if (inClockedBench()) $("#expr-toggle").style.display = "none";
   if (isClocked) {
     $("#quickstart").hidden = true;
+    $("#concept-hint").hidden = true;
     $("#par-banner").hidden = true;
     $("#post-solve").hidden = true;
     setCheckReady(false);
@@ -1352,13 +1353,13 @@ function renderTruthTable() {
   renderKmapHint();
 }
 
-/** Expandable concept hint (e.g. De Morgan's Laws) for levels that define `hint`. */
+/** Full-width concept hint banner (e.g. De Morgan's Laws) for levels that define `hint`. */
 function renderConceptHint() {
-  const details = $("#concept-hint");
-  if (!details) return;
+  const banner = $("#concept-hint");
+  if (!banner) return;
   const level = currentLevel();
-  if (state.mode !== "challenge" || !level.hint) {
-    details.hidden = true;
+  if (state.mode !== "challenge" || !level.hint || state.hintDismissed) {
+    banner.hidden = true;
     return;
   }
   $("#concept-hint-title").textContent = level.hint.title;
@@ -1367,7 +1368,7 @@ function renderConceptHint() {
   const lines = level.hint.formulas ?? [];
   pre.textContent = lines.join("\n");
   pre.hidden = lines.length === 0;
-  details.hidden = false;
+  banner.hidden = false;
 }
 
 /** K-map hint regrouping the expected table (2–4 inputs, exhaustive only). */
@@ -1730,6 +1731,10 @@ function bindGlobal() {
   $("#quickstart-close").addEventListener("click", () => {
     state.quickstartDismissed = true;
     $("#quickstart").hidden = true;
+  });
+  $("#concept-hint-close").addEventListener("click", () => {
+    state.hintDismissed = true;
+    $("#concept-hint").hidden = true;
   });
   $("#par-restore-btn").addEventListener("click", restoreUserCircuit);
   $("#delete-btn").addEventListener("click", () => benchCall("del"));

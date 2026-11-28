@@ -804,6 +804,15 @@ test("De Morgan's Laws hint banner shows every time OR from NAND opens", async (
   await expect(page.locator("#concept-hint")).toBeHidden();
   await page.locator(".level-card", { hasText: "De Morgan's trick" }).click();
   await expect(page.locator("#concept-hint")).toBeVisible();
+  // The close control is a real, easy-to-hit button...
+  const closeBox = await page.locator("#concept-hint-close").boundingBox();
+  expect(closeBox.width).toBeGreaterThan(60);
+  // ...and Escape also dismisses it.
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#concept-hint")).toBeHidden();
+  // Reopening the same level restores it.
+  await page.locator(".level-card", { hasText: "De Morgan's trick" }).click();
+  await expect(page.locator("#concept-hint")).toBeVisible();
 });
 
 test("reset progress modal erases stars and unlocks back to Level 1", async ({ page }) => {

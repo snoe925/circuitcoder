@@ -50,7 +50,7 @@
           <p id="concept-hint-body"></p>
           <pre id="concept-hint-formulas"></pre>
         </div>
-        <button id="concept-hint-close" class="btn-link" aria-label="Dismiss hint">×</button>
+        <button id="concept-hint-close" class="btn concept-hint-close" type="button" title="Hide this hint (it returns when you reopen the level)">Close hint ✕</button>
       </div>
       <div class="palette-head">
         <span id="palette-label">Parts</span>
@@ -180,6 +180,18 @@
         document.querySelector("#serve-banner").hidden = false;
       }
     }, 2500);
+    // Defensive: keep the concept hint dismissible even if the module script
+    // is stale or its listener failed to attach.
+    var hintClose = document.getElementById("concept-hint-close");
+    if (hintClose) {
+      hintClose.addEventListener("click", function () {
+        var banner = document.getElementById("concept-hint");
+        if (banner) {
+          banner.hidden = true;
+          banner.dataset.dismissed = "1";
+        }
+      });
+    }
   </script>
 </body>
 </html>

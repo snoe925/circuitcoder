@@ -146,6 +146,8 @@ function clearPostSolveView() {
   state.reduceSteps = [];
   state.reduceIdx = 0;
   state.hintDismissed = false;
+  const ch = $("#concept-hint");
+  if (ch) delete ch.dataset.dismissed;
 }
 
 function loadLevel(index) {
@@ -1358,7 +1360,7 @@ function renderConceptHint() {
   const banner = $("#concept-hint");
   if (!banner) return;
   const level = currentLevel();
-  if (state.mode !== "challenge" || !level.hint || state.hintDismissed) {
+  if (state.mode !== "challenge" || !level.hint || state.hintDismissed || banner.dataset.dismissed === "1") {
     banner.hidden = true;
     return;
   }
@@ -1734,7 +1736,9 @@ function bindGlobal() {
   });
   $("#concept-hint-close").addEventListener("click", () => {
     state.hintDismissed = true;
-    $("#concept-hint").hidden = true;
+    const banner = $("#concept-hint");
+    banner.hidden = true;
+    banner.dataset.dismissed = "1";
   });
   $("#par-restore-btn").addEventListener("click", restoreUserCircuit);
   $("#delete-btn").addEventListener("click", () => benchCall("del"));
@@ -1811,6 +1815,13 @@ function bindGlobal() {
     if (e.key === "Escape") {
       if (!$("#reset-modal").hidden) { $("#reset-modal").hidden = true; return; }
       if (!$("#help-modal").hidden) { $("#help-modal").hidden = true; return; }
+      if (!$("#concept-hint").hidden && !state.pendingWire && !state.selected) {
+        state.hintDismissed = true;
+        const banner = $("#concept-hint");
+        banner.hidden = true;
+        banner.dataset.dismissed = "1";
+        return;
+      }
       const b = activeBench();
       if (b === "cmos") { cmos().onEscape(); return; }
       if (b === "analog") { analog().onEscape(); return; }

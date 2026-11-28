@@ -144,6 +144,8 @@ function clearPostSolveView() {
   state.reduceOpen = false;
   state.reduceSteps = [];
   state.reduceIdx = 0;
+  const ch = $("#concept-hint");
+  if (ch) ch.open = false;
 }
 
 function loadLevel(index) {
@@ -1346,7 +1348,26 @@ function renderTruthTable() {
       ? `<span class="pass">All ${level.tests.length} rows match! Press “Check solution” to score & unlock next levels.</span>`
       : `<span class="muted">Press “Check solution” to run all ${level.tests.length} cases.</span>`;
   }
+  renderConceptHint();
   renderKmapHint();
+}
+
+/** Expandable concept hint (e.g. De Morgan's Laws) for levels that define `hint`. */
+function renderConceptHint() {
+  const details = $("#concept-hint");
+  if (!details) return;
+  const level = currentLevel();
+  if (state.mode !== "challenge" || !level.hint) {
+    details.hidden = true;
+    return;
+  }
+  $("#concept-hint-title").textContent = level.hint.title;
+  $("#concept-hint-body").textContent = level.hint.body;
+  const pre = $("#concept-hint-formulas");
+  const lines = level.hint.formulas ?? [];
+  pre.textContent = lines.join("\n");
+  pre.hidden = lines.length === 0;
+  details.hidden = false;
 }
 
 /** K-map hint regrouping the expected table (2–4 inputs, exhaustive only). */
@@ -1622,6 +1643,8 @@ function syncTabs() {
     $("#quickstart").hidden = true;
     $("#par-banner").hidden = true;
     $("#post-solve").hidden = true;
+    const ch = $("#concept-hint");
+    if (ch) ch.hidden = true;
     setCheckReady(false);
   }
 }

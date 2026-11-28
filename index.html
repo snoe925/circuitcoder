@@ -95,6 +95,11 @@
           <h3>Transfer curve</h3>
           <svg id="xfer" role="img" aria-label="Output versus input sweep"></svg>
         </div>
+        <details id="concept-hint" class="hint-box" hidden>
+          <summary id="concept-hint-title">Hint</summary>
+          <p id="concept-hint-body" class="muted"></p>
+          <pre id="concept-hint-formulas"></pre>
+        </details>
         <details id="hint-details" class="hint-box" hidden>
           <summary>Hint: Karnaugh map</summary>
           <p class="muted">Same info as the table above, regrouped — spot the rectangles to plan your gates.</p>
@@ -126,6 +131,7 @@
         <li><b>NOT</b> ¬A · <b>AND</b> A∧B · <b>OR</b> A∨B</li>
         <li><b>NAND</b> ¬(A∧B) · <b>NOR</b> ¬(A∨B) — both universal</li>
         <li><b>XOR</b> A⊕B (differ) · <b>XNOR</b> (equal)</li>
+        <li><b>De Morgan's Laws:</b> ¬(A∧B) = ¬A ∨ ¬B · ¬(A∨B) = ¬A ∧ ¬B (flipping AND↔OR and negating inputs)</li>
         <li>Unconnected inputs read as <b>0</b>. Loops are flagged <b>UNSTABLE</b> and fail.</li>
       </ul>
       <h3>CMOS Lab cheat-sheet</h3>

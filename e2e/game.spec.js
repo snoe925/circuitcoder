@@ -783,3 +783,14 @@ test("clocked mode reset reloads terminals instead of wiping them", async ({ pag
   await expect(page.locator("#nodes .node.type-CLOCK")).toHaveCount(1);
   await expect(page.locator("#nodes .node.type-OUTPUT")).toHaveCount(1);
 });
+
+test("De Morgan's Laws hint expands on OR from NAND and hides on unrelated levels", async ({ page }) => {
+  await expect(page.locator("#concept-hint")).toBeHidden();
+  await unlockAll(page);
+  await page.locator(".level-card", { hasText: "De Morgan's trick" }).click();
+  await expect(page.locator("#concept-hint")).toBeVisible();
+  await expect(page.locator("#concept-hint-title")).toContainText("De Morgan's Laws");
+  await page.locator("#concept-hint summary").click();
+  await expect(page.locator("#concept-hint-formulas")).toContainText("¬(A ∧ B) = ¬A ∨ ¬B");
+  await expect(page.locator("#concept-hint-formulas")).toContainText("¬(A ∨ B) = ¬A ∧ ¬B");
+});

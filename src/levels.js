@@ -33,6 +33,16 @@ const CORE_CH = {
   blocks: "4 · Building Blocks",
 };
 
+export const DE_MORGAN_HINT = {
+  title: "Hint: De Morgan's Laws",
+  body:
+    "Negating a combined statement flips AND ↔ OR and negates each input. In words: 'not (both A and B)' means 'not A, or not B'; 'not (either A or B)' means 'not A, and not B'.",
+  formulas: [
+    "¬(A ∧ B) = ¬A ∨ ¬B   ⇒   A ∨ B = ¬(¬A ∧ ¬B) = (¬A) ⊼ (¬B)",
+    "¬(A ∨ B) = ¬A ∧ ¬B   ⇒   A ∧ B = ¬(¬A ∨ ¬B) = (¬A) ⊽ (¬B)",
+  ],
+};
+
 export const LEVELS_CORE = [
   // ================= 1 · First Gates =================
   {
@@ -198,7 +208,8 @@ export const LEVELS_CORE = [
     name: "OR from NAND",
     tag: "De Morgan's trick",
     briefing:
-      "An OR gate is 0 only when BOTH A and B are 0 — i.e. when both ¬A and ¬B are 1. Invert A with a tied NAND, invert B with a tied NAND, then feed both into a third NAND! (This is De Morgan's Law in action: A ∨ B = ¬(¬A ∧ ¬B).)",
+      "An OR gate is 0 only when BOTH A and B are 0 — i.e. when both ¬A and ¬B are 1. Invert A with a tied NAND, invert B with a tied NAND, then feed both into a third NAND! (See the De Morgan's Laws hint below.)",
+    hint: DE_MORGAN_HINT,
     allowed: { NAND: 3 },
     par: 3,
     inputs: ["A", "B"],
@@ -224,6 +235,7 @@ export const LEVELS_CORE = [
     tag: "Universal capstone",
     briefing:
       "You've built NOT, AND, and OR from NAND — now build XOR using only 4 NAND gates! Start by computing D = A ⊼ B (that's 0 only when both inputs are 1). Then combine D with A (E = A ⊼ D) and with B (F = B ⊼ D), and finally Y = E ⊼ F.",
+    hint: DE_MORGAN_HINT,
     allowed: { NAND: 4 },
     par: 4,
     inputs: ["A", "B"],
@@ -309,6 +321,7 @@ export const LEVELS_CORE = [
     tag: "De Morgan II",
     briefing:
       "By De Morgan's Law, A ∧ B = ¬(¬A ∨ ¬B) = (¬A) ⊽ (¬B). Invert both inputs with tied NORs, then NOR those two results.",
+    hint: DE_MORGAN_HINT,
     allowed: { NOR: 3 },
     par: 3,
     inputs: ["A", "B"],
@@ -527,3 +540,7 @@ export function unlockedAfterSolve(levelIndex, currentUnlocked, totalLevels = LE
 
 /** Full campaign: Core (23) + Pack 2 (90) = 113 levels. */
 export const LEVELS = [...LEVELS_CORE, ...LEVELS_PACK2];
+for (const id of ["or-aoi", "and-oai"]) {
+  const lv = getLevel(id);
+  if (lv && !lv.hint) lv.hint = DE_MORGAN_HINT;
+}

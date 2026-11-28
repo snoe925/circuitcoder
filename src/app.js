@@ -18,7 +18,7 @@ import { buildParSolution, terminalYs } from "./solutions.js";
 import { buildReductionSteps } from "./reduce.js";
 import { LEVELS_CLOCKED } from "./clocked-levels.js";
 import { simulateClocked, evaluateClocked } from "./clocked.js";
-import { loadSave, persistSave } from "./store.js";
+import { defaultSave, loadSave, persistSave } from "./store.js";
 import { gateSVG, sevenSegSVG } from "./gates.js";
 import { outputExprs } from "./synth.js";
 import { kmapString } from "./minimize.js";
@@ -1740,11 +1740,15 @@ function bindGlobal() {
   });
   $("#reset-btn").addEventListener("click", () => {
     const b = activeBench();
-    if (b === "cmos") { cmos().onReset(); return; }
-    if (b === "analog") { analog().onReset(); return; }
-    if (state.mode === "challenge") loadLevel(state.levelIndex);
-    else if (state.mode === "clocked") loadClocked(state.levelIndex);
-    else {
+    if (b === "cmos") { cmos().onReset(); setStatus("Bench cleared — all parts and wires removed."); return; }
+    if (b === "analog") { analog().onReset(); setStatus("Bench cleared — all parts and wires removed."); return; }
+    if (state.mode === "challenge") {
+      loadLevel(state.levelIndex);
+      setStatus("Bench cleared — all gates and wires removed.");
+    } else if (state.mode === "clocked") {
+      loadClocked(state.levelIndex);
+      setStatus("Bench cleared — all gates and wires removed.");
+    } else {
       stopClock();
       state.circuit = createCircuit();
       state.inputIds = [];
@@ -1754,7 +1758,26 @@ function bindGlobal() {
       state.clockTick = 0;
       state.clockTraces = null;
       afterMutation();
+      setStatus("Sandbox bench cleared.");
     }
+  });
+  $("#reset-progress-btn").addEventListener("click", () => {
+    $("#reset-modal").hidden = false;
+  });
+  $("#reset-cancel-btn").addEventListener("click", () => {
+    $("#reset-modal").hidden = true;
+  });
+  $("#reset-modal").addEventListener("click", (e) => {
+    if (e.target.id === "reset-modal") $("#reset-modal").hidden = true;
+  });
+  $("#reset-confirm-btn").addEventListener("click", () => {
+    $("#reset-modal").hidden = true;
+    Object.assign(save, defaultSave());
+    persistSave(save);
+    $("#freeplay").checked = false;
+    state.quickstartDismissed = false;
+    loadLevel(0);
+    setStatus("All progress reset to Level 1.");
   });
   $("#canvas").addEventListener("pointerdown", (e) => {
     canvasBgDown = !(e.target.closest(".node") || e.target.closest("button") || e.target.closest("path"));
@@ -1781,6 +1804,8 @@ function bindGlobal() {
   window.addEventListener("resize", fitStage);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (!$("#reset-modal").hidden) { $("#reset-modal").hidden = true; return; }
+      if (!$("#help-modal").hidden) { $("#help-modal").hidden = true; return; }
       const b = activeBench();
       if (b === "cmos") { cmos().onEscape(); return; }
       if (b === "analog") { analog().onEscape(); return; }

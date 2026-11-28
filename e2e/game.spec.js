@@ -651,6 +651,7 @@ test("reset button clears a placed gate", async ({ page }) => {
   await page.locator("#reset-btn").click();
   await expect(page.locator(".node.type-NOT")).toHaveCount(0);
   await expect(page.locator("#level-budget")).toContainText("Gates used: 0");
+  await expect(page.locator("#status")).toContainText("Bench cleared");
 });
 
 test("gate output pins show live 0/1 and unconnected outputs show green/grey stub wires", async ({ page }) => {
@@ -793,4 +794,19 @@ test("De Morgan's Laws hint expands on OR from NAND and hides on unrelated level
   await page.locator("#concept-hint summary").click();
   await expect(page.locator("#concept-hint-formulas")).toContainText("¬(A ∧ B) = ¬A ∨ ¬B");
   await expect(page.locator("#concept-hint-formulas")).toContainText("¬(A ∨ B) = ¬A ∧ ¬B");
+});
+
+test("reset progress modal erases stars and unlocks back to Level 1", async ({ page }) => {
+  await solveLevel1(page);
+  await expect(page.locator(".level-card").nth(1)).toBeEnabled();
+  await expect(page.locator(".level-card").nth(0)).toContainText("★★★");
+  await page.locator("#reset-progress-btn").click();
+  await expect(page.locator("#reset-modal")).toBeVisible();
+  await page.locator("#reset-confirm-btn").click();
+  await expect(page.locator("#reset-modal")).toBeHidden();
+  await expect(page.locator(".level-card").nth(1)).toBeDisabled();
+  await expect(page.locator(".level-card").nth(0)).toContainText("☆☆☆");
+  await expect(page.locator("#status")).toContainText("All progress reset");
+  await page.reload();
+  await expect(page.locator(".level-card").nth(1)).toBeDisabled();
 });

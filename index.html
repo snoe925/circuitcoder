@@ -21,7 +21,8 @@
         <input type="checkbox" id="freeplay" /> Free play
       </label>
       <button id="help-btn" class="btn">? Help</button>
-      <button id="reset-btn" class="btn">Reset</button>
+      <button id="reset-btn" class="btn" title="Clear all gates and wires on the current bench">Clear bench</button>
+      <button id="reset-progress-btn" class="btn danger" title="Erase all stars, unlocks, and saved sandboxes">Reset progress</button>
     </div>
   </header>
 
@@ -153,6 +154,17 @@
         <li>Feedback through an edge is legal; pure combinational loops still fail</li>
       </ul>
       <button id="help-close" class="btn primary">Got it</button>
+    </div>
+  </div>
+
+  <div id="reset-modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Reset all progress">
+      <h2>Reset all progress?</h2>
+      <p>This will erase all earned stars, level unlocks (across Gates, CMOS Lab, Op-Amp Lab, and Clocked), and saved sandbox circuits, returning you to Level 1.</p>
+      <div class="modal-actions">
+        <button id="reset-confirm-btn" class="btn danger">Yes, reset everything</button>
+        <button id="reset-cancel-btn" class="btn">Cancel</button>
+      </div>
     </div>
   </div>
 

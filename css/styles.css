@@ -45,7 +45,7 @@ body {
   background: #0b1122; border-radius: 6px; padding: 8px; overflow-x: auto;
   font-size: 12px; line-height: 1.5; margin: 8px 0 4px;
 }
-.top-actions { margin-left: auto; display: flex; gap: 8px; }
+.top-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .btn {
   background: var(--panel2); color: var(--txt); border: 1px solid var(--line);
   padding: 7px 12px; border-radius: 8px; cursor: pointer;
@@ -283,6 +283,9 @@ td.live-cell { color: var(--accent); }
 }
 .modal[hidden] { display: none; }
 .modal-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; max-width: 520px; max-height: 88vh; overflow-y: auto; }
+.modal-actions { display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end; }
+.btn.danger { background: #3b1212; border-color: #991b1b; color: #fecaca; }
+.btn.danger:hover:not(:disabled) { border-color: var(--bad); }
 .cheat li { margin-bottom: 4px; }
 @media (max-width: 1100px) {
   .layout { grid-template-columns: 1fr; }

@@ -1,5 +1,12 @@
 # 03 — Levels Progression
 
+> **Historical plan — superseded by the shipped 113-level campaign.**
+> For the current per-challenge reference, see the generated documentation
+> index at [`plans/puzzles/README.md`](puzzles/README.md). It covers every
+> Gates level with its truth table, hint ladder, par solution, and authoring
+> notes. The table below is the original 12-level sketch and does not match
+> the shipped level ids or pars.
+
 Par = reference gate count for ★★★ (excluding INPUT/OUTPUT terminals).
 
 | # | id | Name | Allowed (budget) | Par | Spec |

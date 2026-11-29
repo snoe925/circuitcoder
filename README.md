@@ -64,7 +64,9 @@ Core campaign (`src/levels.js`):
 Pack 2 (`src/pack2.js`, 90 levels): Fluency → NAND/NOR Workshops → De Morgan &
 Parity → Everyday Logic stories → Routing → Arithmetic → Codes & Detectors →
 Seven Segments → Debug Ward (fix-the-circuit via `prefill`).
-Details: `plans/03-levels-progression.md`, `plans/puzzles.md`, `plans/puzzles2.md`.
+Details: `plans/puzzles.md`, `plans/puzzles2.md`. Per-challenge specs,
+hint ladders, par netlists, and authoring notes live in
+[`plans/puzzles/README.md`](plans/puzzles/README.md).
 
 ## Code layout
 

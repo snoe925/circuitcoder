@@ -1,5 +1,10 @@
 # Circuit Coder (Browser Remake) — Overview Plan
 
+> **Historical plan.** The shipped game is larger than this original sketch:
+> 113 Gates levels across 14 chapters, plus Clocked (12), CMOS Lab (12), and
+> Op-Amp Lab (8). See [`README.md`](../README.md) and
+> [`plans/puzzles/README.md`](puzzles/README.md) for the current scope.
+
 ## Goal
 Recreate the iPad classic **Circuit Coder / Circuitry-style** game for the browser:
 build small combinational logic circuits and solve truth-table challenges.
@@ -44,6 +49,13 @@ tests/levels.test.mjs
 package.json
 README.md
 ```
+
+## Puzzle documentation
+
+Every Gates-campaign challenge has a generated reference document under
+[`plans/puzzles/`](puzzles/README.md): truth table, teaching goal, hint
+ladder, par netlist, common mistakes, and a draft in-game hint. Start at the
+[documentation index](puzzles/README.md).
 
 ## Success criteria
 1. All 12 levels solvable with allowed parts (proven by reference solutions in tests).

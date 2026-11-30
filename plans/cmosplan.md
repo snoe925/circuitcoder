@@ -1,8 +1,16 @@
 # CMOS Lab (+ Op-Amp Lab) — New Play Mode Plan
 
-Proposal for a second play mode family next to the binary gate bench:
+> **Shipped** (Phase 1 CMOS C1–C12 + Phase 2 Op-Amp O1–O8). Engines/UIs/
+> catalogues/references/progress are in-tree. **Remaining open work called
+> out here: CMOS debug-prefill levels** (same `prefill` idea as Gates Debug
+> Ward). Draft table ids below omit the live `c-` / `o-` prefixes and some
+> names differ (`nmos-sw` → `c-nmos`, `power` → `c-power`, …) — trust
+> `src/cmos-levels.js` / `src/analog-levels.js` and
+> [`puzzles/README.md`](puzzles/README.md). Index: [`README.md`](README.md).
+
+Proposal (executed) for a second play mode family next to the binary gate bench:
 **CMOS Lab** (build gates from transistors, diodes, resistors) first,
-**Op-Amp Lab** (analog, idealized) second. This doc is design-only; no code.
+**Op-Amp Lab** (analog, idealized) second.
 
 ## Why this mode, why this order
 
@@ -19,10 +27,10 @@ Proposal for a second play mode family next to the binary gate bench:
 
 ## Mode select UX
 
-Top bar gains a third tab: `Gates | CMOS Lab | (Op-Amp Lab, later)`.
+Top bar modes (as shipped): `Gates | CMOS Lab | Op-Amp Lab | Clocked`.
 Each mode has its own chapter list, `allowed` parts, and progress
-(`save.cmos = { unlocked, stars }`, same shape as today). Shared: stars,
-palette/budget UI, truth-table panel style, sandbox per mode.
+(`save.cmos = { unlocked, stars }`, same shape as Gates). Shared: stars,
+palette/budget UI, truth-table / results panel style, sandbox per mode.
 
 ## Phase 1 — CMOS Lab (switch-level, binary + X)
 
@@ -67,20 +75,22 @@ Switch-level network with three node states and two strengths:
 
 ### CMOS Lab chapters (12 levels)
 
-| # | id | Name | Parts | Tests |
-|---|----|------|-------|-------|
-| C1 | `power` | Power It Up | VDD, GND, probe | Wire VDD→lamp (1), GND→lamp (0). Learn rails. |
-| C2 | `nmos-sw` | NMOS Switch | NMOS, VDD/GND, IN | Pass VDD to lamp only when gate IN=1. |
-| C3 | `pmos-sw` | PMOS Switch | PMOS… | Pass only when gate IN=0. |
-| C4 | `rtl-inv` | Resistor Inverter | PULLUP, NMOS | Pull-up + pull-down: Y=¬A (RTL style, meets `X` if pull-up missing — first FLOAT lesson). |
-| C5 | `cmos-inv` | CMOS Inverter | PMOS+NMOS | The 2-transistor classic. Pull-up network ↔ pull-down network. |
-| C6 | `cmos-nand` | CMOS NAND | 2 PMOS (parallel) + 2 NMOS (series) | 4T NAND. |
-| C7 | `cmos-nor` | CMOS NOR | 2 PMOS (series) + 2 NMOS (parallel) | 4T NOR. |
-| C8 | `cmos-and` | AND from NAND+INV | 6T | Reuse pattern: NAND then inverter. |
-| C9 | `diode-and` | Diode AND | 2 diodes + PULLUP | Pre-history: wired-AND pulls low; needs the pull-up (FLOAT lesson again). |
-| C10 | `dtl-nand` | DTL NAND | Diode AND + NPN inverter | Diode logic drives a transistor — the 1960s. |
-| C11 | `tgate` | Transmission Gate | NMOS+PMOS parallel, complementary gates | Pass A when S=1 (S to NMOS, ¬S to PMOS — needs an inverter, 3 parts + INV). |
-| C12 | `sr-latch` | SR Latch (capstone) | 2× CMOS NOR (8T) | Cross-coupled NORs; tests: set, reset, hold (fixed-point stable states — no clocks needed). |
+Draft ids in this table → live ids in parentheses (`src/cmos-levels.js`).
+
+| # | id (draft → live) | Name | Parts | Tests |
+|---|-------------------|------|-------|-------|
+| C1 | `power` → `c-power` | Power It Up | VDD, GND, probe | Wire VDD→lamp (1), GND→lamp (0). Learn rails. |
+| C2 | `nmos-sw` → `c-nmos` | NMOS Switch | NMOS, VDD/GND, IN | Pass VDD to lamp only when gate IN=1. |
+| C3 | `pmos-sw` → `c-pmos` | PMOS Switch | PMOS… | Pass only when gate IN=0. |
+| C4 | `rtl-inv` → `c-rtl` | Resistor Inverter | PULLUP, NMOS | Pull-up + pull-down: Y=¬A (RTL style, meets `X` if pull-up missing — first FLOAT lesson). |
+| C5 | `cmos-inv` → `c-inv` | CMOS Inverter | PMOS+NMOS | The 2-transistor classic. Pull-up network ↔ pull-down network. |
+| C6 | `cmos-nand` → `c-nand` | CMOS NAND | 2 PMOS (parallel) + 2 NMOS (series) | 4T NAND. |
+| C7 | `cmos-nor` → `c-nor` | CMOS NOR | 2 PMOS (series) + 2 NMOS (parallel) | 4T NOR. |
+| C8 | `cmos-and` → `c-and` | AND from NAND+INV | 6T | Reuse pattern: NAND then inverter. |
+| C9 | `diode-and` → `c-diode` | Diode AND | 2 diodes + PULLUP | Pre-history: wired-AND pulls low; needs the pull-up (FLOAT lesson again). |
+| C10 | `dtl-nand` → `c-dtl` | DTL NAND | Diode AND + NPN inverter | Diode logic drives a transistor — the 1960s. |
+| C11 | `tgate` → `c-tgate` | Transmission Gate | NMOS+PMOS parallel, complementary gates | Pass A when S=1 (S to NMOS, ¬S to PMOS — needs an inverter, 3 parts + INV). |
+| C12 | `sr-latch` → `c-sr` | SR Latch (capstone) | 2× CMOS NOR (8T) | Cross-coupled NORs; tests: set, reset, hold (fixed-point stable states — no clocks needed). |
 
 Par = transistor/resistor counts above; budgets exact-fit early, +1–2 later.
 
@@ -124,16 +134,18 @@ a fresh start — physically honest (power-on with inputs asserted).
 
 ### Op-Amp Lab chapters (8 levels, DC only)
 
-| # | id | Name | Circuit | Lesson |
-|---|----|------|---------|--------|
-| O1 | `follow` | Voltage Follower | Out↔−, source→+ | Buffers; Vout=Vin. |
-| O2 | `comp` | Comparator | Open loop, Vref divider | Bang-bang at threshold; saturation. |
-| O3 | `noninv` | Non-inverting Amp | Rf/R1 network, G=1+Rf/R1=11 | Gain from resistors; read the curve slope. |
-| O4 | `inv` | Inverting Amp | G=−Rf/R1=−10 | Sign flip + gain. |
-| O5 | `sum` | Summing Amp | Two inputs, weighted | Superposition made tangible. |
-| O6 | `schmitt` | Schmitt Trigger | Positive feedback | Two thresholds; hysteresis loop on the plot. |
-| O7 | `diff` | Difference Amp | 4-resistor | Amplifies (A−B); common-mode rejection idea. |
-| O8 | `clip` | Clipping Lab (capstone) | Amp driven into rails | Design gain so a 2V sine-DC sweep clips exactly at ±Vsat. |
+Draft ids → live `o-*` ids (`src/analog-levels.js`).
+
+| # | id (draft → live) | Name | Circuit | Lesson |
+|---|-------------------|------|---------|--------|
+| O1 | `follow` → `o-follow` | Voltage Follower | Out↔−, source→+ | Buffers; Vout=Vin. |
+| O2 | `comp` → `o-comp` | Comparator | Open loop, Vref divider | Bang-bang at threshold; saturation. |
+| O3 | `noninv` → `o-noninv` | Non-inverting Amp | Rf/R1 network, G=1+Rf/R1=11 | Gain from resistors; read the curve slope. |
+| O4 | `inv` → `o-inv` | Inverting Amp | G=−Rf/R1=−10 | Sign flip + gain. |
+| O5 | `sum` → `o-sum` | Summing Amp | Two inputs, weighted | Superposition made tangible. |
+| O6 | `schmitt` → `o-schmitt` | Schmitt Trigger | Positive feedback | Two thresholds; hysteresis loop on the plot. |
+| O7 | `diff` → `o-diff` | Difference Amp | 4-resistor | Amplifies (A−B); common-mode rejection idea. |
+| O8 | `clip` → `o-clip` | Clipping Lab (capstone) | Amp driven into rails | Design gain so a 2V sine-DC sweep clips exactly at ±Vsat. |
 
 Non-goals (explicit): no capacitors/inductors, no transient/AC analysis,
 no non-ideal specs (offset, slew, GBW) — "ideal + rails" only.
@@ -171,16 +183,16 @@ no non-ideal specs (offset, slew, GBW) — "ideal + rails" only.
 3. [x] C1–C12 levels + references (`src/cmos-levels.js`,
    `tests/cmos-levels.test.mjs` — all at par); progress plumbing per mode
    (`save.cmos`, mode tab, chapter list, CMOS Playground card).
-4. Op-amp: `src/analog.js` (MNA + saturation) + tests, then bench UI
+4. [x] Op-amp: `src/analog.js` (MNA + saturation) + tests, then bench UI
    (gradient wires, probes, transfer plot), then O1–O8.
-5. E2E + docs (README modes section, help cheat-sheets).
+5. [x] E2E + docs (README modes section, help cheat-sheets).
 
 Status: Phase 1 (CMOS) and Phase 2 bench shipped — `src/analog.js` (MNA +
 consistency-search saturation + hysteresis sweep), O1–O8 catalogue with
 references at par, analog bench (`src/analog-ui.js`: gradient wires,
 voltmeter probes, transfer-curve plot, source sliders, click-to-step
 resistors), per-mode progress, playgrounds, help cheat-sheets.
-Remaining: CMOS debug-prefill levels.
+**Remaining (content, not engine):** CMOS debug-prefill levels.
 
 Done = new tab(s) playable end-to-end with the same quality bar:
 exhaustive or sampled tests per level, reference builds in-repo, stars,

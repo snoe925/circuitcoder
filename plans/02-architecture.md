@@ -1,11 +1,17 @@
 # 02 — Architecture
 
-## Principles
-- **Engine is pure.** `src/engine.js` has zero DOM imports; importable from Node tests and browser.
-- **No dependencies, no bundler.** ES modules via `<script type="module">`. Tests use `node:test` + `node:assert/strict`.
-- **Single source of truth:** `Circuit` object `{ nodes: Map, wires: Map }`; UI mutates it, then calls `simulate(circuit, inputVector)`.
+> **Still useful for the Gates combinational engine** (`src/engine.js`). The
+> game now also ships separate pure simulators: `src/cmos.js`, `src/analog.js`,
+> `src/clocked.js`. Treat the “v2 extensions” section at the bottom as a mix of
+> **already shipped** (sequential / multi-mode) and **still deferred** items —
+> see [`plans/README.md`](README.md).
 
-## Data model
+## Principles
+- **Engine is pure.** Simulation modules have zero DOM imports; importable from Node tests and browser.
+- **No dependencies, no bundler.** ES modules via `<script type="module">`. Tests use `node:test` + `node:assert/strict`.
+- **Single source of truth (per mode):** circuit / netlist object; UI mutates it, then calls the mode’s evaluate/simulate API.
+
+## Data model (Gates)
 ```js
 // Node
 { id: 'n3', type: 'AND', x: 120, y: 80, name?: 'A' }
@@ -43,24 +49,33 @@ Complexity O(passes × (nodes+wires)) — trivial for <200 nodes, runs per keyst
 
 Also exports: `createCircuit()`, `addNode()`, `removeNode()`, `addWire()` (validates pin kinds + dedup), `removeWire()`, `validateWire()`, `truthTable()` helper, `GATE_DEFS`, `computeGate()`.
 
-## UI (`src/app.js`)
-- State: `currentMode: 'challenge'|'sandbox'`, `levelIndex`, `circuit`, `inputStates: Map`, `selected`, `pendingWire`.
-- Rendering: one SVG layer (wires as `<path>` cubic beziers) + one HTML layer (nodes as `<div>`). Re-render wires on every state change; node positions updated via transform during drag (no full rerender).
-- Live sim after every mutation; wire `data-v` attribute drives CSS color.
-- No framework; ~700 lines, sectioned: store, palette, canvas, wiring, sim bridge, verification, level select, sandbox.
+## UI (`src/app.js` + mode UIs)
+- State includes mode (Gates / CMOS / Op-Amp / Clocked), level index, circuit/netlist, input states, selection, pending wire.
+- Rendering: SVG wires + HTML nodes (Clocked reuses gate art with a tick simulator; CMOS/analog have dedicated UI modules).
+- Live sim after every mutation; wire attributes drive CSS color.
+- No framework; ES modules only.
 
 ## Persistence (`src/store.js`)
-- Key `circuitcoder.v1`: `{ unlocked: number, stars: {levelId: 0..3}, sandbox: {nodes, wires} }`.
+- Key `circuitcoder.v1` with per-mode progress buckets (unlocked / stars) plus sandbox snapshots as implemented.
 - Defensive JSON parse; version check.
 
-## Levels (`src/levels.js`)
-- `LEVELS: [{ id, name, tag, briefing, allowed: {AND:2,...}, par: number, inputs: ['A','B',...], outputs: ['Y',...], tests: [{in:[0,1], out:[1]}] }]`.
-- Tests reference-solve each level at test time (see `tests/levels.test.mjs`) so an unsolvable level fails CI.
+## Levels
+- Gates: `src/levels.js` + `src/pack2.js` (113 total). Other modes: `src/clocked-levels.js`, `src/cmos-levels.js`, `src/analog-levels.js`.
+- Shape (Gates): `{ id, name, tag, briefing, allowed, par, inputs, outputs, tests, … }` (+ `prefill` for Debug Ward).
+- Tests reference-solve each level so an unsolvable level fails CI.
 
 ## Testing strategy
-- `tests/engine.test.mjs`: truth tables for all 6 gates + NOT, unconnected→0, fanout, deletion, cycle→UNSTABLE, addWire validation, 100-gate chain perf sanity.
-- `tests/levels.test.mjs`: every level has ≥1 test case, allowed parts can realize solution (builds reference circuit programmatically per level, runs `evaluateLevel`, asserts pass), budgets non-negative, par ≥ minimal gates.
-- UI is not unit-tested (DOM); verified manually via checklist in README.
+- Engine / mode unit tests for truth tables, edge cases, FLOAT/SHORT / waveforms as applicable.
+- Level tests: every level has tests + coded reference at/under par + budgets.
+- UI is not unit-tested (DOM); verified via e2e / manual checklist.
 
-## v2 extensions (not now)
-Sub-circuits, 3+ input gates, buses, sequential elements, share links (URL-encoded circuits), sound.
+## Extensions — shipped vs still deferred
+
+**Shipped since this doc was written (do not re-plan as “v2”):**
+- Sequential / Clocked mode (`src/clocked.js` + traces).
+- CMOS Lab and Op-Amp Lab (`src/cmos.js`, `src/analog.js`).
+- Wider Gates catalogue (Pack 2), boolean authoring tools, expression / K-map player aids, debug `prefill`.
+
+**Still deferred (need an explicit product decision):**
+- User sub-circuits / reusable chips, first-class multi-bit buses, shareable URL-encoded circuits, sound.
+- Op-amp AC/transient / non-ideal device models; clocked setup/hold / multi-phase / RAM cookbook — see mode plans.

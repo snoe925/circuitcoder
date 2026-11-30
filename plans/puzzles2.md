@@ -1,10 +1,16 @@
 # Puzzles 2 — 100-Puzzle Master Plan
 
-100 new puzzles for Circuit Coder, all designed for the **current engine**
-(combinational only, 2-input gates, `evaluateLevel` over arbitrary test
-lists). Numbered **N01–N100** so they can be built in any order. Pack 1
-(levels 1–12) and `plans/puzzles.md` (Pack 2, levels 13+) are untouched;
-these slot in as levels 14+ after Pack 2, or interleaved by difficulty.
+> **Shipped.** This is the Pack 2 design ledger (N01–N100). Content lives in
+> `src/pack2.js` and is merged into the live Gates campaign (see chapter
+> tables in [`puzzles/README.md`](puzzles/README.md)). N-numbers are the plan
+> ledger only — **campaign indices and string ids** are authoritative; some
+> draft pars differ from shipped (e.g. `crossbar` sketch par 8 → shipped 7).
+> Do not re-implement from this file. Index: [`README.md`](README.md).
+
+100 puzzles for the **Gates** engine (combinational only, 2-input gates,
+`evaluateLevel` over arbitrary test lists). Numbered **N01–N100** in this
+ledger. Early core ramp + interleaved workshops produced the full **113**
+Gates levels; the alternate sketch in [`puzzles.md`](puzzles.md) is superseded.
 
 ## Global conventions
 
@@ -154,11 +160,12 @@ Notes: `custom-10` = BCD digits 0–9 as 10 hand-written test vectors
 (4-bit input, invalid codes 10–15 untested). Implemented with `busparity`
 instead of a third parity5 copy so all 100 ids are unique.
 
-## I. Debug ward (N91–N100) — needs `prefill` support
+## I. Debug ward (N91–N100) — `prefill` (shipped)
 
-New level field: `prefill: { nodes, wires }` loaded editable on the bench;
-player fixes the bug, then Check passes. Small loader addition, no engine
-change (verification is still truth-table based).
+Level field: `prefill: { nodes, wires }` loaded editable on the bench;
+player fixes the bug, then Check passes. Verification stays truth-table based.
+(CMOS Lab does **not** yet have an analogous debug-prefill pack — see
+[`cmosplan.md`](cmosplan.md).)
 
 | # | id | Name | Bug | Fix size |
 |---|----|------|-----|----------|
@@ -173,14 +180,14 @@ change (verification is still truth-table based).
 | N99 | `dbg-dec` | Decoder Typo | Y2 minterm uses ¬A instead of A | Move 1 wire |
 | N100 | `dbg-par` | Flipped Parity | Extra NOT on parity output | Delete 1 gate |
 
-## Build batches & acceptance
+## Build batches & acceptance — completed
 
-1. **Batch 1 (no code changes):** A, D, E, F, G, H-codes — pure `levels.js` data.
-2. **Batch 2:** B, C (verify NAND/NOR reference builds in tests first).
-3. **Batch 3:** H 7-seg — K-map minimization per segment, attach minimized
-   reference + set final par from the reference count.
-4. **Batch 4 (tiny loader feature):** I — add `prefill` to the level schema,
-   loader places it, everything else unchanged.
-5. Per-puzzle acceptance (from `plans/puzzles.md`): catalogue entry, budgets,
-   par, reference build passing in `tests/levels.test.mjs`, 3-stars-at-par,
-   phone playtest. Showcase e2e solves for N50, N55, N74, N91.
+All batches below shipped (catalogue + references + `prefill` Debug Ward).
+Keep as historical build order only:
+
+1. **Batch 1:** A, D, E, F, G, H-codes — level data.
+2. **Batch 2:** B, C (NAND/NOR reference builds).
+3. **Batch 3:** H 7-seg — K-map minimization + final pars from references.
+4. **Batch 4:** I — `prefill` schema + loader.
+5. House acceptance: catalogue entry, budgets, par, reference in tests,
+   3-stars-at-par; regenerate `plans/puzzles/` after data changes.

@@ -1,5 +1,10 @@
 # Puzzle documentation
 
+> Generated mirror of live level data. Design-plan index:
+> [`plans/README.md`](../README.md). **SSOT:** `src/*-levels.js` /
+> `src/levels.js` + `src/pack2.js` (+ Gates solutions) — edit code, then
+> regenerate; do not treat these markdown files as the primary edit surface.
+
 One document per challenge across all four benches — Gates, Clocked, CMOS Lab, and Op-Amp Lab — generated from the level data (and, for Gates, the par-solution builders). Truth tables, waveforms, and Gates par netlists therefore cannot drift from the game; curated mode builds are checked against the reference tests.
 
 **Why this exists:** the in-game briefing is intentionally short. These docs capture the full spec, the teaching goal, a progressive hint ladder, the par solution, common mistakes, and a draft in-game hint so hints can be authored and reviewed consistently.

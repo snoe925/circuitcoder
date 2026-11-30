@@ -1,17 +1,16 @@
 # Boolean Tools Plan — expressions, K-map reduction, circuit synthesis
 
-Coding plan for developer tooling (and later player-facing aids) around
-boolean expressions. Motivated by Pack 2 authoring: the 7-seg covers were
-minimized with a throwaway Quine–McCluskey script in `/tmp` — this plan
-promotes that into tested, reusable modules plus an expression sublanguage
-so future levels can be authored as **write expr → minimize → emit level**.
+> **Shipped.** Modules `src/expr.js`, `src/minimize.js`, `src/synth.js`,
+> `src/reduce.js`, CLI `scripts/kmap.mjs`, and their tests are in-tree.
+> Player-facing: `circuitExpr` / `outputExprs` power **fx: expressions**;
+> `kmapString` powers **Hint: Karnaugh map** (exhaustive tables; UI hides
+> 2-input levels). No minimized-answer spoiler is shown. Index:
+> [`README.md`](README.md).
 
-Nothing here changes the game engine or UI (all additive, dev-facing first).
-
-> SHIPPED player-facing (separate track, now in game): `circuitExpr` /
-> `outputExprs` in `src/synth.js` power the **fx: expressions** toggle, and
-> `kmapString` powers the per-level **Hint: Karnaugh map** panel
-> (2–4 inputs, exhaustive tables only). No minimized-answer spoiler is shown.
+Coding plan (executed) for developer tooling and player-facing aids around
+boolean expressions. Motivated by Pack 2 authoring: promote Quine–McCluskey
+into tested modules plus an expression sublanguage so levels can be authored
+as **write expr → minimize → emit level**. Additive to the game engine.
 
 ## Part 1 — Boolean expression sublanguage (`src/expr.js`)
 
@@ -133,8 +132,8 @@ compileExpr(circuit, exprStr, insByVar, outId, { target: "aon"|"nand"|"nor" })
 3. npm test                                        # reference proves solvability
 ```
 
-Later (player-facing, separate plan): "expression view" toggle on the bench
-and a K-map hint panel per level — both can consume these same modules.
+Player-facing expression view and K-map hint panel ship and consume these
+same modules (see banner at top).
 
 ## File layout
 
@@ -161,14 +160,12 @@ tests/synth.test.mjs      # compiled circuits pass their own expr tables; NAND/N
 - Tech-map: NAND/NOR-compiled references for all Pack-1 gates pass;
   gate counts match workshop pars.
 
-## Acceptance & order
+## Acceptance & order — completed
 
-1. `src/expr.js` + tests (no dependencies beyond engine).
-2. `src/minimize.js` + tests (port `/tmp` QM, add kmapString/coverString).
-3. `scripts/kmap.mjs` wired to both.
-4. `src/synth.js` (move `buildSOP`, add estimator + NAND/NOR maps);
-   migrate `tests/pack2.test.mjs` helpers onto it (tests stay green).
-5. Docs: README authoring section ("designing a level with kmap.mjs").
+1. [x] `src/expr.js` + tests (no dependencies beyond engine).
+2. [x] `src/minimize.js` + tests (QM + kmapString/coverString).
+3. [x] `scripts/kmap.mjs` wired to both.
+4. [x] `src/synth.js` (buildSOP, estimator, NAND/NOR maps, compileExpr).
+5. [x] Docs / player surfaces (expressions + K-map hint).
 
-Done = `npm test` green + authoring a new level end-to-end via the CLI
-in under 5 minutes.
+Done criterion met: `npm test` green + authoring via the CLI.

@@ -24,6 +24,7 @@ import { outputExprs } from "./synth.js";
 import { kmapString } from "./minimize.js";
 import { createCmosUI } from "./cmos-ui.js";
 import { createAnalogUI } from "./analog-ui.js";
+import { renderPlayHints, resetPlayHints } from "./play-hints-ui.js";
 
 const W = 960;
 const H = 540;
@@ -106,6 +107,7 @@ const state = {
   reduceIdx: 0,
   quickstartDismissed: false,
   hintDismissed: false,
+  playHintCount: 0,
 };
 let clockTimer = null;
 let suppressPalClick = 0;
@@ -146,6 +148,8 @@ function clearPostSolveView() {
   state.reduceSteps = [];
   state.reduceIdx = 0;
   state.hintDismissed = false;
+  state.playHintCount = 0;
+  resetPlayHints();
   const ch = $("#concept-hint");
   if (ch) delete ch.dataset.dismissed;
 }
@@ -1036,6 +1040,7 @@ function renderSpec() {
       .map(([t, n]) => `${t}×${n}`)
       .join(" · ") || "clock + wires";
     $("#level-budget").textContent = `Budget: ${budget} · Par: ${level.par} parts · Parts used: ${countGates(state.circuit)} · ${level.ticks} ticks`;
+    renderPlayHints(level, state);
     renderClockedTable();
     renderTraces();
   } else if (isChallenge) {
@@ -1048,6 +1053,7 @@ function renderSpec() {
     $("#level-budget").textContent = `Budget: ${budget} · Par: ${level.par} gates · Gates used: ${countGates(state.circuit)}`;
     $("#quickstart").hidden = state.quickstartDismissed || state.levelIndex > 2 || !!save.stars[level.id];
     $("#par-banner").hidden = !state.viewingPar;
+    renderPlayHints(level, state);
     renderSegDisplay();
     renderTruthTable();
     renderPostSolve();
@@ -1055,6 +1061,7 @@ function renderSpec() {
     $("#quickstart").hidden = true;
     $("#par-banner").hidden = true;
     $("#post-solve").hidden = true;
+    renderPlayHints(null, state);
     setCheckReady(false);
     if (inClockedBench()) {
       $("#sandbox-info").textContent = `Parts: ${countGates(state.circuit)} · Wires: ${Object.keys(state.circuit.wires).length}${

@@ -13,6 +13,7 @@ import {
 } from "./cmos.js";
 import { LEVELS_CMOS } from "./cmos-levels.js";
 import { starsFor } from "./levels.js";
+import { renderPlayHints, resetPlayHints } from "./play-hints-ui.js";
 
 export const CMOS_SIZE = {
   NMOS: { w: 84, h: 104 }, PMOS: { w: 84, h: 104 }, NPN: { w: 84, h: 104 },
@@ -208,6 +209,7 @@ export function createCmosUI(deps) {
     S.selected = null; S.pending = null; S.lastResults = null;
     S.spawn = 0; S.seq = 1;
     const lv = level();
+    resetPlayHints(lv.id);
     lv.inputs.forEach((name, i) => {
       const d = addDeviceUI("IN", 30, 60 + i * 110, { locked: true, name });
       S.inIds.push(d.id);
@@ -599,8 +601,10 @@ export function createCmosUI(deps) {
       const budget = Object.entries(lv.allowed).map(([t, n]) => `${t}×${n}`).join(" · ") || "rails only";
       const used = Object.values(S.devices).filter((d) => d.kind !== "IN" && d.kind !== "PROBE" && d.kind !== "VDD" && d.kind !== "GND").length;
       $("#level-budget").textContent = `Budget: ${budget} · Par: ${lv.par} parts · Parts used: ${used}`;
+      renderPlayHints(lv);
       renderCmosTable();
     } else {
+      renderPlayHints(null);
       const ndev = Object.keys(S.devices).length, nseg = Object.keys(S.segs).length;
       $("#sandbox-info").textContent = `Devices: ${ndev} · Wires: ${nseg}${
         live?.sim.short ? " · 🔥 SHORT CIRCUIT" : live?.sim.status === "FLOAT" ? " · ? floating nets" : ""}`;

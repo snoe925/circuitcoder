@@ -3,6 +3,8 @@
  * are free bench infrastructure; `allowed` budgets only the parts in
  * CMOS_PARTS. Tests are { in, out } vectors; C12 is stateful (see cmos.js).
  */
+import { applyPlayCopy } from "./play-copy.js";
+
 export const LEVELS_CMOS = [
   { id: "c-power", mode: "cmos", chapter: "CMOS Lab", name: "Power It Up", tag: "Rails",
     briefing: "The bench has power rails: wire VDD to lamp P1 (lights 1) and GND to lamp P2 (dark 0). No inputs on this one.",
@@ -59,3 +61,4 @@ export const LEVELS_CMOS = [
       { in: [0, 0], out: [0, 1] },
     ] },
 ];
+applyPlayCopy(LEVELS_CMOS);

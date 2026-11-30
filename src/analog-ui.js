@@ -9,6 +9,7 @@ import {
 } from "./analog.js";
 import { LEVELS_ANALOG } from "./analog-levels.js";
 import { starsFor } from "./levels.js";
+import { renderPlayHints, resetPlayHints } from "./play-hints-ui.js";
 
 export const ANALOG_SIZE = {
   OPAMP: { w: 120, h: 104 },
@@ -158,6 +159,7 @@ export function createAnalogUI(deps) {
     S.inIds = []; S.probeIds = [];
     S.selected = null; S.pending = null; S.lastResults = null;
     S.spawn = 0; S.seq = 1;
+    resetPlayHints(level()?.id);
     terminals();
     renderAll();
   }
@@ -539,8 +541,10 @@ export function createAnalogUI(deps) {
       const used = countAnalogParts(Object.values(S.devices).reduce((m, d) => (m[d.id] = d, m), {}));
       const total = Object.values(used).reduce((a, b) => a + b, 0);
       $("#level-budget").textContent = `Budget: ${budget} · Par: ${lv.par} parts · Parts used: ${total} · tol ±${lv.tol}V`;
+      renderPlayHints(lv);
       renderAnalogTable();
     } else {
+      renderPlayHints(null);
       const ndev = Object.keys(S.devices).length, nseg = Object.keys(S.segs).length;
       $("#sandbox-info").textContent = `Devices: ${ndev} · Wires: ${nseg}${
         live && !live.sim.ok ? " · doesn't solve — check ground returns" : ""}`;

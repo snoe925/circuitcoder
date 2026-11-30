@@ -4,6 +4,7 @@
  */
 import { allCombos, buildTests } from "./engine.js";
 import { LEVELS_PACK2 } from "./pack2.js";
+import { applyPlayCopy } from "./play-copy.js";
 
 export { allCombos, buildTests };
 
@@ -540,6 +541,7 @@ export function unlockedAfterSolve(levelIndex, currentUnlocked, totalLevels = LE
 
 /** Full campaign: Core (23) + Pack 2 (90) = 113 levels. */
 export const LEVELS = [...LEVELS_CORE, ...LEVELS_PACK2];
+applyPlayCopy(LEVELS);
 for (const id of ["or-aoi", "and-oai"]) {
   const lv = getLevel(id);
   if (lv && !lv.hint) lv.hint = DE_MORGAN_HINT;

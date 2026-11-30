@@ -4,6 +4,8 @@
  * Probes are OUTPUT terminals. Waveforms below assume the period-2 clock
  * (edges on odd ticks) and were verified against src/clocked.js.
  */
+import { applyPlayCopy } from "./play-copy.js";
+
 export const LEVELS_CLOCKED = [
   { id: "k-blink", mode: "clocked", chapter: "Clocked", name: "Blink", tag: "Time base",
     briefing: "One wire to start: connect the CLK terminal to the Y probe, then run. The clock starts low and rises on odd ticks — watch the Y lane copy it.",
@@ -77,3 +79,4 @@ export const LEVELS_CLOCKED = [
     inputs: ["HI", "D1", "D0"], clocks: ["CLK"], probes: ["OUT"], ticks: 8,
     tests: [{ in: { HI: 1, D1: 1, D0: 0 }, expect: { OUT: [1, 1, 1, 0, 0, 0, 0, 1] } }] },
 ];
+applyPlayCopy(LEVELS_CLOCKED);

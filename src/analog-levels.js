@@ -3,6 +3,8 @@
  * meters are free bench infrastructure; `allowed` budgets OPAMP/RES only.
  * Tests are { in: [volts...], out: [volts...] } with per-level tol.
  */
+import { applyPlayCopy } from "./play-copy.js";
+
 export const LEVELS_ANALOG = [
   { id: "o-follow", mode: "analog", chapter: "Op-Amp Lab", name: "Voltage Follower", tag: "Buffer",
     briefing: "Wire output back to − and the source to +. The op-amp copies Vin to Vout.",
@@ -37,3 +39,4 @@ export const LEVELS_ANALOG = [
     allowed: { OPAMP: 1, RES: 2 }, par: 3, inputs: ["Vin"], probes: ["Out"], tol: 0.3,
     tests: [{ in: [2], out: [11] }, { in: [-2], out: [-11] }, { in: [0.5], out: [5.5] }] },
 ];
+applyPlayCopy(LEVELS_ANALOG);

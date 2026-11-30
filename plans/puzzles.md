@@ -1,28 +1,28 @@
-# Pack 2 proposal (alternate sketches — mostly superseded)
+# Pack 2 proposal (alternate sketches — superseded)
 
-> NOTE: implemented instead was `plans/puzzles2.md` (100 puzzles N01–N100,
-> shipped as levels 13–112 in `src/pack2.js`). This doc is kept for its
-> alternate briefings and the v2 teaser section below.
+> **Retired as a content plan.** The alternate ~30-puzzle sketch below was
+> **not** what shipped. Implemented instead:
+> [`plans/puzzles2.md`](puzzles2.md) (N01–N100) → `src/pack2.js`, merged into
+> the Gates campaign as levels after the core ramp (see
+> [`plans/puzzles/README.md`](puzzles/README.md)).
+>
+> Keep this file only for **alternate briefings** and the old “v2 teasers”
+> paragraph. **Do not** copy its level numbers, ids, or pars into new work —
+> several ids were reused later with different budgets/pars/order
+> (`not-nand`, `alarm`, `crossbar`, etc.). Index: [`plans/README.md`](README.md).
 
-Proposed follow-up content for Circuit Coder. All puzzles are designed for the
-**current engine** (combinational only, 2-input gates, `evaluateLevel` with
-arbitrary test lists), so each can ship with a coded reference solution in
-`tests/levels.test.mjs` proving solvability — same bar as Pack 1.
+Proposed follow-up content for Circuit Coder (historical). All puzzles were
+designed for the combinational engine (`evaluateLevel`, 2-input gates).
 
-## Design rules for new puzzles
+## Design rules for new puzzles (still good hygiene)
 
-1. **Engine-compatible:** no clocks/latches; single output per gate; fanout OK
-   (needed for NOT-from-NAND etc.); feedback loops stay illegal.
-2. **Canvas fit:** reference uses ≤ ~12 gates (playable on the 960×540 bench).
-3. **Table size:** prefer ≤ 4 inputs (16 exhaustive rows); 5 inputs (32 rows)
-   only for capstones. Non-exhaustive custom test lists allowed (e.g. BCD).
-4. **Each puzzle ships:** `id`, name, tag, briefing with hint, `allowed`
-   budgets, `par` (= reference gate count), `tests`, and a reference build
-   in the levels test.
-5. **Numbering:** Pack 1 stays 1–12 untouched; new campaign chapters become
-   levels 13+. Two easy inserts are marked optional (`*`) if we ever reorder.
+1. **Engine-compatible:** no clocks/latches on the Gates bench; single output per gate; fanout OK; feedback loops stay illegal.
+2. **Canvas fit:** reference uses a playable gate count on the bench.
+3. **Table size:** prefer ≤ 4 inputs (16 exhaustive rows); 5 inputs only for capstones. Non-exhaustive custom test lists allowed (e.g. BCD).
+4. **Each puzzle ships:** `id`, name, tag, briefing, `allowed`, `par`, `tests`, and a reference build in tests.
+5. **Numbering:** this sketch’s “levels 13+” numbering is obsolete — use live campaign indices / string ids.
 
-## Chapter 4 — Universal Workshop (levels 13–16)
+## Chapter 4 — Universal Workshop (levels 13–16) — sketch only
 
 Teaches that NAND is universal by rebuilding basics, *before* the big XOR.
 
@@ -45,57 +45,45 @@ Word-problem framing of small circuits. Same skills, more charm.
 | 17 | `alarm` | Burglar Alarm | AND ×1, OR ×1 | 2 | Armed AND (door OR window): `Y=M∧(D∨W)` |
 | 18 | `sprinkler` | Sprinkler | AND ×1, OR ×1 | 2 | Water when (hot AND dry) OR manual: `Y=(H∧D)∨O` |
 | 19 | `safe` | Safe Lock | AND ×3, OR ×1, NOT ×1 | 4 | Opens on (A∧B)∨(C∧¬B): two codes, second needs C without B |
-| 20 | `veto` | Veto Vote | AND ×4, OR ×3, NOT ×1 | 7 | Pass = majority-of-3 AND no veto: `Y=maj(A,B,C)∧¬V` (maj reuses the L11 pattern + 1 NOT + 1 AND) |
+| 20 | `veto` | Veto Vote | AND ×4, OR ×3, NOT ×1 | 7 | Pass = majority-of-3 AND no veto: `Y=maj(A,B,C)∧¬V` |
 
 ## Chapter 6 — Numbers & Codes (levels 21–27)
 
 | # | id | Name | Allowed | Par | Spec |
 |---|----|------|---------|-----|------|
-| 21 | `gray` | Gray Code | XOR ×1 | 1 | 2-bit binary→Gray: `g1=b1, g0=b1⊕b0` (single-output level: EQ-style, output is g0 given b1,b0? Better: inputs b1,b0, outputs g1,g0 — 1 XOR + direct wire) |
-| 22 | `parity3` | Odd Parity | XOR ×2 | 2 | `P=A⊕B⊕C` (chain two XORs) |
+| 21 | `gray` | Gray Code | XOR ×1 | 1 | 2-bit binary→Gray (shipped as `gray2` / related ids — see pack2) |
+| 22 | `parity3` | Odd Parity | XOR ×2 | 2 | `P=A⊕B⊕C` |
 | 23 | `halfsub` | Half Subtractor | XOR ×1, AND ×1, NOT ×1 | 3 | `D=A⊕B, Bout=¬A∧B` |
-| 24 | `enc42` | 4-to-2 Encoder | OR ×2 | 2 | One-hot I3..I0 → `Y1=I3∨I2, Y0=I3∨I1`. Elegant 2-gate puzzle |
-| 25 | `dec24` | 2-to-4 Decoder | AND ×4, NOT ×2 | 6 | `Yi` = minterm i of (A,B): 2 NOTs + 4 ANDs |
-| 26 | `gt2` | 2-bit Greater-Than | AND ×4, OR ×1, NOT ×3, XOR ×1 | 8 | `GT=(a1∧¬b1)∨(¬(a1⊕b1)∧a0∧¬b0)`; reference: x1, nb1, g1, eq1=¬x1, nb0, t=eq1∧a0, g0=t∧¬b0, Y=g1∨g0 |
-| 27 | `add2` | 2-bit Ripple Adder (capstone) | AND ×4, OR ×2, NOT ×2, XOR ×3 | 7 | Add a1a0+b1b0 → s1s0 + carry: bit0 half-adder (XOR+AND), bit1 full-adder (2 XOR + 2 AND + 1 OR). 4 inputs, 3 outputs, 16 rows |
+| 24 | `enc42` | 4-to-2 Encoder | OR ×2 | 2 | One-hot I3..I0 → `Y1=I3∨I2, Y0=I3∨I1` |
+| 25 | `dec24` | 2-to-4 Decoder | AND ×4, NOT ×2 | 6 | `Yi` = minterm i of (A,B) |
+| 26 | `gt2` | 2-bit Greater-Than | AND ×4, OR ×1, NOT ×3, XOR ×1 | 8 | GT formula as in sketch |
+| 27 | `add2` | 2-bit Ripple Adder (capstone) | … | 7 | Not 1:1 with a single shipped id — see Pack 2 arithmetic chapter |
 
-Note on L21: one output is a direct wire (`g1=b1`) — legal and instructive
-(wiring alone is a valid "gate-free" solution for that bit).
-
-## Expert Annex (optional, levels 28–30)
-
-Bigger benches for veterans; verify canvas comfort in playtesting.
+## Expert Annex (optional, levels 28–30) — sketch only
 
 | # | id | Name | Allowed | Par | Spec |
 |---|----|------|---------|-----|------|
-| 28 | `mux41` | 4:1 MUX | AND ×8, OR ×3, NOT ×2 | 13 | `Y=(¬S1¬S0∧A)∨(¬S1S0∧B)∨(S1¬S0∧C)∨(S1S0∧D)`; each 3-AND from two 2-ANDs |
-| 29 | `prienc` | Priority Encoder | OR ×2, AND ×1, NOT ×1 | 4 | 4-to-2, highest input wins: `Y1=I3∨I2, Y0=I3∨(¬I2∧I1)` |
-| 30 | `seg-e` | 7-seg Segment E (BCD) | AND/OR/NOT/XOR ∞ | ~6 | Custom (non-exhaustive) tests: BCD 0–9 in, segment E on for {0,2,6,8}. Reference via minterms/K-map; exact par set after K-map minimization |
+| 28 | `mux41` | 4:1 MUX | AND ×8, OR ×3, NOT ×2 | 13 | Four-way select |
+| 29 | `prienc` | Priority Encoder | OR ×2, AND ×1, NOT ×1 | 4 | Highest input wins |
+| 30 | `seg-e` | 7-seg Segment E (BCD) | AND/OR/NOT/XOR ∞ | ~6 | Custom BCD tests |
 
 ## Bonus thematic reskins (cheap, optional)
 
-- `stairs` (*): staircase light = XOR framed as two switches, one lamp
-  (reskin of L4 with new briefing; consider "same circuit, new story" bonus).
-- `imply`: `A→B = ¬A∨B` (NOT+OR, par 2) — matches Circuit Snap's IMPLY/NIMPLY set.
-- `nand-mux`: 2:1 MUX from NANDs only (8 NANDs, cf. L16 pattern) — expert alt.
+- `stairs` (*): staircase light = XOR framed as two switches.
+- `imply`: `A→B = ¬A∨B` — shipped in Fluency.
+- `nand-mux`: 2:1 MUX from NANDs — see NAND workshop in Pack 2.
 
-## Ordering & difficulty curve
+## Acceptance checklist (per puzzle) — still the house bar
 
-13–14 warmups → 15–16 De Morgan thinking → 17–18 easy word problems →
-19–20 multi-gate stories → 21–23 codes/arithmetic ramp → 24–25 encoder/
-decoder pair → 26–27 comparators/adders peak → 28–30 experts. Par ladder:
-1,2,3,4,2,2,4,7,1,2,3,2,6,8,7,13,4,~6 — no spike wider than +2 except the
-deliberate capstones (27, 28).
+- [ ] Catalogue entry with briefing, budgets, par, tests.
+- [ ] Reference build in tests passes within budget at par.
+- [ ] `starsFor` gives 3 stars at par.
+- [ ] Playtest on laptop + phone.
+- [ ] Prefer generating puzzle docs via `scripts/gen-puzzle-docs.mjs`.
 
-## Acceptance checklist (per puzzle)
+## Old “v2 teasers” (partially shipped)
 
-- [ ] Entry in `src/levels.js` with briefing, budgets, par, generated tests.
-- [ ] Reference build in `tests/levels.test.mjs` passes within budget at par.
-- [ ] `starsFor` gives 3 stars at par (existing rule, no change).
-- [ ] Playtest: solvable on a 13" laptop and a phone (canvas scrolls).
-- [ ] E2E: at least the chapter showcase levels (16, 20, 27) get a solve test.
-
-## v2 teasers (NOT this pack — engine work required)
-
-Sequential (SR latch, D flip-flop, ripple counter), multi-bit buses to shrink
-adders/decoders, and player sub-circuits (reusable "chips" like Circuit Snap).
+Sequential (SR latch, D flip-flop, ripple counter), multi-bit buses, and player
+sub-circuits. **Sequential** and a CMOS **SR latch** shipped as separate modes;
+buses and user sub-circuits remain deferred (see
+[`02-architecture.md`](02-architecture.md)).

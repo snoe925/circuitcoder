@@ -1,8 +1,13 @@
 # Clocked Mode Plan — sequential logic, traces, dividers
 
-Design for a fourth bench, **Clocked**, bringing synchronous sequential
-logic to Circuit Coder: flip-flops, clocks, delay lines, ripple counters,
-shift registers, and a timing-diagram trace viewer. Design-only; no code.
+> **Shipped** end-to-end (K1–K12): `src/clocked.js`, `src/clocked-levels.js`,
+> traces/transport, references at par, mode progress. Live ids match the
+> `k-*` table below. Index: [`README.md`](README.md) ·
+> [`puzzles/clocked/`](puzzles/README.md).
+
+Design (executed) for a fourth bench, **Clocked**, bringing synchronous
+sequential logic to Circuit Coder: flip-flops, clocks, delay lines, ripple
+counters, shift registers, and a timing-diagram trace viewer.
 
 ## Why this shape
 
@@ -118,7 +123,7 @@ allow manual clocking: an IN wired to CLK advances on toggle; same engine).
    ripple pair, which is Qb-clocked falling-edge style.
 5. [x] E2E + docs (README modes, help sequential cheat-sheet).
 
-Done = fifth tab playable with the house bar: exact waveform tests per
+Done = Clocked tab playable with the house bar: exact waveform tests per
 level, in-repo references, stars, playground, `test:all` green. Deliberate
-non-goals: setup/hold/metastability, async ripple hazards analysis,
-multi-phase clocks, RAM/ROM parts (a later cookbook).
+non-goals (still deferred): setup/hold/metastability, async ripple hazards
+analysis, multi-phase clocks, RAM/ROM parts (a later cookbook).

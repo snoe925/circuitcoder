@@ -306,7 +306,11 @@ export function createAnalogUI(deps) {
         b.className = "pin cpin" + (isPending ? " pending" : "") + (S.pending && !isPending ? " compat" : "");
         b.dataset.dev = dev.id;
         b.dataset.pin = p;
-        b.setAttribute("aria-label", `Pin ${p} of ${dev.name ?? dev.id}.`);
+        // Label multi-pin parts (+/−/OUT, resistor ends) so wiring is operable.
+        if (dev.kind === "OPAMP" || dev.kind === "RES" || dev.kind === "VSRC") {
+          b.textContent = p;
+        }
+        b.setAttribute("aria-label", `Pin ${p} of ${dev.name ?? dev.kind}.`);
         b.style.left = `${a.x - PIN_R}px`;
         b.style.top = `${a.y - PIN_R}px`;
         b.addEventListener("pointerdown", (e) => {
@@ -421,7 +425,8 @@ export function createAnalogUI(deps) {
     } else {
       S.pending = { dev: devId, pin };
       S.selected = null;
-      setStatus("Pin selected: click another pin to connect. Esc cancels.");
+      const d = S.devices[devId];
+      setStatus(`Pin ${pin} on ${d?.kind ?? "part"} selected: click another pin to connect. Esc cancels.`);
     }
     renderDevices();
     renderSegs();

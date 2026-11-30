@@ -31,6 +31,24 @@ export function devicePins(kind) {
   return ["Y"]; // VDD/GND/IN
 }
 
+/** Human-readable pin role for status / aria (operability). */
+export function pinRole(kind, pin) {
+  if (kind === "NMOS" || kind === "PMOS") {
+    if (pin === "G") return "gate G";
+    if (pin === "A") return "channel A (top)";
+    if (pin === "B") return "channel B (bottom)";
+  }
+  if (kind === "NPN") {
+    if (pin === "G") return "base";
+    if (pin === "A") return "collector (top)";
+    if (pin === "B") return "emitter (bottom)";
+  }
+  if (kind === "DIODE") return pin === "A" ? "anode A" : "cathode K";
+  if (kind === "RESISTOR") return `end ${pin}`;
+  if (kind === "PROBE") return "probe input";
+  return `pin ${pin}`;
+}
+
 /** Pin anchor in device-local coords (center of the 24px hit target). */
 export function pinAnchor(kind, pin) {
   const { w, h } = CMOS_SIZE[kind];
@@ -372,7 +390,11 @@ export function createCmosUI(deps) {
         b.className = "pin cpin" + (isPending ? " pending" : "") + (S.pending && !isPending ? " compat" : "");
         b.dataset.dev = dev.id;
         b.dataset.pin = p;
-        b.setAttribute("aria-label", `Pin ${p} of ${dev.name ?? dev.id}. Activate to start or finish a wire.`);
+        // Show pin letters on multi-pin parts so G/A/B (and A/K) are operable.
+        if (dev.kind !== "IN" && dev.kind !== "PROBE" && dev.kind !== "VDD" && dev.kind !== "GND") {
+          b.textContent = p;
+        }
+        b.setAttribute("aria-label", `${pinRole(dev.kind, p)} of ${dev.name ?? dev.kind}. Activate to start or finish a wire.`);
         b.style.left = `${a.x - PIN_R}px`;
         b.style.top = `${a.y - PIN_R}px`;
         b.addEventListener("pointerdown", (e) => {
@@ -473,7 +495,9 @@ export function createCmosUI(deps) {
     } else {
       S.pending = { dev: devId, pin };
       S.selected = null;
-      setStatus("Pin selected: click another pin to connect. Esc cancels.");
+      const d = S.devices[devId];
+      const role = d ? pinRole(d.kind, pin) : pin;
+      setStatus(`${role} selected on ${d?.kind ?? "part"}: click another pin to connect. Esc cancels.`);
     }
     renderDevices();
     renderSegs();

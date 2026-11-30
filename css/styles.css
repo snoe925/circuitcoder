@@ -232,8 +232,13 @@ svg.gate { display: block; }
 .type-INPUT, .type-OUTPUT { border-style: dashed; border-width: 2px; }
 .type-INPUT { border-color: var(--on); }
 .type-OUTPUT { border-color: var(--accent); }
-.pin {
-  position: absolute; width: 24px; height: 24px; border-radius: 50%;
+.pin.cpin {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #e8eefc;
+}
+.pin {  position: absolute; width: 24px; height: 24px; border-radius: 50%;
   background: #0b1122; border: 3px solid var(--muted); cursor: crosshair; padding: 0;
   display: flex; align-items: center; justify-content: center;
   font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted);

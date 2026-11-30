@@ -46,4 +46,12 @@ describe("play-copy overlays", () => {
     assert.deepEqual(getPlayHints({ id: "x" }), []);
     assert.deepEqual(getPlayHints(null), []);
   });
+
+  it("every shipped level has a playability briefing and hints", () => {
+    const all = [...LEVELS, ...LEVELS_CMOS, ...LEVELS_CLOCKED, ...LEVELS_ANALOG];
+    for (const lv of all) {
+      assert.ok((lv.briefing || "").length >= 40, `${lv.id} briefing too short`);
+      assert.ok(Array.isArray(lv.hints) && lv.hints.length >= 2, `${lv.id} needs ≥2 hints`);
+    }
+  });
 });

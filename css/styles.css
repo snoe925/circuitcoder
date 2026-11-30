@@ -45,6 +45,18 @@ body {
   background: #0b1122; border-radius: 6px; padding: 8px; overflow-x: auto;
   font-size: 12px; line-height: 1.5; margin: 8px 0 4px;
 }
+.play-hints .play-hints-body { margin-top: 8px; }
+.play-hints .play-hint-step {
+  margin: 0 0 10px; padding: 8px 10px;
+  background: #0b1122; border-radius: 6px; border-left: 3px solid var(--accent);
+}
+.play-hints .play-hint-title { font-weight: 700; color: #bfdbfe; font-size: 13px; margin-bottom: 4px; }
+.play-hints .play-hint-step p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--txt); }
+.play-hints .play-hint-formula {
+  margin: 6px 0 0; padding: 6px 8px; font-size: 12px; line-height: 1.4;
+  background: #060a14; border-radius: 4px; color: #e2e8f0;
+}
+.play-hints #play-hint-next { margin-top: 4px; width: 100%; }
 .top-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .btn {
   background: var(--panel2); color: var(--txt); border: 1px solid var(--line);
@@ -220,8 +232,13 @@ svg.gate { display: block; }
 .type-INPUT, .type-OUTPUT { border-style: dashed; border-width: 2px; }
 .type-INPUT { border-color: var(--on); }
 .type-OUTPUT { border-color: var(--accent); }
-.pin {
-  position: absolute; width: 24px; height: 24px; border-radius: 50%;
+.pin.cpin {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #e8eefc;
+}
+.pin {  position: absolute; width: 24px; height: 24px; border-radius: 50%;
   background: #0b1122; border: 3px solid var(--muted); cursor: crosshair; padding: 0;
   display: flex; align-items: center; justify-content: center;
   font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted);

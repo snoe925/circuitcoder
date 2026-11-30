@@ -13,6 +13,7 @@ import {
 } from "./cmos.js";
 import { LEVELS_CMOS } from "./cmos-levels.js";
 import { starsFor } from "./levels.js";
+import { renderPlayHints, resetPlayHints } from "./play-hints-ui.js";
 
 export const CMOS_SIZE = {
   NMOS: { w: 84, h: 104 }, PMOS: { w: 84, h: 104 }, NPN: { w: 84, h: 104 },
@@ -28,6 +29,24 @@ export function devicePins(kind) {
   if (kind === "RESISTOR") return ["A", "B"];
   if (kind === "PROBE") return ["A"];
   return ["Y"]; // VDD/GND/IN
+}
+
+/** Human-readable pin role for status / aria (operability). */
+export function pinRole(kind, pin) {
+  if (kind === "NMOS" || kind === "PMOS") {
+    if (pin === "G") return "gate G";
+    if (pin === "A") return "channel A (top)";
+    if (pin === "B") return "channel B (bottom)";
+  }
+  if (kind === "NPN") {
+    if (pin === "G") return "base";
+    if (pin === "A") return "collector (top)";
+    if (pin === "B") return "emitter (bottom)";
+  }
+  if (kind === "DIODE") return pin === "A" ? "anode A" : "cathode K";
+  if (kind === "RESISTOR") return `end ${pin}`;
+  if (kind === "PROBE") return "probe input";
+  return `pin ${pin}`;
 }
 
 /** Pin anchor in device-local coords (center of the 24px hit target). */
@@ -208,6 +227,7 @@ export function createCmosUI(deps) {
     S.selected = null; S.pending = null; S.lastResults = null;
     S.spawn = 0; S.seq = 1;
     const lv = level();
+    resetPlayHints(lv.id);
     lv.inputs.forEach((name, i) => {
       const d = addDeviceUI("IN", 30, 60 + i * 110, { locked: true, name });
       S.inIds.push(d.id);
@@ -370,7 +390,11 @@ export function createCmosUI(deps) {
         b.className = "pin cpin" + (isPending ? " pending" : "") + (S.pending && !isPending ? " compat" : "");
         b.dataset.dev = dev.id;
         b.dataset.pin = p;
-        b.setAttribute("aria-label", `Pin ${p} of ${dev.name ?? dev.id}. Activate to start or finish a wire.`);
+        // Show pin letters on multi-pin parts so G/A/B (and A/K) are operable.
+        if (dev.kind !== "IN" && dev.kind !== "PROBE" && dev.kind !== "VDD" && dev.kind !== "GND") {
+          b.textContent = p;
+        }
+        b.setAttribute("aria-label", `${pinRole(dev.kind, p)} of ${dev.name ?? dev.kind}. Activate to start or finish a wire.`);
         b.style.left = `${a.x - PIN_R}px`;
         b.style.top = `${a.y - PIN_R}px`;
         b.addEventListener("pointerdown", (e) => {
@@ -471,7 +495,9 @@ export function createCmosUI(deps) {
     } else {
       S.pending = { dev: devId, pin };
       S.selected = null;
-      setStatus("Pin selected: click another pin to connect. Esc cancels.");
+      const d = S.devices[devId];
+      const role = d ? pinRole(d.kind, pin) : pin;
+      setStatus(`${role} selected on ${d?.kind ?? "part"}: click another pin to connect. Esc cancels.`);
     }
     renderDevices();
     renderSegs();
@@ -599,8 +625,10 @@ export function createCmosUI(deps) {
       const budget = Object.entries(lv.allowed).map(([t, n]) => `${t}×${n}`).join(" · ") || "rails only";
       const used = Object.values(S.devices).filter((d) => d.kind !== "IN" && d.kind !== "PROBE" && d.kind !== "VDD" && d.kind !== "GND").length;
       $("#level-budget").textContent = `Budget: ${budget} · Par: ${lv.par} parts · Parts used: ${used}`;
+      renderPlayHints(lv);
       renderCmosTable();
     } else {
+      renderPlayHints(null);
       const ndev = Object.keys(S.devices).length, nseg = Object.keys(S.segs).length;
       $("#sandbox-info").textContent = `Devices: ${ndev} · Wires: ${nseg}${
         live?.sim.short ? " · 🔥 SHORT CIRCUIT" : live?.sim.status === "FLOAT" ? " · ? floating nets" : ""}`;

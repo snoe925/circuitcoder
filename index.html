@@ -92,6 +92,7 @@
         <h2 id="level-name">Level</h2>
         <p id="level-brief"></p>
         <p id="level-budget" class="muted"></p>
+        <details id="play-hints" class="hint-box play-hints" hidden></details>
         <div class="check-row">
           <button id="check-btn" class="btn primary">Check solution</button>
         </div>
@@ -128,6 +129,7 @@
         <li><b>Probe:</b> place a free PROBE and wire any output to it for an oversized LED watchpoint — fan-out is free, so your existing wire stays intact and probes never count against par.</li>
         <li><b>Check solution</b> (above the bench or in the right panel) turns green once every truth-table row matches. After solving, unlock <b>How to simplify</b> (step-by-step reduction) and <b>Preview par solution</b>.</li>
         <li><b>fx: expressions</b> shows each output as a live boolean formula — handy for checking your wiring reads the way you think.</li>
+        <li><b>Need a hint?</b> under the briefing reveals progressive tips (concept → structure → build order) one at a time.</li>
         <li><b>Hint: Karnaugh map</b> under the truth table regroups 3–4 input levels to help plan gates.</li>
       </ol>
       <h3>Gate cheat-sheet</h3>
@@ -140,8 +142,8 @@
       </ul>
       <h3>CMOS Lab cheat-sheet</h3>
       <ul class="cheat">
-        <li><b>NMOS</b> connects when gate=1 · <b>PMOS</b> connects when gate=0</li>
-        <li><b>Diode</b> pulls its anode low when forward-biased · <b>resistor</b> holds weakly — wire one end to a rail yourself</li>
+        <li><b>NMOS</b> connects when gate=1 · <b>PMOS</b> connects when gate=0 — pins are labeled <b>G</b> (gate) and <b>A/B</b> (channel ends)</li>
+        <li><b>Diode</b> anode <b>A</b> / cathode <b>K</b> · <b>resistor</b> holds weakly — wire one end to a rail yourself</li>
         <li>Amber dashed wires are <b>floating (?)</b> — complete the path. Red means <b>SHORT</b>: VDD meets GND.</li>
       </ul>
       <h3>Op-Amp Lab cheat-sheet</h3>

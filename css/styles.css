@@ -22,6 +22,8 @@ body {
   padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
 }
 .brand { font-weight: 800; letter-spacing: .3px; }
+.menu-btn { display: none; }
+.menu-sheet { display: contents; }
 .brand .sub { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 6px; }
 .modes { display: flex; gap: 8px; margin-left: 8px; flex-wrap: wrap; }
 .mode-btn {
@@ -326,6 +328,20 @@ td.live-cell { color: var(--accent); }
   .bench { order: -1; }
   .level-list { max-height: 40vh; }
 }
+/* Phone (≤700px): header collapses into a menu button and sheet. */
+@media (max-width: 700px) {
+  .topbar { padding: 8px 12px; gap: 8px; }
+  .brand .sub { display: none; }
+  .menu-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; white-space: nowrap; }
+  .menu-sheet { display: none; }
+  .topbar.menu-open .menu-sheet {
+    display: flex; flex-direction: column; gap: 10px; order: 3; width: 100%;
+  }
+  .topbar .modes { margin-left: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .topbar .top-actions { margin-left: 0; justify-content: flex-start; }
+  .topbar .freeplay.top { white-space: normal; }
+}
+
 /* Phone (≤700px): the bench fits the screen width. Sizes inside the stage are
    counter-scaled by --stage-scale (set in stage-scale.js) so they stay readable. */
 @media (max-width: 700px) {

@@ -1717,6 +1717,8 @@ function syncTabs() {
     if (ch) ch.hidden = true;
     setCheckReady(false);
   }
+  const activeMode = document.querySelector(".mode-btn.active");
+  if (activeMode) $("#menu-mode").textContent = activeMode.textContent;
 }
 
 function renderLevels() {
@@ -1809,6 +1811,18 @@ function bindGlobal() {
   });
   $("#par-restore-btn").addEventListener("click", restoreUserCircuit);
   $("#delete-btn").addEventListener("click", () => benchCall("del"));
+  const topbar = document.querySelector(".topbar");
+  const setMenuOpen = (open) => {
+    topbar.classList.toggle("menu-open", open);
+    $("#menu-btn").setAttribute("aria-expanded", String(open));
+  };
+  $("#menu-btn").addEventListener("click", () => setMenuOpen(!topbar.classList.contains("menu-open")));
+  $("#menu-sheet").addEventListener("click", (e) => {
+    if (e.target.closest("button")) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenuOpen(false);
+  });
   $("#expr-toggle").addEventListener("click", () => {
     if (activeBench() !== "gates") return; // expressions are a gates-mode aid
     showExpr = !showExpr;

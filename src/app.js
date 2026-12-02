@@ -1701,6 +1701,15 @@ function checkClocked() {
 
 // ---------- Level select ----------
 
+/** Phone-only: which panel under the bench is showing (Brief, Table, or Levels). */
+function showPhonePanel(name) {
+  const layout = document.querySelector(".layout");
+  layout.dataset.tab = name;
+  for (const b of document.querySelectorAll(".phone-tab")) {
+    b.setAttribute("aria-selected", String(b.dataset.tab === name));
+  }
+}
+
 function syncTabs() {
   $("#mode-challenge").classList.toggle("active", state.mode === "challenge");
   $("#mode-sandbox").classList.toggle("active", state.mode === "sandbox");
@@ -1717,6 +1726,9 @@ function syncTabs() {
     if (ch) ch.hidden = true;
     setCheckReady(false);
   }
+  const tableTab = document.querySelector('.phone-tab[data-tab="table"]');
+  tableTab.hidden = state.mode === "sandbox";
+  if (tableTab.hidden && document.querySelector(".layout").dataset.tab === "table") showPhonePanel("brief");
   const activeMode = document.querySelector(".mode-btn.active");
   if (activeMode) $("#menu-mode").textContent = activeMode.textContent;
 }
@@ -1792,6 +1804,7 @@ function renderLevels() {
 function bindGlobal() {
   // Shared Check/Delete buttons follow whichever bench owns the shell.
   const benchCall = (what) => {
+    if (what === "check") showPhonePanel("brief");
     const b = activeBench();
     if (b === "cmos") return what === "check" ? cmos().onCheck() : cmos().onDelete();
     if (b === "analog") return what === "check" ? analog().onCheck() : analog().onDelete();
@@ -1811,6 +1824,12 @@ function bindGlobal() {
   });
   $("#par-restore-btn").addEventListener("click", restoreUserCircuit);
   $("#delete-btn").addEventListener("click", () => benchCall("del"));
+  for (const b of document.querySelectorAll(".phone-tab")) {
+    b.addEventListener("click", () => showPhonePanel(b.dataset.tab));
+  }
+  $("#level-list").addEventListener("click", (e) => {
+    if (e.target.closest(".level-card:not(:disabled)")) showPhonePanel("brief");
+  });
   const topbar = document.querySelector(".topbar");
   const setMenuOpen = (open) => {
     topbar.classList.toggle("menu-open", open);

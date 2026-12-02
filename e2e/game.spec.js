@@ -595,18 +595,35 @@ test("7-seg C solves end-to-end (¬y ∨ z ∨ x)", async ({ page }) => {
   await expect(page.locator("#check-results")).toContainText("Solved!");
 });
 
-test("mobile layout: bench before levels, touch scrolls past gates", async ({ page }) => {
+test("mobile layout: bench first, tabs switch the panels below it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
-  const order = await page.evaluate(() => {
-    const y = (s) => document.querySelector(s).getBoundingClientRect().y;
-    const cs = (s) => getComputedStyle(document.querySelector(s)).touchAction;
-    return { canvasY: y("#canvas"), sidebarY: y(".sidebar"), touchCanvas: cs("#canvas"), touchNode: cs(".node") };
-  });
-  expect(order.canvasY).toBeLessThan(order.sidebarY);
-  expect(order.canvasY).toBeLessThan(844);
-  expect(order.touchCanvas).toBe("pan-x pan-y");
-  expect(order.touchNode).toBe("none");
+  const y = (s) => page.evaluate((sel) => document.querySelector(sel).getBoundingClientRect().y, s);
+  const cs = (s) => page.evaluate((sel) => getComputedStyle(document.querySelector(sel)).touchAction, s);
+  expect(await y("#canvas")).toBeLessThan(await y(".phone-tabs"));
+  expect(await y("#canvas")).toBeLessThan(844);
+  expect(await cs("#canvas")).toBe("pan-x pan-y");
+  expect(await cs(".node")).toBe("none");
+
+  await expect(page.locator("#level-name")).toBeVisible();
+  await expect(page.locator(".sidebar")).toBeHidden();
+  await page.locator('.phone-tab[data-tab="table"]').click();
+  await expect(page.locator("#truth-table")).toBeVisible();
+  await expect(page.locator("#level-name")).toBeHidden();
+  await page.locator('.phone-tab[data-tab="levels"]').click();
+  await expect(page.locator(".sidebar")).toBeVisible();
+  expect(await y("#canvas")).toBeLessThan(await y(".sidebar"));
+});
+
+test("mobile menu opens the modes and closes after choosing one", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.locator("#menu-sheet")).toBeHidden();
+  await page.locator("#menu-btn").click();
+  await expect(page.locator("#mode-cmos")).toBeVisible();
+  await page.locator("#mode-cmos").click();
+  await expect(page.locator(".topbar")).not.toHaveClass(/menu-open/);
+  await expect(page.locator("#menu-mode")).toHaveText("CMOS Lab");
 });
 
 test.describe("touch wiring", () => {
@@ -624,6 +641,35 @@ test.describe("touch wiring", () => {
     await page.locator(`.node[data-id="${notId}"] .pin.out`).tap();
     await page.locator(`.node[data-id="${outId}"] .pin.in[data-pin="0"]`).tap();
     await expect(page.locator("#wires path.wire:not(.wire-hit):not(.pending-ghost)")).toHaveCount(2);
+    await page.locator("#check-btn").tap();
+    await expect(page.locator("#check-results")).toContainText("Solved!");
+  });
+
+  test("tap beside an input pin on the gate body wires that pin", async ({ page }) => {
+    await unlockAll(page);
+    await page.locator('.phone-tab[data-tab="levels"]').tap();
+    await page.locator('.level-card[aria-label*="Level 2: AND Gate"]').tap();
+    await page.locator('.pal-btn[data-type="AND"]').tap();
+    const andId = await page.locator(".node.type-AND").getAttribute("data-id");
+    const inIds = await page.locator(".node.type-INPUT").evaluateAll((els) => els.map((e) => e.dataset.id));
+    const outId = await page.locator(".node.type-OUTPUT").first().getAttribute("data-id");
+    const center = async (sel) => {
+      const b = await page.locator(sel).boundingBox();
+      return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+    };
+    const tapBodyBeside = async (pinSel) => {
+      const c = await center(pinSel);
+      await page.touchscreen.tap(c.x + 6, c.y);
+    };
+    await page.touchscreen.tap(...Object.values(await center(`.node[data-id="${inIds[0]}"] .pin.out`)));
+    await tapBodyBeside(`.node[data-id="${andId}"] .pin.in[data-pin="0"]`);
+    await expect(page.locator("#wires path.wire:not(.wire-hit):not(.pending-ghost)")).toHaveCount(1);
+    await page.touchscreen.tap(...Object.values(await center(`.node[data-id="${inIds[1]}"] .pin.out`)));
+    await tapBodyBeside(`.node[data-id="${andId}"] .pin.in[data-pin="1"]`);
+    await expect(page.locator("#wires path.wire:not(.wire-hit):not(.pending-ghost)")).toHaveCount(2);
+    await page.touchscreen.tap(...Object.values(await center(`.node[data-id="${andId}"] .pin.out`)));
+    await page.touchscreen.tap(...Object.values(await center(`.node[data-id="${outId}"] .pin.in[data-pin="0"]`)));
+    await expect(page.locator("#wires path.wire:not(.wire-hit):not(.pending-ghost)")).toHaveCount(3);
     await page.locator("#check-btn").tap();
     await expect(page.locator("#check-results")).toContainText("Solved!");
   });

@@ -346,6 +346,22 @@ td.live-cell { color: var(--accent); }
 @media (max-width: 700px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .bench, .sidebar, .spec { min-width: 0; }
+  .phone-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; order: 0;
+  }
+  .phone-tab {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 6px; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .phone-tab[aria-selected="true"] { color: var(--txt); border-color: var(--accent); background: var(--panel2); }
+  .phone-tab[hidden] { display: none; }
+  .sidebar, .spec { order: 1; }
+  .level-list { max-height: none; }
+  .layout:not([data-tab="levels"]) .sidebar { display: none; }
+  .layout[data-tab="levels"] .spec { display: none; }
+  .layout[data-tab="table"] #spec-challenge > :not(.spec-table) { display: none; }
+  .layout[data-tab="table"] #spec-sandbox { display: none; }
+  .layout:not([data-tab="table"]) .spec-table { display: none; }
   .palette { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
   .pal-btn { flex: none; }
   .pal-locked { display: none; }

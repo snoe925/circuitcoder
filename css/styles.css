@@ -24,6 +24,7 @@ body {
 .brand { font-weight: 800; letter-spacing: .3px; }
 .menu-btn { display: none; }
 .menu-sheet { display: contents; }
+.phone-tabs { display: none; }
 .brand .sub { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 6px; }
 .modes { display: flex; gap: 8px; margin-left: 8px; flex-wrap: wrap; }
 .mode-btn {

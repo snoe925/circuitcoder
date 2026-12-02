@@ -184,18 +184,20 @@ test("help modal opens and closes", async ({ page }) => {
   await expect(page.locator("#help-modal")).toBeHidden();
 });
 
-test("narrow screens keep a usable canvas (scrolls instead of shrinking pins)", async ({
+test("narrow screens fit the bench to the screen width without sideways scrolling", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  const canvasWidth = await page.evaluate(
-    () => document.querySelector("#canvas").clientWidth
-  );
-  // min-width:640px minus 2px of border — key point is it no longer
-  // shrinks to the 390px viewport
-  expect(canvasWidth).toBeGreaterThanOrEqual(630);
-  const pin = await page.locator(".pin.out").first().boundingBox();
-  expect(pin.width).toBeGreaterThanOrEqual(12);
+  await page.reload();
+  const metrics = await page.evaluate(() => ({
+    canvasWidth: document.querySelector("#canvas").clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+    scale: parseFloat(document.querySelector("#canvas").style.getPropertyValue("--stage-scale")),
+  }));
+  expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.innerWidth);
+  expect(metrics.canvasWidth).toBeGreaterThanOrEqual(340);
+  expect(metrics.scale).toBeGreaterThan(0.3);
 });
 
 test("level select groups 113 levels into 14 chapters", async ({ page }) => {
@@ -641,7 +643,10 @@ test.describe("touch wiring", () => {
     // re-wire, deselect via background, re-select by tapping the wire
     await page.locator(`.node[data-id="${inId}"] .pin.out`).tap();
     await page.locator(`.node[data-id="${notId}"] .pin.in[data-pin="0"]`).tap();
-    await page.locator("#canvas").tap({ position: { x: 350, y: 300 } });
+    const canvasBox = await page.locator("#canvas").boundingBox();
+    await page.locator("#canvas").tap({
+      position: { x: Math.round(canvasBox.width * 0.92), y: Math.round(canvasBox.height * 0.92) },
+    });
     await expect(page.locator(".wire-del")).toBeHidden();
     await page.locator("#wires path.wire-hit").first().tap();
     await expect(page.locator(".wire-del")).toBeVisible();

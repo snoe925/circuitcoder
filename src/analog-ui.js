@@ -10,6 +10,7 @@ import {
 import { LEVELS_ANALOG } from "./analog-levels.js";
 import { starsFor } from "./levels.js";
 import { renderPlayHints, resetPlayHints } from "./play-hints-ui.js";
+import { fitStage as fitStageTo } from "./stage-scale.js";
 
 export const ANALOG_SIZE = {
   OPAMP: { w: 120, h: 104 },
@@ -737,10 +738,7 @@ export function createAnalogUI(deps) {
     fitStage();
   }
   function fitStage() {
-    const canvas = $("#canvas");
-    const stage = $("#stage");
-    if (!canvas || !stage) return;
-    stage.style.transform = `scale(${canvas.clientWidth / W})`;
+    fitStageTo($("#canvas"), $("#stage"));
   }
 
   let resizeBound = false;

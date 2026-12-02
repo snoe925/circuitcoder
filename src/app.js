@@ -25,6 +25,7 @@ import { kmapString } from "./minimize.js";
 import { createCmosUI } from "./cmos-ui.js";
 import { createAnalogUI } from "./analog-ui.js";
 import { renderPlayHints, resetPlayHints } from "./play-hints-ui.js";
+import { fitStage as fitStageTo, stageScale, isPhoneScale } from "./stage-scale.js";
 
 const W = 960;
 const H = 540;
@@ -816,16 +817,75 @@ function startDrag(e, nodeId) {
 }
 
 function canvasScale() {
-  const canvas = $("#canvas");
-  return canvas.clientWidth / W;
+  return stageScale($("#canvas"));
 }
 
-/** Scale the fixed 960×540 stage to the displayed canvas width. */
 function fitStage() {
-  const canvas = $("#canvas");
+  fitStageTo($("#canvas"), $("#stage"));
+}
+
+// On phones a pin is only ~8px apart from its neighbour, so a tap resolves to
+// the nearest pin inside a radius instead of whichever element is under the finger.
+const SNAP_RADIUS_PX = { pending: 18, idle: 12 };
+const SNAP_SWALLOW_MS = 600;
+const snapSwallow = { until: 0 };
+
+function nearestPinAt(clientX, clientY) {
   const stage = $("#stage");
-  if (!canvas || !stage) return;
-  stage.style.transform = `scale(${canvasScale()})`;
+  const rect = stage.getBoundingClientRect();
+  const k = W / rect.width;
+  const px = (clientX - rect.left) * k;
+  const py = (clientY - rect.top) * k;
+  const pending = state.pendingWire;
+  const radius = (pending ? SNAP_RADIUS_PX.pending : SNAP_RADIUS_PX.idle) * k;
+  const wantKind = pending?.from ? "in" : pending?.to ? "out" : null;
+  const skipNode = pending?.from ?? pending?.to ?? null;
+  let best = null;
+  let bestD = radius * radius;
+  for (const node of Object.values(state.circuit.nodes)) {
+    if (node.id === skipNode) continue;
+    const def = GATE_DEFS[node.type];
+    if (!def) continue;
+    const candidates = [];
+    if (def.outputs > 0 && wantKind !== "in") {
+      for (let o = 0; o < def.outputs; o++) candidates.push({ kind: "out", pin: o, ...pinXY(node, "out", o) });
+    }
+    if (def.inputs > 0 && wantKind !== "out") {
+      for (let i = 0; i < def.inputs; i++) candidates.push({ kind: "in", pin: i, ...pinXY(node, "in", i) });
+    }
+    for (const c of candidates) {
+      const d = (c.x - px) ** 2 + (c.y - py) ** 2;
+      if (d <= bestD) {
+        bestD = d;
+        best = { node, kind: c.kind, pin: c.pin };
+      }
+    }
+  }
+  return best;
+}
+
+function bindPhonePinSnap() {
+  const canvas = $("#canvas");
+  const swallow = (e) => {
+    if (Date.now() >= snapSwallow.until) return;
+    e.stopPropagation();
+    if (e.type === "click") snapSwallow.until = 0;
+  };
+  canvas.addEventListener("pointerup", swallow, true);
+  canvas.addEventListener("click", swallow, true);
+  canvas.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (!["gates", "clocked"].includes(activeBench())) return;
+    if (!isPhoneScale(canvas)) return;
+    if (e.target.closest(".node-del, .wire-del")) return;
+    const hit = nearestPinAt(e.clientX, e.clientY);
+    if (!hit) return;
+    e.stopPropagation();
+    e.preventDefault();
+    snapSwallow.until = Date.now() + SNAP_SWALLOW_MS;
+    if (hit.kind === "out") onOutputPin(hit.node.id, hit.pin);
+    else onInputPin(hit.node.id, hit.pin);
+  }, true);
 }
 
 function positionNodeEl(nodeId, x, y) {
@@ -1929,6 +1989,7 @@ function renderAll() {
 
 // boot: restore the last-used mode
 bindGlobal();
+bindPhonePinSnap();
 if (save.mode === "cmos") {
   state.mode = "cmos";
   cmos().enter();

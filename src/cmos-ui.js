@@ -14,6 +14,7 @@ import {
 import { LEVELS_CMOS } from "./cmos-levels.js";
 import { starsFor } from "./levels.js";
 import { renderPlayHints, resetPlayHints } from "./play-hints-ui.js";
+import { fitStage as fitStageTo } from "./stage-scale.js";
 
 export const CMOS_SIZE = {
   NMOS: { w: 84, h: 104 }, PMOS: { w: 84, h: 104 }, NPN: { w: 84, h: 104 },
@@ -789,10 +790,7 @@ export function createCmosUI(deps) {
     fitStage();
   }
   function fitStage() {
-    const canvas = $("#canvas");
-    const stage = $("#stage");
-    if (!canvas || !stage) return;
-    stage.style.transform = `scale(${canvas.clientWidth / W})`;
+    fitStageTo($("#canvas"), $("#stage"));
   }
 
   let resizeBound = false;

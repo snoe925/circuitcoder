@@ -326,3 +326,15 @@ td.live-cell { color: var(--accent); }
   .bench { order: -1; }
   .level-list { max-height: 40vh; }
 }
+/* Phone (≤700px): the bench fits the screen width. Sizes inside the stage are
+   counter-scaled by --stage-scale (set in stage-scale.js) so they stay readable. */
+@media (max-width: 700px) {
+  #canvas { min-width: 0; }
+  .node-title { font-size: calc(10px / var(--stage-scale, 1)); }
+  .node-lamp { font-size: calc(9px / var(--stage-scale, 1)); }
+  .wire-hit { stroke-width: calc(32px / var(--stage-scale, 1)); }
+  .node-del::before, .wire-del::before {
+    content: ""; position: absolute;
+    inset: calc(-16px / var(--stage-scale, 1));
+  }
+}

@@ -361,7 +361,7 @@ function renderPalette() {
     const def = GATE_DEFS[type];
     const countText =
       (state.mode === "challenge" || state.mode === "clocked") && !available
-        ? `<span class="pal-count">locked</span>`
+        ? `<span class="pal-count pal-locked">locked</span>`
         : remaining !== Infinity
           ? `<span class="pal-count">${remaining} left</span>`
           : "";

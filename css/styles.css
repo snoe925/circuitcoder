@@ -342,6 +342,22 @@ td.live-cell { color: var(--accent); }
   .topbar .freeplay.top { white-space: normal; }
 }
 
+/* Phone: parts become one scrolling row; banners and hints shrink to a line. */
+@media (max-width: 700px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .bench, .sidebar, .spec { min-width: 0; }
+  .palette { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .pal-btn { flex: none; }
+  .pal-locked { display: none; }
+  .palette-head #palette-hint { display: none; }
+  .palette-head { gap: 6px; }
+  .quickstart { padding: 6px 10px; }
+  .quickstart span { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .canvas-toolbar { gap: 8px; }
+  .canvas-toolbar .check-cta { flex: 1 1 100%; }
+  .canvas-toolbar .status { flex: 1 1 100%; }
+}
+
 /* Phone (≤700px): the bench fits the screen width. Sizes inside the stage are
    counter-scaled by --stage-scale (set in stage-scale.js) so they stay readable. */
 @media (max-width: 700px) {

@@ -9,6 +9,10 @@
 <body>
   <header class="topbar">
     <div class="brand">⚡ Circuit Coder <span class="sub">browser remake</span></div>
+    <button id="menu-btn" class="btn menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">
+      ☰ <span id="menu-mode">Gates</span>
+    </button>
+    <div id="menu-sheet" class="menu-sheet">
     <nav class="modes" aria-label="Game mode">
       <button id="mode-challenge" class="mode-btn">Gates</button>
       <button id="mode-cmos" class="mode-btn">CMOS Lab</button>
@@ -24,9 +28,10 @@
       <button id="reset-btn" class="btn" title="Clear all gates and wires on the current bench">Clear bench</button>
       <button id="reset-progress-btn" class="btn danger" title="Erase all stars, unlocks, and saved sandboxes">Reset progress</button>
     </div>
+    </div>
   </header>
 
-  <main class="layout">
+  <main class="layout" data-tab="brief">
     <aside class="sidebar" aria-label="Levels">
       <h2>Levels</h2>
       <div id="level-list" class="level-list"></div>
@@ -87,6 +92,12 @@
       <div id="expr-view" class="expr-view" hidden aria-live="polite"></div>
     </section>
 
+    <nav class="phone-tabs" aria-label="Panels below the bench">
+      <button type="button" class="phone-tab" data-tab="brief" aria-selected="true">Brief</button>
+      <button type="button" class="phone-tab" data-tab="table" aria-selected="false">Table</button>
+      <button type="button" class="phone-tab" data-tab="levels" aria-selected="false">Levels</button>
+    </nav>
+
     <aside class="spec" aria-label="Specification">
       <div id="spec-challenge">
         <h2 id="level-name">Level</h2>
@@ -99,17 +110,19 @@
         <div id="check-results" class="results"></div>
         <div id="post-solve" class="post-solve" hidden></div>
         <div id="seg-display" class="seg-display" hidden></div>
-        <h3>Truth table</h3>
-        <div class="table-wrap"><table id="truth-table"></table></div>
-        <div id="xfer-wrap" style="display:none">
-          <h3>Transfer curve</h3>
-          <svg id="xfer" role="img" aria-label="Output versus input sweep"></svg>
+        <div class="spec-table">
+          <h3>Truth table</h3>
+          <div class="table-wrap"><table id="truth-table"></table></div>
+          <div id="xfer-wrap" style="display:none">
+            <h3>Transfer curve</h3>
+            <svg id="xfer" role="img" aria-label="Output versus input sweep"></svg>
+          </div>
+          <details id="hint-details" class="hint-box" hidden>
+            <summary>Hint: Karnaugh map</summary>
+            <p class="muted">Same info as the table above, regrouped — spot the rectangles to plan your gates.</p>
+            <pre id="kmap-pre"></pre>
+          </details>
         </div>
-        <details id="hint-details" class="hint-box" hidden>
-          <summary>Hint: Karnaugh map</summary>
-          <p class="muted">Same info as the table above, regrouped — spot the rectangles to plan your gates.</p>
-          <pre id="kmap-pre"></pre>
-        </details>
       </div>
       <div id="spec-sandbox" hidden>
         <h2>Sandbox</h2>

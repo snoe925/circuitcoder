@@ -102,7 +102,7 @@ function deviceInner(dev, probeText) {
 
 // ---------- controller ----------
 export function createAnalogUI(deps) {
-  const { $, save, persistSave, renderPicker, onChallenge, syncTabs } = deps;
+  const { $, save, persistSave, renderPicker, renderLevelNav, onChallenge, syncTabs } = deps;
   const asave = () => {
     save.analog ??= { unlocked: 1, stars: {}, playground: null };
     return save.analog;
@@ -557,6 +557,7 @@ export function createAnalogUI(deps) {
     }
     renderPlot();
     renderExprHide();
+    renderLevelNav?.();
   }
   function renderExprHide() {
     $("#expr-view").hidden = true;
@@ -749,6 +750,11 @@ export function createAnalogUI(deps) {
     },
     enterPlayground: loadPlayground,
     renderLevelList,
+    levelNav: () => (isPlayground() ? null : {
+      index: S.levelIndex,
+      count: LEVELS_ANALOG.length,
+      go: (i) => loadLevel(i),
+    }),
     onCheck: () => { if (!isPlayground()) checkSolution(); },
     onDelete: deleteSelected,
     onReset: () => { if (isPlayground()) { S.devices = {}; S.segs = {}; afterMutation(); } else loadLevel(S.levelIndex); },

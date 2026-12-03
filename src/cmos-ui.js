@@ -174,7 +174,7 @@ function deviceInner(dev, lamp) {
 
 // ---------- controller ----------
 export function createCmosUI(deps) {
-  const { $, save, persistSave, renderPicker, onChallenge, syncTabs } = deps;
+  const { $, save, persistSave, renderPicker, renderLevelNav, onChallenge, syncTabs } = deps;
   const cmosSave = () => {
     save.cmos ??= { unlocked: 1, stars: {}, playground: null };
     return save.cmos;
@@ -635,6 +635,7 @@ export function createCmosUI(deps) {
         live?.sim.short ? " · 🔥 SHORT CIRCUIT" : live?.sim.status === "FLOAT" ? " · ? floating nets" : ""}`;
     }
     renderExprHide();
+    renderLevelNav?.();
   }
   function renderExprHide() {
     // gate-mode expression view doesn't apply to nets; hide it here
@@ -815,6 +816,11 @@ export function createCmosUI(deps) {
       $("#delete-btn").disabled = true;
     },
     levelCount: () => LEVELS_CMOS.length,
+    levelNav: () => (isPlayground() ? null : {
+      index: S.levelIndex,
+      count: LEVELS_CMOS.length,
+      go: (i) => loadLevel(i),
+    }),
     _state: S, // test seam
   };
 }

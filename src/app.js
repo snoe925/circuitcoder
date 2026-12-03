@@ -39,12 +39,14 @@ let cmosUI = null;
 const cmos = () => (cmosUI ??= createCmosUI({
   $, save, persistSave, syncTabs,
   renderPicker: renderSandboxPicker,
+  renderLevelNav,
   onChallenge: () => { state.mode = "cmos"; },
 }));
 let analogUI = null;
 const analog = () => (analogUI ??= createAnalogUI({
   $, save, persistSave, syncTabs,
   renderPicker: renderSandboxPicker,
+  renderLevelNav,
   onChallenge: () => { state.mode = "analog"; },
 }));
 // Which bench owns the shared shell right now. Challenges map to their
@@ -1135,6 +1137,33 @@ function renderSpec() {
     }
   }
   renderExprView();
+  renderLevelNav();
+}
+
+/** Free play only: prev/next across the active bench's levels. Null hides the row. */
+function levelNavModel() {
+  if (!save.freePlay) return null;
+  if (state.mode === "challenge") return { index: state.levelIndex, count: LEVELS.length, go: loadLevel };
+  if (state.mode === "clocked") return { index: state.levelIndex, count: LEVELS_CLOCKED.length, go: loadClocked };
+  if (state.mode === "cmos") return cmos().levelNav();
+  if (state.mode === "analog") return analog().levelNav();
+  return null;
+}
+
+function renderLevelNav() {
+  const nav = levelNavModel();
+  $("#level-nav").hidden = !nav;
+  if (!nav) return;
+  $("#level-nav-pos").textContent = `Level ${nav.index + 1} of ${nav.count}`;
+  $("#level-prev").disabled = nav.index <= 0;
+  $("#level-next").disabled = nav.index >= nav.count - 1;
+}
+
+function stepLevel(delta) {
+  const nav = levelNavModel();
+  if (!nav) return;
+  const next = Math.max(0, Math.min(nav.count - 1, nav.index + delta));
+  if (next !== nav.index) nav.go(next);
 }
 
 function setCheckReady(ready) {
@@ -1830,6 +1859,8 @@ function bindGlobal() {
   $("#level-list").addEventListener("click", (e) => {
     if (e.target.closest(".level-card:not(:disabled)")) showPhonePanel("brief");
   });
+  $("#level-prev").addEventListener("click", () => stepLevel(-1));
+  $("#level-next").addEventListener("click", () => stepLevel(1));
   const topbar = document.querySelector(".topbar");
   const setMenuOpen = (open) => {
     topbar.classList.toggle("menu-open", open);
@@ -1993,6 +2024,7 @@ function bindGlobal() {
     save.freePlay = free.checked;
     persistSave(save);
     renderLevels();
+    renderLevelNav();
     setStatus(free.checked ? "Free play on: every level is open." : "Free play off: back to progression.");
   });
   $("#help-btn").addEventListener("click", () => ($("#help-modal").hidden = false));

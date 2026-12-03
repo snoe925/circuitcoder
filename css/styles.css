@@ -132,6 +132,9 @@ body {
 .freeplay { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; margin-top: 8px; }
 .freeplay.top { margin-top: 0; color: var(--muted); white-space: nowrap; }
 .freeplay input { width: 16px; height: 16px; accent-color: var(--accent); }
+.level-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.level-nav[hidden] { display: none; }
+.level-nav .btn { font-size: 12px; padding: 5px 10px; }
 .bench { display: flex; flex-direction: column; gap: 8px; }
 .palette { display: flex; flex-wrap: wrap; gap: 8px; }
 .pal-btn {

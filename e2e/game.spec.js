@@ -433,6 +433,35 @@ test("free play opens every level and persists", async ({ page }) => {
   await expect(page.locator(".level-card").nth(1)).toBeEnabled();
 });
 
+test("free play shows prev/next level buttons on each bench", async ({ page }) => {
+  await expect(page.locator("#level-nav")).toBeHidden();
+  await page.locator("#freeplay").check();
+  await expect(page.locator("#level-nav")).toBeVisible();
+  await expect(page.locator("#level-prev")).toBeDisabled();
+  await expect(page.locator("#level-nav-pos")).toHaveText("Level 1 of 113");
+  await page.locator("#level-next").click();
+  await expect(page.locator("#level-nav-pos")).toHaveText("Level 2 of 113");
+  await expect(page.locator("#level-name")).toContainText("2. ");
+  await page.locator("#level-prev").click();
+  await expect(page.locator("#level-nav-pos")).toHaveText("Level 1 of 113");
+  await page.locator("#mode-cmos").click();
+  await expect(page.locator("#level-nav-pos")).toHaveText("Level 1 of 12");
+  await page.locator("#level-next").click();
+  await expect(page.locator("#level-name")).toContainText("C2. ");
+  await page.locator("#mode-sandbox").click();
+  await expect(page.locator("#level-nav")).toBeHidden();
+});
+
+test("free play next-level button moves between levels on the phone layout", async ({ page }) => {
+  await page.locator("#freeplay").check();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.locator("#level-nav")).toBeVisible();
+  await page.locator("#level-next").click();
+  await expect(page.locator("#level-nav-pos")).toHaveText("Level 2 of 113");
+  await expect(page.locator("#level-name")).toContainText("2. ");
+});
+
 test("mode tabs switch cleanly with exactly one active", async ({ page }) => {
   const tabs = ["#mode-challenge", "#mode-cmos", "#mode-analog", "#mode-sandbox"];
   const activeCount = async () =>

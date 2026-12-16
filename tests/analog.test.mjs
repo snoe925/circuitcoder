@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { solveDC, simulateAnalog, sweepTransfer } from "../src/analog.js";
+import { solveDC, simulateAnalog, sweepTransfer, buildAnalogSpec, analogPins } from "../src/analog.js";
 
 const close = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, `${a} ≈ ${b}`);
 
@@ -120,5 +120,96 @@ describe("sweepTransfer", () => {
     close(at(down, 3), 11, 0.5);
     close(at(down, 0), 11, 0.5);
     close(at(down, -3), -11, 0.5);
+  });
+});
+
+describe("conventional ground and sources", () => {
+  it("a voltage source exposes only its positive pin", () => {
+    assert.deepEqual(analogPins("VSRC"), ["P"]);
+  });
+
+  it("solves a divider with no wire on the source negative", () => {
+    const devices = {
+      v: { id: "v", kind: "VSRC" },
+      r1: { id: "r1", kind: "RES", r: 1000 },
+      r2: { id: "r2", kind: "RES", r: 1000 },
+      g: { id: "g", kind: "GND" },
+      p: { id: "p", kind: "PROBE" },
+    };
+    const segs = {
+      s1: { id: "s1", from: { dev: "v", pin: "P" }, to: { dev: "r1", pin: "A" } },
+      s2: { id: "s2", from: { dev: "r1", pin: "B" }, to: { dev: "r2", pin: "A" } },
+      s3: { id: "s3", from: { dev: "r2", pin: "B" }, to: { dev: "g", pin: "S" } },
+      s4: { id: "s4", from: { dev: "r1", pin: "B" }, to: { dev: "p", pin: "S" } },
+    };
+    const { spec, endpointNet } = buildAnalogSpec(devices, segs, { v: 10 });
+    assert.equal(spec.vsrcs[0].m, endpointNet["g:S"]);
+    assert.deepEqual(spec.ground, [endpointNet["g:S"]]);
+    const sim = simulateAnalog(spec);
+    assert.equal(sim.ok, true);
+    close(sim.voltages.get(endpointNet["p:S"]), 5);
+    close(sim.voltages.get(endpointNet["v:P"]), 10);
+  });
+
+  it("treats separate GND symbols as one node", () => {
+    const devices = {
+      v: { id: "v", kind: "VSRC" },
+      r: { id: "r", kind: "RES", r: 1000 },
+      g1: { id: "g1", kind: "GND" },
+      g2: { id: "g2", kind: "GND" },
+      p: { id: "p", kind: "PROBE" },
+    };
+    const segs = {
+      s1: { id: "s1", from: { dev: "v", pin: "P" }, to: { dev: "r", pin: "A" } },
+      s2: { id: "s2", from: { dev: "r", pin: "B" }, to: { dev: "g2", pin: "S" } },
+      s3: { id: "s3", from: { dev: "p", pin: "S" }, to: { dev: "g1", pin: "S" } },
+    };
+    const { spec, endpointNet } = buildAnalogSpec(devices, segs, { v: 10 });
+    assert.equal(endpointNet["g1:S"], endpointNet["g2:S"]);
+    assert.equal(spec.ground.length, 1);
+    const sim = simulateAnalog(spec);
+    assert.equal(sim.ok, true);
+    close(sim.voltages.get(endpointNet["p:S"]), 0);
+    close(sim.voltages.get(endpointNet["r:A"]), 10);
+  });
+
+  it("ignores a legacy wire on the source negative", () => {
+    const devices = {
+      v: { id: "v", kind: "VSRC" },
+      r: { id: "r", kind: "RES", r: 1000 },
+      g: { id: "g", kind: "GND" },
+      p: { id: "p", kind: "PROBE" },
+    };
+    const segs = {
+      s1: { id: "s1", from: { dev: "v", pin: "P" }, to: { dev: "r", pin: "A" } },
+      s2: { id: "s2", from: { dev: "r", pin: "B" }, to: { dev: "g", pin: "S" } },
+      s3: { id: "s3", from: { dev: "r", pin: "B" }, to: { dev: "p", pin: "S" } },
+      legacy: { id: "legacy", from: { dev: "v", pin: "M" }, to: { dev: "g", pin: "S" } },
+    };
+    const { spec, endpointNet } = buildAnalogSpec(devices, segs, { v: 4 });
+    assert.equal(spec.vsrcs[0].m, endpointNet["g:S"]);
+    const sim = simulateAnalog(spec);
+    assert.equal(sim.ok, true);
+    close(sim.voltages.get(endpointNet["p:S"]), 0);
+    close(sim.voltages.get(endpointNet["v:P"]), 4);
+  });
+
+  it("still references a source to ground when no GND symbol is placed", () => {
+    const devices = {
+      v: { id: "v", kind: "VSRC" },
+      o: { id: "o", kind: "OPAMP" },
+      p: { id: "p", kind: "PROBE" },
+    };
+    const segs = {
+      s1: { id: "s1", from: { dev: "v", pin: "P" }, to: { dev: "o", pin: "+" } },
+      s2: { id: "s2", from: { dev: "o", pin: "OUT" }, to: { dev: "o", pin: "-" } },
+      s3: { id: "s3", from: { dev: "o", pin: "OUT" }, to: { dev: "p", pin: "S" } },
+    };
+    const { spec, endpointNet } = buildAnalogSpec(devices, segs, { v: 3.3 });
+    assert.deepEqual(spec.ground, ["gnd"]);
+    assert.equal(spec.vsrcs[0].m, "gnd");
+    const sim = simulateAnalog(spec);
+    assert.equal(sim.ok, true);
+    close(sim.voltages.get(endpointNet["p:S"]), 3.3);
   });
 });

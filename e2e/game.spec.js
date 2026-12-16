@@ -384,8 +384,12 @@ test("Op-Amp Lab tab shows sources, rails and budgeted palette", async ({ page }
   await expect(page.locator('.cdev[data-name="Vin"]')).toBeVisible();
   await expect(page.locator('.cdev[data-name="+12V"]')).toBeVisible();
   await expect(page.locator('.cdev[data-name="GND"]')).toBeVisible();
-  await expect(page.locator("#palette .pal-btn")).toHaveCount(2);
+  await expect(page.locator('.cdev[data-name="Vin"] .pin')).toHaveCount(1);
+  await expect(page.locator('.cdev[data-name="Vin"] .pin[data-pin="P"]')).toBeVisible();
+  await expect(page.locator("#palette .pal-btn")).toHaveCount(3);
   await expect(page.locator('.pal-btn[data-type="OPAMP"]')).toBeEnabled();
+  await expect(page.locator('.pal-btn[data-type="GND"]')).toBeEnabled();
+  await expect(page.locator('.pal-btn[data-type="GND"]')).toContainText("free");
 });
 
 test("Voltage follower solves end-to-end (place, wire, check)", async ({ page }) => {
@@ -400,12 +404,41 @@ test("Voltage follower solves end-to-end (place, wire, check)", async ({ page })
   await wire2(pin("Vin", "P"), opPin("+"));
   await wire2(opPin("OUT"), opPin("-"));
   await wire2(opPin("OUT"), pin("Out", "S"));
-  await wire2(pin("Vin", "M"), pin("GND", "S"));
-  await expect(page.locator("#wires path.wire:not(.wire-hit)")).toHaveCount(4);
+  await expect(page.locator("#wires path.wire:not(.wire-hit)")).toHaveCount(3);
   await page.locator("#check-btn").click();
   await expect(page.locator("#check-results")).toContainText("Solved!");
   await expect(page.locator("#xfer path")).not.toHaveCount(0);
   await expect(page.locator(".level-card", { hasText: "Comparator" })).toBeEnabled();
+});
+
+test("a placed GND symbol grounds a node without using the bench ground", async ({ page }) => {
+  await unlockAll(page);
+  await page.locator("#mode-analog").click();
+  await page.locator(".level-card", { hasText: "Non-inverting Amp" }).click();
+  await expect(page.locator("#level-name")).toContainText("Non-inverting Amp");
+  await page.locator('.pal-btn[data-type="OPAMP"]').click();
+  await page.locator('.pal-btn[data-type="RES"]').click();
+  await page.locator('.pal-btn[data-type="RES"]').click();
+  await page.locator('.pal-btn[data-type="GND"]').click();
+  const rin = page.locator(".cdev.kind-RES").nth(0);
+  await rin.click();
+  await rin.click();
+  await expect(rin).toContainText("1k");
+  await expect(page.locator(".cdev.kind-RES").nth(1)).toContainText("10k");
+  const pin = (name, p) => page.locator(`.cdev[data-name="${name}"] .pin[data-pin="${p}"]`);
+  const opPin = (p) => page.locator(`.cdev.kind-OPAMP .pin[data-pin="${p}"]`);
+  const rPin = (n, p) => page.locator(".cdev.kind-RES").nth(n).locator(`.pin[data-pin="${p}"]`);
+  const placedGnd = page.locator('.cdev.kind-GND:not([data-name="GND"]) .pin[data-pin="S"]');
+  const wire2 = async (a, b) => { await a.click(); await b.click(); };
+  await wire2(pin("Vin", "P"), opPin("+"));
+  await wire2(rPin(0, "A"), opPin("-"));
+  await wire2(rPin(0, "B"), placedGnd);
+  await wire2(rPin(1, "A"), opPin("-"));
+  await wire2(rPin(1, "B"), opPin("OUT"));
+  await wire2(opPin("OUT"), pin("Out", "S"));
+  await page.locator("#check-btn").click();
+  await expect(page.locator("#check-results")).toContainText("Solved!");
+  await expect(page.locator("#level-budget")).toContainText("Parts used: 3");
 });
 
 test("free play opens every level and persists", async ({ page }) => {

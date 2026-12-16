@@ -124,7 +124,10 @@ a fresh start — physically honest (power-on with inputs asserted).
   transient).
 - Parts: ideal op-amp (5 pins: out, −, +, V+, V− — rails pre-wired to
   ±12V to keep benches simple), resistor (value dialog: 1k/10k/100k),
-  voltage source (slider −12…+12V), ground, voltmeter probe.
+  ground-referenced voltage source (slider −12…+12V; the negative
+  terminal is common ground, so only the positive pin is wired),
+  conventional ground symbols (every GND is the same 0 V node; place as
+  many as you need), voltmeter probe.
 - Node display: wire color on a blue(−)→black(0)→red(+) gradient +
   numeric probe readouts in volts.
 - Killer feature: **transfer-curve mini-plot** — sweep the source over

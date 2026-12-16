@@ -48,7 +48,8 @@ npm run serve   # then open http://localhost:8000
 - **Op-Amp Lab:** 8 challenges (follower → comparator → amps → summer →
   Schmitt → difference → clipping) + Sandbox. Ideal op-amps (±11V
   rails, tolerance-checked), gradient wires, voltmeter probes, transfer
-  curve, source sliders, click-to-step resistors.
+  curve, ground-referenced source sliders, and ground symbols that all
+  share one 0 V node. Click a resistor to step 1k→10k→100k.
 - **Clocked:** 12 challenges (blink → delay → flops → dividers → counters →
   shift/latch → Johnson → PWM) + bench. Tick simulator with rising edges,
   timing-diagram traces, transport (run/play/scrub), click-to-cycle clocks.

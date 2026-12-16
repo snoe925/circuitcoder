@@ -2,7 +2,7 @@
 export const COPY_ANALOG = {
   "o-follow": {
     briefing:
-      "Voltage follower: Out tracks Vin. Op-amp pins are +, −, OUT; rails saturate near ±11 V. Golden rule: V+ ≈ V− until the rails. Drop the OPAMP, wire Vin (P) to +, then short OUT back to −. Every source needs a ground return — tie Vin (M) to GND — and wire the Out probe to OUT.",
+      "Voltage follower: Out tracks Vin. Op-amp pins are +, −, OUT; rails saturate near ±11 V. Golden rule: V+ ≈ V− until the rails. Drop the OPAMP, wire Vin (P) to +, then short OUT back to −, and wire the Out probe to OUT. Vin is ground-referenced — its negative is already 0 V.",
     hints: [
       {
         title: "Buffer idea",
@@ -10,19 +10,19 @@ export const COPY_ANALOG = {
       },
       {
         title: "First wires",
-        body: "Place the OPAMP. Connect Vin’s P pin to +. Connect OUT to − (the feedback). Connect Vin’s M pin to the GND terminal so the source has a return path.",
+        body: "Place the OPAMP. Connect Vin’s P pin to +. Connect OUT to − (the feedback). The source negative is already ground, so there is no return wire.",
         formula: "Vout = Vin",
       },
       {
         title: "Finish the meter",
-        body: "Wire the Out probe to the op-amp OUT pin, then Check. If the sim fails to solve, you almost certainly forgot the ground return on Vin.",
+        body: "Wire the Out probe to the op-amp OUT pin, then Check.",
       },
     ],
   },
 
   "o-comp": {
     briefing:
-      "Open-loop comparator: slam Out to ±11 V depending on whether Vin is above or below 6 V. Build a 1:1 divider from +12 V to GND with two 10k resistors (click a resistor to step 1k→10k→100k), feed the mid-point to −, and put Vin on +. No feedback — leave OUT open. Ground-return Vin (M→GND) and probe OUT.",
+      "Open-loop comparator: slam Out to ±11 V depending on whether Vin is above or below 6 V. Build a 1:1 divider from +12 V to a GND symbol with two 10k resistors (click a resistor to step 1k→10k→100k), feed the mid-point to −, and put Vin on +. No feedback — leave OUT open. Vin is already referenced to ground. Every GND symbol is the same 0 V node, so drop one on the bottom of the divider or use the bench ground. Probe OUT.",
     hints: [
       {
         title: "Open-loop bang-bang",
@@ -35,14 +35,14 @@ export const COPY_ANALOG = {
       },
       {
         title: "No feedback",
-        body: "Do not wire OUT back to either input. Ground-return Vin (M→GND), probe OUT, and stay off exactly 6 V in the test vectors.",
+        body: "Do not wire OUT back to either input. Probe OUT, and stay off exactly 6 V in the test vectors.",
       },
     ],
   },
 
   "o-noninv": {
     briefing:
-      "Non-inverting amp, gain ×11. Vin goes to +; a 1k from − to GND and a 10k from OUT to − set the gain (click resistors to step 1k→10k→100k). Golden rule V+ ≈ V− holds until the ±11 V rails. First move: place the OPAMP and wire Vin (P) to +. Ground-return Vin and probe OUT.",
+      "Non-inverting amp, gain ×11. Vin goes to +; a 1k from − to GND and a 10k from OUT to − set the gain (click resistors to step 1k→10k→100k). Golden rule V+ ≈ V− holds until the ±11 V rails. First move: place the OPAMP and wire Vin (P) to +. Drop a GND for the 1k — or use the bench ground, same node — and probe OUT. The source is already ground-referenced.",
     hints: [
       {
         title: "Topology",
@@ -55,14 +55,14 @@ export const COPY_ANALOG = {
       },
       {
         title: "Close the loop",
-        body: "Ground-return Vin (M→GND) and wire the Out probe to OUT. At 1 V in you should see ~11 V out — right at the rail edge.",
+        body: "Wire the Out probe to OUT. At 1 V in you should see ~11 V out — right at the rail edge. You do not ground the source; it already returns to 0 V.",
       },
     ],
   },
 
   "o-inv": {
     briefing:
-      "Inverting amp, gain −10. Vin feeds − through a 1k; a 10k goes from OUT back to −; + is grounded. Click resistors to step 1k→10k→100k. First move: place the OPAMP and tie + straight to GND. Ground-return Vin and probe OUT — rails are ±11 V.",
+      "Inverting amp, gain −10. Vin feeds − through a 1k; a 10k goes from OUT back to −; + is grounded. Click resistors to step 1k→10k→100k. First move: place the OPAMP and tie + straight to a GND symbol. Sources are already ground-referenced. Probe OUT — rails are ±11 V.",
     hints: [
       {
         title: "Inverting path",
@@ -75,14 +75,14 @@ export const COPY_ANALOG = {
       },
       {
         title: "Returns and meter",
-        body: "Tie Vin (M) to GND so the source has a return, probe OUT, then Check. +1 V in should read about −10 V.",
+        body: "Probe OUT, then Check. +1 V in should read about −10 V. Any GND symbol is the same 0 V node, so + can use the bench ground or one you place beside it.",
       },
     ],
   },
 
   "o-sum": {
     briefing:
-      "Inverting summer: Out = −(Va+Vb). Three matched 10k resistors — one from Va to −, one from Vb to −, one from OUT to − — and + tied to GND. Click resistors to step 1k→10k→100k (leave all at 10k). First move: place the OPAMP and ground +. Ground-return both Va and Vb; probe OUT.",
+      "Inverting summer: Out = −(Va+Vb). Three matched 10k resistors — one from Va to −, one from Vb to −, one from OUT to − — and + tied to GND. Click resistors to step 1k→10k→100k (leave all at 10k). First move: place the OPAMP and ground +. Both sources are already ground-referenced; probe OUT.",
     hints: [
       {
         title: "Mix at −",
@@ -95,14 +95,14 @@ export const COPY_ANALOG = {
       },
       {
         title: "Both returns",
-        body: "Ground-return Va (M) and Vb (M). Probe OUT. Check with (1,1) — you want about −2 V.",
+        body: "Probe OUT. Check with (1,1) — you want about −2 V. You do not wire the source negatives; they are already ground.",
       },
     ],
   },
 
   "o-schmitt": {
     briefing:
-      "Schmitt trigger (positive feedback / hysteresis). − is grounded; Vin feeds + through 1k; 10k feedback goes from OUT to + (not −). Click resistors to step 1k→10k→100k. First move: place the OPAMP and wire − to GND. Ground-return Vin and probe OUT — extremes slam to ±11 V.",
+      "Schmitt trigger (positive feedback / hysteresis). − is grounded; Vin feeds + through 1k; 10k feedback goes from OUT to + (not −). Click resistors to step 1k→10k→100k. First move: place the OPAMP and wire − to a GND symbol. Vin is already ground-referenced. Probe OUT — extremes slam to ±11 V.",
     hints: [
       {
         title: "Positive feedback",
@@ -115,14 +115,14 @@ export const COPY_ANALOG = {
       },
       {
         title: "Returns",
-        body: "Ground-return Vin (M→GND), probe OUT, then Check. Expect +11 at Vin=+5 and −11 at Vin=−5.",
+        body: "Probe OUT, then Check. Expect +11 at Vin=+5 and −11 at Vin=−5.",
       },
     ],
   },
 
   "o-diff": {
     briefing:
-      "Difference amp: Out = Vb − Va with four matched 10k. Va path is inverting (R into −, Rf OUT→−); Vb path is non-inverting (R into +, R from + to GND). Click resistors to 10k. First move: place the OPAMP and wire Va through a 10k into −. Ground-return both sources; probe OUT.",
+      "Difference amp: Out = Vb − Va with four matched 10k. Va path is inverting (R into −, Rf OUT→−); Vb path is non-inverting (R into +, R from + to GND). Click resistors to 10k. First move: place the OPAMP and wire Va through a 10k into −. Both sources are ground-referenced; probe OUT.",
     hints: [
       {
         title: "Subtract topology",
@@ -135,14 +135,14 @@ export const COPY_ANALOG = {
       },
       {
         title: "Both returns",
-        body: "Ground-return Va and Vb (M→GND). Probe OUT. (0,1) should read ~+1 V; (1,0) ~−1 V.",
+        body: "Probe OUT. (0,1) should read ~+1 V; (1,0) ~−1 V. The 10k from + goes to any GND symbol — they are all the same node.",
       },
     ],
   },
 
   "o-clip": {
     briefing:
-      "Clipping lab — same non-inverting ×11 as before (1k −→GND, 10k OUT→−, Vin on +), but 2 V in wants 22 V and the rails say ±11 V. Click resistors to step 1k→10k→100k. First move: place the OPAMP and wire Vin (P) to +. Ground-return Vin, probe OUT, and watch saturation break V+ ≈ V−.",
+      "Clipping lab — same non-inverting ×11 as before (1k −→GND, 10k OUT→−, Vin on +), but 2 V in wants 22 V and the rails say ±11 V. Click resistors to step 1k→10k→100k. First move: place the OPAMP and wire Vin (P) to +. The source is already ground-referenced. Probe OUT and watch saturation break V+ ≈ V−.",
     hints: [
       {
         title: "Same amp, hard drive",
@@ -155,7 +155,7 @@ export const COPY_ANALOG = {
       },
       {
         title: "Prove the clip",
-        body: "Ground-return Vin, probe OUT, Check. +2 V and −2 V must read ±11; 0.5 V must still show the linear ×11 result.",
+        body: "Probe OUT, then Check. +2 V and −2 V must read ±11; 0.5 V must still show the linear ×11 result.",
       },
     ],
   },

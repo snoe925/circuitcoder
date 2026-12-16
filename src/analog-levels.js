@@ -1,6 +1,8 @@
 /**
- * Op-Amp Lab catalogue O1–O8. VSRC inputs, rails (+12/−12/GND) and PROBE
- * meters are free bench infrastructure; `allowed` budgets OPAMP/RES only.
+ * Op-Amp Lab catalogue O1–O8. VSRC inputs are ground-referenced (only the
+ * positive pin is wired). Rails (+12/−12) and PROBE meters are free bench
+ * infrastructure; GND symbols are free and share one 0 V node. `allowed`
+ * budgets OPAMP/RES only.
  * Tests are { in: [volts...], out: [volts...] } with per-level tol.
  */
 import { applyPlayCopy } from "./play-copy.js";

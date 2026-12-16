@@ -35,11 +35,6 @@ function res(st, r) { return dev(st.devices, "RES", { r }); }
 function at(dev, pin) { return { dev, pin }; }
 // connect device pins by merging: helper wires pin->pin
 function join(st, d1, p1, d2, p2) { wire(st.segs, at(d1, p1), at(d2, p2)); }
-function gndRet(st, vsrcId) {
-  const g = dev(st.devices, "GND", {});
-  join(st, vsrcId, "M", g, "S");
-  return g;
-}
 
 const R = {};
 const ref = (id, fn) => { R[id] = fn; };
@@ -47,14 +42,12 @@ const ref = (id, fn) => { R[id] = fn; };
 ref("o-follow", () => {
   const st = setup(); rails(st);
   const v = vsrc(st, "Vin"), o = op(st);
-  gndRet(st, v);
   join(st, v, "P", o, "+"); join(st, o, "OUT", o, "-");
   return { st, inIds: [v], probeKeys: [[o, "OUT"]] };
 });
 ref("o-comp", () => {
   const st = setup(); const r = rails(st);
   const v = vsrc(st, "Vin"), o = op(st);
-  gndRet(st, v);
   const r1 = res(st, 10000), r2 = res(st, 10000);
   join(st, r[12], "S", r1, "A"); join(st, r1, "B", r2, "A"); join(st, r2, "B", r.gnd, "S");
   join(st, v, "P", o, "+"); join(st, r1, "B", o, "-");
@@ -63,7 +56,6 @@ ref("o-comp", () => {
 ref("o-noninv", () => {
   const st = setup(); rails(st);
   const v = vsrc(st, "Vin"), o = op(st);
-  gndRet(st, v);
   const r1 = res(st, 1000), rf = res(st, 10000);
   const g = dev(st.devices, "GND", {});
   join(st, v, "P", o, "+");
@@ -74,7 +66,6 @@ ref("o-noninv", () => {
 ref("o-inv", () => {
   const st = setup(); rails(st);
   const v = vsrc(st, "Vin"), o = op(st);
-  gndRet(st, v);
   const rin = res(st, 1000), rf = res(st, 10000);
   const g = dev(st.devices, "GND", {});
   join(st, v, "P", rin, "A"); join(st, rin, "B", o, "-");
@@ -85,7 +76,6 @@ ref("o-inv", () => {
 ref("o-sum", () => {
   const st = setup(); rails(st);
   const va = vsrc(st, "Va"), vb = vsrc(st, "Vb"), o = op(st);
-  gndRet(st, va); gndRet(st, vb);
   const r1 = res(st, 10000), r2 = res(st, 10000), rf = res(st, 10000);
   const g = dev(st.devices, "GND", {});
   join(st, va, "P", r1, "A"); join(st, r1, "B", o, "-");
@@ -97,7 +87,6 @@ ref("o-sum", () => {
 ref("o-schmitt", () => {
   const st = setup(); rails(st);
   const v = vsrc(st, "Vin"), o = op(st);
-  gndRet(st, v);
   const r1 = res(st, 1000), rf = res(st, 10000);
   const g = dev(st.devices, "GND", {});
   join(st, v, "P", r1, "A"); join(st, r1, "B", o, "+");
@@ -108,7 +97,6 @@ ref("o-schmitt", () => {
 ref("o-diff", () => {
   const st = setup(); rails(st);
   const va = vsrc(st, "Va"), vb = vsrc(st, "Vb"), o = op(st);
-  gndRet(st, va); gndRet(st, vb);
   const r1 = res(st, 10000), rf = res(st, 10000), r3 = res(st, 10000), r4 = res(st, 10000);
   const g = dev(st.devices, "GND", {});
   join(st, va, "P", r1, "A"); join(st, r1, "B", o, "-");
@@ -120,7 +108,6 @@ ref("o-diff", () => {
 ref("o-clip", () => {
   const st = setup(); rails(st);
   const v = vsrc(st, "Vin"), o = op(st);
-  gndRet(st, v);
   const r1 = res(st, 1000), rf = res(st, 10000);
   const g = dev(st.devices, "GND", {});
   join(st, v, "P", o, "+");

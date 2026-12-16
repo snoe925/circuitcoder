@@ -9,6 +9,10 @@
  * Net model mirrors cmos.js: explicit nets, devices reference net ids:
  *   RES   { a, b, r }            VSRC { p, m } (volts from inputValues)
  *   OPAMP { out, vp, vm }        SUP  { net, volts }   GND/PROBE { net }
+ *
+ * Conventional ground: every GND symbol is the same 0 V node, with or
+ * without wires between them. A voltage source is ground-referenced —
+ * its negative terminal is that node, so the bench only exposes pin P.
  */
 
 export const ANALOG_KINDS = ["OPAMP", "RES", "VSRC", "SUP", "GND", "PROBE"];
@@ -188,10 +192,11 @@ export function sweepTransfer(spec, srcId, probeNet, points = 21, vsat = 11, vmi
 // ---------- bench net model (shared with the future UI) ----------
 
 // Pin keys per kind; single-pin kinds use "S".
+// VSRC exposes only P. The negative terminal is common ground.
 export function analogPins(kind) {
   if (kind === "OPAMP") return ["OUT", "+", "-"];
   if (kind === "RES") return ["A", "B"];
-  if (kind === "VSRC") return ["P", "M"];
+  if (kind === "VSRC") return ["P"];
   return ["S"]; // SUP, GND, PROBE
 }
 
@@ -199,6 +204,9 @@ export function analogPins(kind) {
  * Build a solver spec from bench state: devices {id,kind,...} plus
  * segs [{from:{dev,pin}, to:{dev,pin}}] merged by union-find.
  * VSRC volts come from inputValues keyed by device id.
+ * Every GND pin is one net. Each VSRC negative terminal is that net,
+ * even when the bench has no ground symbol. Wires that touch a pin the
+ * part no longer has (legacy VSRC "M") are ignored.
  */
 export function buildAnalogSpec(devices, segs, inputValues = {}) {
   const parent = {};
@@ -208,12 +216,22 @@ export function buildAnalogSpec(devices, segs, inputValues = {}) {
     while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; }
     return x;
   };
+  const realPin = (dev, pin) => {
+    const d = devices[dev];
+    return d && analogPins(d.kind).includes(pin);
+  };
   for (const d of Object.values(devices)) {
     for (const p of analogPins(d.kind)) find(key(d.id, p));
   }
   for (const s of Object.values(segs)) {
-    find(key(s.from.dev, s.from.pin)); find(key(s.to.dev, s.to.pin));
+    if (!realPin(s.from.dev, s.from.pin) || !realPin(s.to.dev, s.to.pin)) continue;
     parent[find(key(s.from.dev, s.from.pin))] = find(key(s.to.dev, s.to.pin));
+  }
+  // Conventional ground: symbols are the same node whether or not a wire joins them.
+  const gndDevs = Object.values(devices).filter((d) => d.kind === "GND");
+  if (gndDevs.length > 1) {
+    const base = find(key(gndDevs[0].id, "S"));
+    for (const d of gndDevs.slice(1)) parent[find(key(d.id, "S"))] = base;
   }
   const nets = [];
   const rootToNet = {};
@@ -230,7 +248,11 @@ export function buildAnalogSpec(devices, segs, inputValues = {}) {
     }
   }
   const T = (dev, pin) => endpointNet[key(dev, pin)];
+  const hasSource = Object.values(devices).some((d) => d.kind === "VSRC");
+  let groundNet = gndDevs.length ? T(gndDevs[0].id, "S") : (hasSource ? "gnd" : null);
+  if (groundNet && !nets.includes(groundNet)) nets.push(groundNet);
   const spec = { nets, ground: [], supply: [], resistors: [], vsrcs: [], opamps: [] };
+  if (groundNet) spec.ground.push(groundNet);
   for (const d of Object.values(devices)) {
     switch (d.kind) {
       case "OPAMP":
@@ -240,14 +262,12 @@ export function buildAnalogSpec(devices, segs, inputValues = {}) {
         spec.resistors.push({ a: T(d.id, "A"), b: T(d.id, "B"), r: d.r ?? 10000 });
         break;
       case "VSRC":
-        spec.vsrcs.push({ id: d.id, p: T(d.id, "P"), m: T(d.id, "M"), v: inputValues[d.id] ?? 0 });
+        spec.vsrcs.push({ id: d.id, p: T(d.id, "P"), m: groundNet, v: inputValues[d.id] ?? 0 });
         break;
       case "SUP":
         spec.supply.push({ net: T(d.id, "S"), v: d.volts ?? 12 });
         break;
       case "GND":
-        spec.ground.push(T(d.id, "S"));
-        break;
       case "PROBE": break;
       default: throw new Error(`buildAnalogSpec: unknown kind ${d.kind}`);
     }

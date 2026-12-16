@@ -15,7 +15,7 @@ import { fitStage as fitStageTo } from "./stage-scale.js";
 export const ANALOG_SIZE = {
   OPAMP: { w: 120, h: 104 },
   RES: { w: 84, h: 44 },
-  VSRC: { w: 72, h: 96 },
+  VSRC: { w: 88, h: 108 },
   SUP: { w: 92, h: 44 },
   GND: { w: 72, h: 52 },
   PROBE: { w: 92, h: 64 },
@@ -31,7 +31,7 @@ export function pinAnchor(kind, pin) {
     return { x: 0, y: 32 };
   }
   if (kind === "RES") return pin === "A" ? { x: 0, y: h / 2 } : { x: w, y: h / 2 };
-  if (kind === "VSRC") return pin === "P" ? { x: w / 2, y: 0 } : { x: w / 2, y: h };
+  if (kind === "VSRC") return { x: w / 2, y: 0 };
   if (kind === "SUP") return { x: w / 2, y: h };
   if (kind === "GND") return { x: w / 2, y: 0 };
   return { x: 0, y: h / 2 }; // PROBE
@@ -78,23 +78,40 @@ function resArt(r) {
     + `<path d="M62 ${h / 2}H${w}" stroke="#8ea2c8" stroke-width="2"/>`
     + `<text x="26" y="12" fill="#93a3c4" font-size="9">${r >= 1000 ? `${r / 1000}k` : r}</text></svg>`;
 }
-function vsrcArt(v) {
-  const { w, h } = ANALOG_SIZE.VSRC;
+/** Schematic ground: stem plus three shrinking bars. `y` is the top of the stem. */
+function groundBars(cx, y) {
+  return `<path d="M${cx} ${y}v8" stroke="#8ea2c8" stroke-width="2"/>`
+    + `<path d="M${cx - 16} ${y + 8}h32M${cx - 10} ${y + 14}h20M${cx - 5} ${y + 20}h10" stroke="#e8eefc" stroke-width="2" stroke-linecap="round"/>`;
+}
+function vsrcArt() {
+  const w = ANALOG_SIZE.VSRC.w;
+  const h = 74;
+  const cx = w / 2;
+  const cy = 24;
   return `<svg class="cdev-art" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">`
-    + `<path d="M${w / 2} 0V28M${w / 2} 68V${h}" stroke="#8ea2c8" stroke-width="2"/>`
-    + `<circle cx="${w / 2}" cy="${h / 2}" r="20" fill="#22315a" stroke="#e8eefc" stroke-width="2"/>`
-    + `<text x="${w / 2 - 5}" y="${h / 2 - 2}" fill="#e8eefc" font-size="12">+</text>`
-    + `<text x="${w / 2 - 4}" y="${h / 2 + 14}" fill="#e8eefc" font-size="12">−</text></svg>`;
+    + `<path d="M${cx} 0V${cy - 14}" stroke="#8ea2c8" stroke-width="2"/>`
+    + `<circle cx="${cx}" cy="${cy}" r="14" fill="#22315a" stroke="#e8eefc" stroke-width="2"/>`
+    + `<text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="#e8eefc" font-size="14">+</text>`
+    + groundBars(cx, cy + 14)
+    + `</svg>`;
+}
+function gndArt() {
+  const { w, h } = ANALOG_SIZE.GND;
+  const cx = w / 2;
+  return `<svg class="cdev-art" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">`
+    + `<path d="M${cx} 8V18" stroke="#8ea2c8" stroke-width="2"/>`
+    + groundBars(cx, 18)
+    + `<text x="${cx}" y="50" text-anchor="middle" fill="#93a3c4" font-size="9">GND</text></svg>`;
 }
 
 function deviceInner(dev, probeText) {
   switch (dev.kind) {
     case "OPAMP": return `<div class="node-title">OP-AMP ±12V</div>${opArt()}`;
     case "RES": return `<div class="node-title">RES</div>${resArt(dev.r ?? 10000)}`;
-    case "VSRC": return `<div class="node-title">${dev.name ?? "SRC"} · ${fmtV(dev.volts ?? 0)}V</div>${vsrcArt()}`;
+    case "VSRC": return `${vsrcArt()}<div class="node-title">${dev.name ?? "SRC"} · ${fmtV(dev.volts ?? 0)}V</div>`;
     case "SUP":
       return `<div class="node-title term-vdd">${dev.volts > 0 ? "+12V" : "−12V"}</div><div class="node-lamp on-static">${dev.volts > 0 ? "+" : "−"}</div>`;
-    case "GND": return `<div class="node-title">GND</div><div class="node-lamp">0</div>`;
+    case "GND": return gndArt();
     case "PROBE": return `<div class="node-title">${dev.name ?? "OUT"}</div><div class="node-lamp probe-v">${probeText}</div>`;
     default: return dev.kind;
   }
@@ -139,16 +156,17 @@ export function createAnalogUI(deps) {
 
   function terminals() {
     const lv = level();
+    // Taller ground-referenced sources: keep two inputs from overlapping pins.
     lv.inputs.forEach((name, i) => {
-      const d = addDeviceUI("VSRC", 30, 96 + i * 125, { locked: true, name, volts: 0 });
+      const d = addDeviceUI("VSRC", 24, 72 + i * 156, { locked: true, name, volts: 0 });
       S.inIds.push(d.id);
     });
     lv.probes.forEach((name, i) => {
-      const d = addDeviceUI("PROBE", W - 92 - 30, 96 + i * 125, { locked: true, name });
+      const d = addDeviceUI("PROBE", W - 92 - 24, 86 + i * 156, { locked: true, name });
       S.probeIds.push(d.id);
     });
-    addDeviceUI("SUP", 30, 8, { locked: true, name: "+12V", volts: 12 });
-    addDeviceUI("SUP", 30, 488, { locked: true, name: "−12V", volts: -12 });
+    addDeviceUI("SUP", 24, 8, { locked: true, name: "+12V", volts: 12 });
+    addDeviceUI("SUP", 24, 488, { locked: true, name: "−12V", volts: -12 });
     addDeviceUI("GND", 150, 488, { locked: true, name: "GND" });
   }
 
@@ -179,6 +197,11 @@ export function createAnalogUI(deps) {
         if (d.kind === "VSRC") { S.inputStates[d.id] = d.volts ?? 0; S.inIds.push(d.id); }
         if (d.kind === "PROBE") S.probeIds.push(d.id);
       }
+      // Legacy benches wired VSRC pin M by hand. That return is now implicit.
+      for (const [sid, s] of Object.entries(S.segs)) {
+        const ends = [s.from, s.to];
+        if (ends.some((e) => S.devices[e.dev]?.kind === "VSRC" && e.pin !== "P")) delete S.segs[sid];
+      }
       let max = 0;
       for (const id of [...Object.keys(S.devices), ...Object.keys(S.segs)]) {
         const m = /^[aw](\d+)$/.exec(id);
@@ -203,7 +226,7 @@ export function createAnalogUI(deps) {
   // ----- palette -----
   function paletteKinds() {
     if (isPlayground()) return ["OPAMP", "RES", "VSRC", "SUP", "GND", "PROBE"];
-    return ["OPAMP", "RES"];
+    return ["OPAMP", "RES", "GND"];
   }
   function usedCount(kind) {
     return Object.values(S.devices).filter((d) => d.kind === kind).length;
@@ -212,25 +235,30 @@ export function createAnalogUI(deps) {
     const el = $("#palette");
     el.innerHTML = "";
     $("#palette-label").textContent = isPlayground() ? "Parts (all unlocked)" : "Parts (this level's budget)";
-    $("#palette-hint").textContent = "Sources, ±12V rails and meters are pre-placed — wire up your circuit.";
+    $("#palette-hint").textContent = isPlayground()
+      ? "Voltage sources are ground-referenced. Every GND symbol is the same 0 V node."
+      : "Sources are already grounded. Drop a GND on any pin — every ground symbol is the same 0 V.";
     for (const kind of paletteKinds()) {
       const btn = document.createElement("button");
       btn.className = "pal-btn";
       btn.dataset.type = kind;
+      const freeGround = kind === "GND";
       let remaining = Infinity, available = true;
-      if (!isPlayground()) {
+      if (!isPlayground() && !freeGround) {
         const budget = level().allowed[kind] ?? 0;
         available = budget > 0;
         remaining = budget - usedCount(kind);
       }
-      btn.innerHTML = `<span class="pal-sym">${kind}</span>` +
-        (isPlayground() || available
+      const badge = freeGround && !isPlayground()
+        ? `<span class="pal-count">free</span>`
+        : (isPlayground() || available
           ? (remaining !== Infinity ? `<span class="pal-count">${remaining} left</span>` : "")
           : `<span class="pal-count">locked</span>`);
-      btn.disabled = !available || remaining <= 0;
-      btn.setAttribute("aria-label", `Add ${kind}`);
+      btn.innerHTML = `<span class="pal-sym">${kind}</span>` + badge;
+      btn.disabled = freeGround ? false : (!available || remaining <= 0);
+      btn.setAttribute("aria-label", freeGround ? "Add ground symbol" : `Add ${kind}`);
       btn.addEventListener("click", () => {
-        if (!isPlayground() && usedCount(kind) >= (level().allowed[kind] ?? 0)) return;
+        if (!isPlayground() && !freeGround && usedCount(kind) >= (level().allowed[kind] ?? 0)) return;
         const { w, h } = ANALOG_SIZE[kind];
         const gx = S.spawn % 5, gy = Math.floor(S.spawn / 5) % 3;
         S.spawn++;
@@ -298,7 +326,11 @@ export function createAnalogUI(deps) {
       if (dev.name) div.dataset.name = dev.name;
       div.tabIndex = 0;
       div.setAttribute("role", "button");
-      div.setAttribute("aria-label", `${dev.kind} ${dev.name ?? dev.id}`);
+      div.setAttribute("aria-label", dev.kind === "VSRC"
+        ? `${dev.name ?? "Source"}, ground-referenced`
+        : dev.kind === "GND"
+          ? (dev.name ? `Ground ${dev.name}` : "Ground symbol")
+          : `${dev.kind} ${dev.name ?? dev.id}`);
       div.innerHTML = deviceInner(dev, probeText(dev.id));
       for (const p of analogPins(dev.kind)) {
         const a = pinAnchor(dev.kind, p);
@@ -311,7 +343,11 @@ export function createAnalogUI(deps) {
         if (dev.kind === "OPAMP" || dev.kind === "RES" || dev.kind === "VSRC") {
           b.textContent = p;
         }
-        b.setAttribute("aria-label", `Pin ${p} of ${dev.name ?? dev.kind}.`);
+        b.setAttribute("aria-label", dev.kind === "VSRC"
+          ? `Positive pin of ${dev.name ?? "source"}. Negative is ground.`
+          : dev.kind === "GND"
+            ? "Ground pin. Every ground symbol is the same 0 V node."
+            : `Pin ${p} of ${dev.name ?? dev.kind}.`);
         b.style.left = `${a.x - PIN_R}px`;
         b.style.top = `${a.y - PIN_R}px`;
         b.addEventListener("pointerdown", (e) => {
@@ -553,7 +589,7 @@ export function createAnalogUI(deps) {
       renderPlayHints(null);
       const ndev = Object.keys(S.devices).length, nseg = Object.keys(S.segs).length;
       $("#sandbox-info").textContent = `Devices: ${ndev} · Wires: ${nseg}${
-        live && !live.sim.ok ? " · doesn't solve — check ground returns" : ""}`;
+        live && !live.sim.ok ? " · doesn't solve — check shorts and floating nodes" : ""}`;
     }
     renderPlot();
     renderExprHide();
@@ -618,7 +654,7 @@ export function createAnalogUI(deps) {
     });
     const res = $("#check-results");
     if (live && !live.sim.ok) {
-      res.innerHTML = `<span class="fail">⚠ Circuit doesn't solve — every source needs a ground return; check for shorts and floating op-amp inputs.</span>`;
+      res.innerHTML = `<span class="fail">⚠ Circuit doesn't solve — look for a short or a floating node. Sources are already referenced to ground; tie the node to a GND symbol.</span>`;
     } else if (!S.lastResults) {
       res.innerHTML = `<span class="muted">Press “Check solution” to run all ${lv.tests.length} case(s) within ±${lv.tol}V.</span>`;
     }

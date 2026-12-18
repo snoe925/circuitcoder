@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 2 of 15 |
+| **Level** | 2 of 16 |
 | **ID** | `c-nmos` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Transistor |

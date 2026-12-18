@@ -1,11 +1,11 @@
-# 13 · Diode OR
+# 14 · Diode OR
 
 > **CMOS Lab** · *Tubes* · **Par 3** · **DIODE ×2 · RESISTOR ×1**
 
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 13 of 15 |
+| **Level** | 14 of 16 |
 | **ID** | `c-diode-or` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Tubes |
@@ -79,4 +79,4 @@ All 4 test vectors; probes must read the expected 0/1. A floating node (X) fails
 
 ## Related
 
-← [SR Latch](c-sr.md) · [Tube Inverter](c-tube.md) →
+← [Meet the Tube](c-tube-meet.md) · [Tube Inverter](c-tube.md) →

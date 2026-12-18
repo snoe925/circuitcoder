@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 6 of 15 |
+| **Level** | 6 of 16 |
 | **ID** | `c-nand` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Classic |

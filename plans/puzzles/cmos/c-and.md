@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 8 of 15 |
+| **Level** | 8 of 16 |
 | **ID** | `c-and` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Compose |

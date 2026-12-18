@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 5 of 15 |
+| **Level** | 5 of 16 |
 | **ID** | `c-inv` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Classic |

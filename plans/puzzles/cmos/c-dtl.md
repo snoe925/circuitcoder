@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 10 of 15 |
+| **Level** | 10 of 16 |
 | **ID** | `c-dtl` |
 | **Chapter** | CMOS Lab |
 | **Tag** | History |

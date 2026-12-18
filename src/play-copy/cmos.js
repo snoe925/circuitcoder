@@ -236,6 +236,30 @@ export const COPY_CMOS = {
     ],
   },
 
+  "c-tube-meet": {
+    briefing:
+      "Meet the tube as a hollow-state switch (Usagi Electric +24V style). TUBE conducts plate↔cathode when grid G is 1 — same digital role as NMOS/NPN. Pass VDD through the tube channel to probe Y, and put a RESISTOR from Y to GND so Y stays 0 when the grid is low (else amber FLOAT). Open the “Inside the tube” panel for internals + the conduction chart before you wire.",
+    hints: [
+      {
+        title: "Read the diagram",
+        body: "Open Inside the tube in the brief: plate is pin A (top), grid is G (left), cathode is B (bottom). Grid high lets electrons reach the plate — that is the switch closing.",
+      },
+      {
+        title: "Drop the switch",
+        body: "Place one TUBE. First wire: input A → pin G. Plate/cathode ends (A/B) sit between VDD and Y — either orientation of the channel path is fine as long as one end is VDD and the other is Y.",
+      },
+      {
+        title: "Path plus pull-down",
+        body: "Wire VDD → TUBE plate A (or via cathode if you swapped), the other end → Y. Then RESISTOR between Y and GND so Y cannot FLOAT when G=0. Never short VDD straight to GND.",
+        formula: "Y = A (pass VDD)",
+      },
+      {
+        title: "Check vectors",
+        body: "A=0 → tube cutoff → resistor holds Y=0. A=1 → plate–cathode on → Y=1. Amber FLOAT means the resistor never reached Y.",
+      },
+    ],
+  },
+
   "c-diode-or": {
     briefing:
       "Diode OR (Usagi NOR front-end): two diodes with anodes A on inputs A and B, cathodes K joined at Y; RESISTOR from Y to GND so lows are defined. Any high input conducts and lifts Y. Skip the resistor and Y floats amber when both inputs are low. Never short VDD to GND.",
@@ -258,11 +282,11 @@ export const COPY_CMOS = {
 
   "c-tube": {
     briefing:
-      "Tube inverter (Usagi Electric 24V style): TUBE conducts plate↔cathode when grid G is 1 — same digital role as an NPN, drawn as a hollow-state envelope. RESISTOR from VDD to Y (plate), cathode B to GND, input A on grid G. Grid high → plate dumps to GND → Y=0; grid low → pull-up holds Y=1. Missing the resistor floats amber; bare VDD–GND through the tube is SHORT.",
+      "Tube inverter — flip the Meet the Tube pass switch into Usagi's +24V building block. RESISTOR from VDD to Y (plate), cathode B to GND, input A on grid G. Grid high → plate dumps to GND → Y=0; grid low → pull-up holds Y=1. Missing the resistor floats amber; bare VDD–GND through the tube is SHORT.",
     hints: [
       {
         title: "Anchor the plate resistor",
-        body: "First move: place the RESISTOR and wire one end to VDD, the other to probe Y. That stops FLOAT when the tube is cut off.",
+        body: "First move: place the RESISTOR and wire one end to VDD, the other to probe Y. That stops FLOAT when the tube is cut off — opposite of the pull-down you used in Meet the Tube.",
       },
       {
         title: "Drop the tube",
@@ -271,7 +295,7 @@ export const COPY_CMOS = {
       },
       {
         title: "Expect inversion",
-        body: "A=0 → tube off → pull-up → Y=1. A=1 → plate–cathode on → Y=0. Real Usagi builds also bias the grid from −12V; this bench abstracts that into a clean digital switch.",
+        body: "A=0 → tube off → pull-up → Y=1. A=1 → plate–cathode on → Y=0. The conduction chart in Inside the tube is the same curve — now the resistor sits above the plate instead of below.",
       },
     ],
   },

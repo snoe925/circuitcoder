@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 4 of 15 |
+| **Level** | 4 of 16 |
 | **ID** | `c-rtl` |
 | **Chapter** | CMOS Lab |
 | **Tag** | RTL |

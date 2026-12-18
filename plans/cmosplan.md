@@ -92,9 +92,10 @@ Draft ids in this table → live ids in parentheses (`src/cmos-levels.js`).
 | C10 | `dtl-nand` → `c-dtl` | DTL NAND | Diode AND + NPN inverter | Diode logic drives a transistor — the 1960s. |
 | C11 | `tgate` → `c-tgate` | Transmission Gate | NMOS+PMOS parallel, complementary gates | Pass A when S=1 (S to NMOS, ¬S to PMOS — needs an inverter, 3 parts + INV). |
 | C12 | `sr-latch` → `c-sr` | SR Latch (capstone) | 2× CMOS NOR (8T) | Cross-coupled NORs; tests: set, reset, hold (fixed-point stable states — no clocks needed). |
-| C13 | `diode-or` → `c-diode-or` | Diode OR | 2 diodes + pull-down | Usagi NOR front-end: join cathodes, pull down. |
-| C14 | `tube-inv` → `c-tube` | Tube Inverter | TUBE + plate resistor | Switch-level 6AU6 at +24V (grid high → plate↔cathode). |
-| C15 | `tube-nor` → `c-tube-nor` | Tube NOR | Diode OR + TUBE inverter | Usagi Electric universal gate — NOR twin of DTL NAND. |
+| C13 | `tube-meet` → `c-tube-meet` | Meet the Tube | TUBE + pull-down | Hands-on switch + internals diagram + conduction chart. |
+| C14 | `diode-or` → `c-diode-or` | Diode OR | 2 diodes + pull-down | Usagi NOR front-end: join cathodes, pull down. |
+| C15 | `tube-inv` → `c-tube` | Tube Inverter | TUBE + plate resistor | Switch-level 6AU6 at +24V (grid high → plate↔cathode). |
+| C16 | `tube-nor` → `c-tube-nor` | Tube NOR | Diode OR + TUBE inverter | Usagi Electric universal gate — NOR twin of DTL NAND. |
 
 Par = transistor/resistor counts above; budgets exact-fit early, +1–2 later.
 

@@ -8,10 +8,10 @@ import {
   countGates,
 } from "../src/engine.js";
 import { LEVELS, LEVELS_CORE, starsFor, unlockedAfterSolve } from "../src/levels.js";
-import { buildParSolution, gateBreakdown } from "../src/solutions.js";
+import { buildParSolution, gateBreakdown, faFromHalfAdders } from "../src/solutions.js";
 
-function W(c, from, to, toPin = 0) {
-  const r = addWire(c, from, to, toPin, 0);
+function W(c, from, to, toPin = 0, fromPin = 0) {
+  const r = addWire(c, from, to, toPin, fromPin);
   assert.equal(r.ok, true, `wire ${from}->${to}:${toPin} failed: ${r.error}`);
 }
 
@@ -84,5 +84,23 @@ describe("levels catalogue (Core campaign)", () => {
     W(c, ins[0], g, 0); W(c, ins[1], g, 1); W(c, g, outs[0], 0);
     const { passed } = evaluateLevel(c, level, ins, outs);
     assert.equal(passed, false);
+  });
+
+  it("full adder can be built from two unlocked HA chips + OR", () => {
+    const level = LEVELS.find((l) => l.id === "fulladder");
+    assert.ok((level.allowed.HA ?? 0) >= 2, "fulladder budgets two HA chips");
+    const c = createCircuit();
+    const ins = level.inputs.map((name) => addNode(c, "INPUT", 0, 0, { name }).id);
+    const outs = level.outputs.map((name) => addNode(c, "OUTPUT", 0, 0, { name }).id);
+    const { s, co } = faFromHalfAdders(c, ins[0], ins[1], ins[2]);
+    W(c, s, outs[0], 0, 0); // HA2.S → S
+    W(c, co, outs[1], 0, 0);
+    const used = gateBreakdown(c);
+    assert.equal(used.HA, 2);
+    assert.equal(used.OR, 1);
+    assert.equal(countGates(c), 3);
+    const { passed, results } = evaluateLevel(c, level, ins, outs);
+    assert.equal(passed, true, JSON.stringify(results.filter((r) => !r.ok)));
+    assert.equal(starsFor(level, countGates(c)), 3);
   });
 });

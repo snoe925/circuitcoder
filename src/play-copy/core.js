@@ -383,20 +383,20 @@ export const COPY_CORE = {
 
   fulladder: {
     briefing:
-      "Add three bits: A, B, and carry-in Cin. S is the sum bit A ⊕ B ⊕ Cin; Cout is 1 when at least two of the three inputs are 1. Compute T = A ⊕ B first, reuse T for S = T ⊕ Cin, and build Cout from the partial carries.",
+      "Add three bits: A, B, and carry-in Cin. S is the sum bit A ⊕ B ⊕ Cin; Cout is 1 when at least two of the three inputs are 1. After solving Half Adder you can drop HA chips — two HAs plus one OR — or build the same idea from XOR/AND gates and reuse T = A ⊕ B.",
     hints: [
       {
         title: "Two half-adders chained",
-        body: "A full adder is often two half adders plus an OR: first add A and B, then add that sum to Cin, OR the two carries for Cout.",
-        formula: "S = A ⊕ B ⊕ Cin",
+        body: "A full adder is two half adders plus an OR. Place HA₁ on A and B (S₁ and C₁). Feed S₁ and Cin into HA₂. Wire HA₂.S to S, and OR(C₁, HA₂.C) to Cout.",
+        formula: "2× HA + 1 OR",
       },
       {
         title: "Reuse T = A ⊕ B",
-        body: "Let T = A ⊕ B. Then S = T ⊕ Cin. Carry pieces are (A ∧ B) and (T ∧ Cin); OR them for Cout.",
+        body: "Without chips: let T = A ⊕ B. Then S = T ⊕ Cin. Carry pieces are (A ∧ B) and (T ∧ Cin); OR them for Cout.",
       },
       {
         title: "Build order",
-        body: "XOR for T, XOR for S, two ANDs for the carry pieces, one OR into Cout. Par is 5.",
+        body: "Chips: HA → HA → OR. Gates: XOR for T, XOR for S, two ANDs for the carry pieces, one OR into Cout. Par is 5 gates (or 3 parts with HA).",
       },
     ],
   },

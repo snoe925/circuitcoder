@@ -159,7 +159,7 @@ const paren = (s, childPrec, opPrec) => (childPrec < opPrec ? `(${s})` : s);
  * INPUTs render as their names, unconnected pins as 0, loops as ⟳.
  * Returns { text, prec }. Pure (reads circuit only).
  */
-export function circuitExpr(circuit, nodeId, names = {}, path = new Set()) {
+export function circuitExpr(circuit, nodeId, names = {}, path = new Set(), fromPin = 0) {
   const n = circuit.nodes[nodeId];
   if (!n) return { text: "?", prec: PREC.atom };
   if (n.type === "INPUT") return { text: names[nodeId] ?? n.name ?? nodeId, prec: PREC.atom };
@@ -167,7 +167,9 @@ export function circuitExpr(circuit, nodeId, names = {}, path = new Set()) {
   path.add(nodeId);
   const feed = (pin) => {
     const w = Object.values(circuit.wires).find((x) => x.to === nodeId && x.toPin === pin);
-    return w ? circuitExpr(circuit, w.from, names, path) : { text: "0", prec: PREC.atom };
+    return w
+      ? circuitExpr(circuit, w.from, names, path, w.fromPin ?? 0)
+      : { text: "0", prec: PREC.atom };
   };
   const bin = (sym, prec) => {
     const l = feed(0), r = feed(1);
@@ -193,6 +195,22 @@ export function circuitExpr(circuit, nodeId, names = {}, path = new Set()) {
     case "NAND": out = neg("∧"); break;
     case "NOR": out = neg("∨"); break;
     case "XNOR": out = neg("⊕"); break;
+    case "HA": {
+      // Expand the chip: S = A⊕B, C = A∧B (fromPin selects which pin).
+      const a = feed(0), b = feed(1);
+      if (fromPin === 1) {
+        out = {
+          text: `${paren(a.text, a.prec, PREC.and)} ∧ ${paren(b.text, b.prec, PREC.and)}`,
+          prec: PREC.and,
+        };
+      } else {
+        out = {
+          text: `${paren(a.text, a.prec, PREC.xor)} ⊕ ${paren(b.text, b.prec, PREC.xor)}`,
+          prec: PREC.xor,
+        };
+      }
+      break;
+    }
     default: out = { text: "?", prec: PREC.atom };
   }
   path.delete(nodeId);

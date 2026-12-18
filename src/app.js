@@ -1,6 +1,7 @@
 /** Circuit Coder — browser UI. Depends on engine.js, levels.js, store.js. */
 import {
   GATE_DEFS,
+  CHIP_UNLOCK_LEVEL,
   createCircuit,
   addNode,
   removeNode,
@@ -319,9 +320,23 @@ function persistSandbox() {
 // Every buildable gate. In challenges INPUT/OUTPUT terminals are pre-placed,
 // so the palette offers gates only; disallowed ones show disabled instead of
 // vanishing (an almost-empty palette looks broken).
-const ALL_GATES = ["AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR"];
+const ALL_GATES = ["AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR", "HA"];
 const ALL_PARTS = ["INPUT", "OUTPUT", ...ALL_GATES, "PROBE"];
 const CLOCKED_PARTS = ["DFF", "TFF", "DLATCH", "DELAY", "CLOCK"];
+
+/** True when a reusable chip (e.g. HA) has been earned by solving its unlock level. */
+function chipUnlocked(type) {
+  const need = CHIP_UNLOCK_LEVEL[type];
+  if (!need) return true;
+  if (save.freePlay) return true;
+  return (save.stars[need] ?? 0) > 0;
+}
+
+function unlockLevelName(type) {
+  const id = CHIP_UNLOCK_LEVEL[type];
+  if (!id) return null;
+  return LEVELS.find((l) => l.id === id)?.name ?? id;
+}
 
 function paletteEntries() {
   if (state.mode === "sandbox") {
@@ -355,14 +370,19 @@ function renderPalette() {
     btn.dataset.type = type;
     let remaining = Infinity;
     let available = true;
-    if ((state.mode === "challenge" || state.mode === "clocked") && type !== "PROBE") {
+    let lockReason = null;
+    if (type !== "PROBE" && CHIP_UNLOCK_LEVEL[type] && !chipUnlocked(type)) {
+      available = false;
+      lockReason = `Solve ${unlockLevelName(type)} to unlock this chip`;
+    } else if ((state.mode === "challenge" || state.mode === "clocked") && type !== "PROBE") {
       const budget = (state.mode === "clocked" ? clockedLevel().allowed : currentLevel().allowed)[type] ?? 0;
       available = budget > 0;
       remaining = budget - usedCount(type);
+      if (!available) lockReason = `${type} isn't part of this level`;
     }
     const def = GATE_DEFS[type];
     const countText =
-      (state.mode === "challenge" || state.mode === "clocked") && !available
+      !available
         ? `<span class="pal-count pal-locked">locked</span>`
         : remaining !== Infinity
           ? `<span class="pal-count">${remaining} left</span>`
@@ -370,13 +390,15 @@ function renderPalette() {
     btn.innerHTML = `<span class="pal-sym">${def.symbol}</span><span class="pal-name">${type}</span>${countText}`;
     btn.disabled = !available || remaining <= 0;
     btn.title = !available
-      ? `${type} isn't part of this level`
+      ? (lockReason ?? `${type} isn't available`)
       : remaining <= 0
         ? "Budget exhausted"
         : type === "PROBE"
           ? "Drag or click to add a free PROBE — oversized LED watchpoint (fan-out is free, doesn't count against par)"
-          : `Drag onto bench or click to add ${type}`;
-    btn.setAttribute("aria-label", `Add ${type} gate`);
+          : type === "HA"
+            ? "Drag onto bench or click to add Half Adder chip (S = A⊕B, C = A∧B)"
+            : `Drag onto bench or click to add ${type}`;
+    btn.setAttribute("aria-label", `Add ${def.label ?? type}`);
     btn.addEventListener("pointerdown", (e) => {
       if (btn.disabled || (e.pointerType === "mouse" && e.button !== 0)) return;
       startPaletteDrag(e, type, def);
@@ -456,6 +478,10 @@ function addGate(type, dropX = null, dropY = null) {
     state.viewingPar = false;
     state.savedUserSnapshot = null;
   }
+  if (CHIP_UNLOCK_LEVEL[type] && !chipUnlocked(type)) {
+    setStatus(`Solve ${unlockLevelName(type)} to unlock this chip.`);
+    return;
+  }
   if ((state.mode === "challenge" || state.mode === "clocked") && type !== "PROBE") {
     const budget = (state.mode === "clocked" ? clockedLevel().allowed : currentLevel().allowed)[type] ?? 0;
     if (usedCount(type) >= budget) return;
@@ -481,6 +507,9 @@ function addGate(type, dropX = null, dropY = null) {
 // ---------- Nodes & wires rendering ----------
 
 function pinOutVal(node, outPin = 0) {
+  if (liveSim?.outPins && `${node.id}:${outPin}` in liveSim.outPins) {
+    return liveSim.outPins[`${node.id}:${outPin}`] ? 1 : 0;
+  }
   let v = liveSim ? liveSim.nodeOutputs[node.id] ?? 0 : 0;
   if (outPin === 1 && (node.type === "DFF" || node.type === "TFF")) v = v ? 0 : 1;
   return v ? 1 : 0;
@@ -563,7 +592,10 @@ function renderNodes() {
       p.dataset.node = node.id;
       p.dataset.kind = "out";
       p.dataset.pin = String(o);
-      p.setAttribute("aria-label", `Output ${o} of ${node.name ?? node.id}, value ${outV}. Activate to start or finish a wire.`);
+      {
+        const outName = def.outLabels?.[o] ?? `out ${o}`;
+        p.setAttribute("aria-label", `Output ${outName} of ${node.name ?? node.id}, value ${outV}. Activate to start or finish a wire.`);
+      }
       p.style.top = `${oy - PIN_R}px`;
       p.style.left = `${NODE_W - PIN_R}px`;
       p.addEventListener("pointerdown", (e) => {
@@ -591,7 +623,10 @@ function renderNodes() {
       p.dataset.node = node.id;
       p.dataset.kind = "in";
       p.dataset.pin = String(i);
-      p.setAttribute("aria-label", `Input ${i} of ${node.name ?? node.id}. Activate to start or finish a wire.`);
+      {
+        const inName = def.inLabels?.[i] ?? `in ${i}`;
+        p.setAttribute("aria-label", `Input ${inName} of ${node.name ?? node.id}. Activate to start or finish a wire.`);
+      }
       p.style.top = `${g.dy - PIN_R}px`;
       p.style.left = `${-PIN_R}px`;
       p.addEventListener("pointerup", (e) => {
@@ -1658,6 +1693,7 @@ function checkSolution() {
   const fails = results.filter((r) => !r.ok);
   if (passed) {
     const stars = starsFor(level, gates);
+    const firstHalfAdderSolve = level.id === "halfadder" && !(save.stars[level.id] > 0);
     res.innerHTML = `<span class="pass">✓ Solved! ${"★".repeat(stars)}${"☆".repeat(3 - stars)} (${gates} gates, par ${level.par})</span>`;
     // persist progress (flat unlock: 1-by-1 for basics, +3 ahead from OR onward)
     const prev = save.stars[level.id] ?? 0;
@@ -1665,7 +1701,17 @@ function checkSolution() {
     save.unlocked = unlockedAfterSolve(state.levelIndex, save.unlocked, LEVELS.length);
     persistSave(save);
     renderLevels();
-    setStatus(`Level solved with ${stars} stars.`);
+    setStatus(
+      firstHalfAdderSolve
+        ? `Level solved with ${stars} stars. Half Adder chip (HA) unlocked for later puzzles!`
+        : `Level solved with ${stars} stars.`
+    );
+    if (firstHalfAdderSolve) {
+      const tip = document.createElement("span");
+      tip.className = "pass";
+      tip.textContent = " · HA chip unlocked — use it on Full Adder";
+      res.appendChild(tip);
+    }
     if (state.levelIndex + 1 < LEVELS.length) {
       const btn = document.createElement("button");
       btn.className = "btn primary";

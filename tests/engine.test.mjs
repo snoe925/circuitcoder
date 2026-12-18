@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   GATE_DEFS,
+  CHIP_UNLOCK_LEVEL,
   createCircuit,
   addNode,
   removeNode,
@@ -10,6 +11,7 @@ import {
   removeWire,
   validateWire,
   computeGate,
+  computeGateOutputs,
   simulate,
   countGates,
   serializeCircuit,
@@ -159,6 +161,53 @@ describe("circuit editing", () => {
   it("unknown gate type throws", () => {
     const c = createCircuit();
     assert.throws(() => addNode(c, "FLIPFLOP", 0, 0));
+  });
+});
+
+describe("HA half-adder chip", () => {
+  it("is defined with 2 inputs and 2 outputs and unlocks from halfadder", () => {
+    assert.equal(GATE_DEFS.HA.inputs, 2);
+    assert.equal(GATE_DEFS.HA.outputs, 2);
+    assert.equal(CHIP_UNLOCK_LEVEL.HA, "halfadder");
+  });
+
+  it("computeGateOutputs matches XOR/AND truth table", () => {
+    const cases = [
+      [[0, 0], [0, 0]],
+      [[0, 1], [1, 0]],
+      [[1, 0], [1, 0]],
+      [[1, 1], [0, 1]],
+    ];
+    for (const [ins, outs] of cases) {
+      assert.deepEqual(computeGateOutputs("HA", ins), outs);
+    }
+  });
+
+  it("simulate drives S (pin 0) and C (pin 1) independently", () => {
+    const c = createCircuit();
+    const a = addNode(c, "INPUT", 0, 0, { name: "A" });
+    const b = addNode(c, "INPUT", 0, 0, { name: "B" });
+    const ha = addNode(c, "HA", 0, 0);
+    const s = addNode(c, "OUTPUT", 0, 0, { name: "S" });
+    const carry = addNode(c, "OUTPUT", 0, 0, { name: "C" });
+    assert.equal(addWire(c, a.id, ha.id, 0, 0).ok, true);
+    assert.equal(addWire(c, b.id, ha.id, 1, 0).ok, true);
+    assert.equal(addWire(c, ha.id, s.id, 0, 0).ok, true); // S
+    assert.equal(addWire(c, ha.id, carry.id, 0, 1).ok, true); // C from pin 1
+    const rows = [
+      [[0, 0], [0, 0]],
+      [[0, 1], [1, 0]],
+      [[1, 0], [1, 0]],
+      [[1, 1], [0, 1]],
+    ];
+    for (const [ins, outs] of rows) {
+      const sim = simulate(c, { [a.id]: ins[0], [b.id]: ins[1] });
+      assert.equal(sim.status, "STABLE");
+      assert.equal(sim.nodeOutputs[s.id], outs[0], `S for ${ins}`);
+      assert.equal(sim.nodeOutputs[carry.id], outs[1], `C for ${ins}`);
+      assert.equal(sim.outPins[`${ha.id}:0`], outs[0]);
+      assert.equal(sim.outPins[`${ha.id}:1`], outs[1]);
+    }
   });
 });
 

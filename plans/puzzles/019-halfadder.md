@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Binary addition! Adding two 1-bit numbers A + B produces a 2-bit sum: the low bit S = A ⊕ B (sum) and the high bit C = A ∧ B (carry — 1+1 = 10 in binary). You can use XOR directly now.
+Add two 1-bit numbers A + B. Output S is the sum bit (A XOR B) and C is the carry (A AND B) — because 1+1 is 10 in binary. Place one XOR into S and one AND into C; you may use XOR directly now.
 
 ## Truth table
 

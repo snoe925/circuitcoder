@@ -235,4 +235,64 @@ export const COPY_CMOS = {
       },
     ],
   },
+
+  "c-diode-or": {
+    briefing:
+      "Diode OR (Usagi NOR front-end): two diodes with anodes A on inputs A and B, cathodes K joined at Y; RESISTOR from Y to GND so lows are defined. Any high input conducts and lifts Y. Skip the resistor and Y floats amber when both inputs are low. Never short VDD to GND.",
+    hints: [
+      {
+        title: "Join the cathodes",
+        body: "Place two diodes. First move: wire both cathode pins K together and to probe Y; wire anode A of one diode to input A, the other anode to input B.",
+      },
+      {
+        title: "Add the pull-down",
+        body: "RESISTOR between Y and GND. When A and B are both 0, diodes block and the resistor holds Y=0 — without it Y is FLOAT.",
+        formula: "Y = A ∨ B",
+      },
+      {
+        title: "Polarity check",
+        body: "This is the mirror of diode AND (which joins anodes and pulls up). Reversed diodes behave wrong. Any input 1 should raise Y through its diode.",
+      },
+    ],
+  },
+
+  "c-tube": {
+    briefing:
+      "Tube inverter (Usagi Electric 24V style): TUBE conducts plate↔cathode when grid G is 1 — same digital role as an NPN, drawn as a hollow-state envelope. RESISTOR from VDD to Y (plate), cathode B to GND, input A on grid G. Grid high → plate dumps to GND → Y=0; grid low → pull-up holds Y=1. Missing the resistor floats amber; bare VDD–GND through the tube is SHORT.",
+    hints: [
+      {
+        title: "Anchor the plate resistor",
+        body: "First move: place the RESISTOR and wire one end to VDD, the other to probe Y. That stops FLOAT when the tube is cut off.",
+      },
+      {
+        title: "Drop the tube",
+        body: "Place the TUBE. Wire Y → pin A (plate), pin B (cathode) → GND, and input A → pin G (grid). Series resistor + tube is intentional; a bare VDD–GND path is SHORT.",
+        formula: "Y = ¬A",
+      },
+      {
+        title: "Expect inversion",
+        body: "A=0 → tube off → pull-up → Y=1. A=1 → plate–cathode on → Y=0. Real Usagi builds also bias the grid from −12V; this bench abstracts that into a clean digital switch.",
+      },
+    ],
+  },
+
+  "c-tube-nor": {
+    briefing:
+      "Tube NOR (Usagi Electric): diode OR into a tube inverter. Diodes: anodes on A/B, cathodes at mid M with RESISTOR M→GND. TUBE: pin G (grid) from M, plate A at Y with second RESISTOR Y←VDD, cathode B to GND. Resistors prevent FLOAT; a plate–cathode short to VDD/GND with no resistor is SHORT.",
+    hints: [
+      {
+        title: "Diode OR node",
+        body: "First move: build the diode OR onto mid M — two diodes (A→input A, A→input B, cathodes at M) plus RESISTOR from M to GND so M cannot FLOAT when both inputs are low.",
+      },
+      {
+        title: "Tube inverter",
+        body: "Wire M → TUBE pin G (grid). Cathode pin B → GND. Plate pin A → Y, with the second RESISTOR from VDD to Y. High M turns the tube on and pulls Y low.",
+        formula: "Y = ¬(A ∨ B)",
+      },
+      {
+        title: "Compare to DTL",
+        body: "DTL NAND was diode AND + NPN; this is diode OR + TUBE. Missing either resistor leaves M or Y amber FLOAT. Cathode must be GND — tying it to VDD fights the plate resistor (SHORT risk).",
+      },
+    ],
+  },
 };

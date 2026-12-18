@@ -19,7 +19,7 @@
 
 ## The challenge
 
-EQ = 1 when two 2-bit numbers match (a1a0 == b1b0). Compare the high bits (a1 with b1) and low bits (a0 with b0) for equality, then AND both results. Inputs order: a1, a0, b1, b0.
+Say when two 2-bit numbers match: EQ is 1 only if a1a0 equals b1b0. Compare the high bits (a1 with b1) and low bits (a0 with b0) for equality, then AND those bit-equalities. Inputs order: a1, a0, b1, b0.
 
 ## Truth table
 

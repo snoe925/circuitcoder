@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Before building everything out of NAND, build NAND itself from AND + NOT so you can see exactly what it does: wire A and B into an AND gate, then flip its result with a NOT gate.
+See inside NAND by building it from AND + NOT. Wire A and B into an AND, then send that AND's output through a NOT into Y. You should match the NAND truth table: Y is 0 only on the 11 row.
 
 ## Truth table
 

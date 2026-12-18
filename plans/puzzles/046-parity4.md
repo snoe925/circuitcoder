@@ -19,7 +19,7 @@
 
 ## The challenge
 
-P = A⊕B⊕C⊕D. Three XORs in a chain.
+P is odd parity over a nibble: 1 when an odd count of A–D is high. Keep chaining XORs — each new bit folds into the running parity. First move: XOR A with B to start the fold.
 
 ## Truth table
 
@@ -52,7 +52,7 @@ De Morgan duality and XOR parity chains. Parity is associative, so a chain of XO
 
 ### 1. Read the target
 
-The briefing states the target: *P = A⊕B⊕C⊕D. Three XORs in a chain.*
+The briefing states the target: *P is odd parity over a nibble: 1 when an odd count of A–D is high. Keep chaining XORs — each new bit folds into the running parity. First move: XOR A with B to start the fold.*
 
 ### 2. Plan the gate count
 
@@ -96,7 +96,7 @@ The reference uses 3 gates (XOR ×3), matching par 3. Any solution with at most 
 
 ## In-game hint draft
 
-> P = A⊕B⊕C⊕D. Three XORs in a chain.
+> P is odd parity over a nibble: 1 when an odd count of A–D is high. Keep chaining XORs — each new bit folds into the running parity. First move: XOR A with B to start the fold.
 
 ## Authoring notes
 

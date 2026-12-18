@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Fan runs when (hot AND occupied) OR manual override: Y=(H∧O)∨M.
+The fan Y runs when the greenhouse is hot (H) and occupied (O), or when someone hits the manual override (M). “Hot and occupied” is AND; that result “or” the override is inclusive OR. AND H with O first, then OR that with M into Y. Reinforced: Y = (H ∧ O) ∨ M.
 
 ## Truth table
 
@@ -99,7 +99,7 @@ The reference uses 2 gates (AND ×1 · OR ×1), matching par 2. Any solution wit
 
 ## In-game hint draft
 
-> Fan runs when (hot AND occupied) OR manual override: Y=(H∧O)∨M.
+> The fan Y runs when the greenhouse is hot (H) and occupied (O), or when someone hits the manual override (M). “Hot and occupied” is AND; that result “or” the override is inclusive OR. AND H with O first, then OR that with M into Y. Reinforced: Y = (H ∧ O) ∨ M.
 
 ## Authoring notes
 

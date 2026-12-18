@@ -19,7 +19,7 @@
 
 ## The challenge
 
-By De Morgan's Law, A ∧ B = ¬(¬A ∨ ¬B) = (¬A) ⊽ (¬B). Invert both inputs with tied NORs, then NOR those two results.
+Build AND from three NORs with De Morgan: invert A, invert B, then NOR the inverted pair. Two tied NORs make ¬A and ¬B; a third NOR combines them into Y = A ∧ B.
 
 ## Truth table
 

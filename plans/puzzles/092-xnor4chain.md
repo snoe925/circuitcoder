@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Cascade three XNORs: ((A⊙B)⊙C)⊙D.
+Y is the cascade ((A ⊙ B) ⊙ C) ⊙ D — equal-pairs folded left-to-right. Each XNOR is 1 when its two inputs match. Chain three XNORs; do not try to build a balanced tree.
 
 ## Truth table
 
@@ -52,7 +52,7 @@ Codes and detectors: Gray code, parity, exactly-one, all-zero, and all-one detec
 
 ### 1. Read the target
 
-The briefing states the target: *Cascade three XNORs: ((A⊙B)⊙C)⊙D.*
+The briefing states the target: *Y is the cascade ((A ⊙ B) ⊙ C) ⊙ D — equal-pairs folded left-to-right. Each XNOR is 1 when its two inputs match. Chain three XNORs; do not try to build a balanced tree.*
 
 ### 2. Plan the gate count
 
@@ -96,7 +96,7 @@ The reference uses 3 gates (XNOR ×3), matching par 3. Any solution with at most
 
 ## In-game hint draft
 
-> Cascade three XNORs: ((A⊙B)⊙C)⊙D.
+> Y is the cascade ((A ⊙ B) ⊙ C) ⊙ D — equal-pairs folded left-to-right. Each XNOR is 1 when its two inputs match. Chain three XNORs; do not try to build a balanced tree.
 
 ## Authoring notes
 

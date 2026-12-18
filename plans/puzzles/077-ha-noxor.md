@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Sum via the 5-gate classic XOR, carry via AND.
+Half adder: add bits A and B. Output S is the 1-bit sum (parity / XOR) and C is the carry (both high). No XOR chip — build the classic 5-gate XOR for S, then AND A∧B for C. Start with the two NOTs.
 
 ## Truth table
 
@@ -98,7 +98,7 @@ The reference uses 6 gates (NOT ×2 · AND ×3 · OR ×1), matching par 6. Any s
 
 ## In-game hint draft
 
-> Sum via the 5-gate classic XOR, carry via AND.
+> Half adder: add bits A and B. Output S is the 1-bit sum (parity / XOR) and C is the carry (both high). No XOR chip — build the classic 5-gate XOR for S, then AND A∧B for C. Start with the two NOTs.
 
 ## Authoring notes
 

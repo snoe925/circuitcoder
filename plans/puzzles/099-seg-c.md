@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Lower-right bar: on for everything except 2. C=¬y ∨ z ∨ x.
+Drive segment c — the lower-right bar (off only for digit 2). wxyz are BCD 0–9 with don't-cares 10–15. Hint: Karnaugh map gives a tiny SOP — invert y once, then OR with z and x.
 
 ## Truth table
 
@@ -96,7 +96,7 @@ The reference uses 3 gates (NOT ×1 · OR ×2), matching par 3. Any solution wit
 
 ## In-game hint draft
 
-> Lower-right bar: on for everything except 2. C=¬y ∨ z ∨ x.
+> Drive segment c — the lower-right bar (off only for digit 2). wxyz are BCD 0–9 with don't-cares 10–15. Hint: Karnaugh map gives a tiny SOP — invert y once, then OR with z and x.
 
 ## Authoring notes
 

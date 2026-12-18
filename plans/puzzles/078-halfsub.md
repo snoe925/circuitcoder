@@ -19,7 +19,7 @@
 
 ## The challenge
 
-A−B: difference D=A⊕B, borrow Bout=¬A∧B.
+Half subtractor: compute A − B. Difference D is A⊕B (same as half-adder sum). Borrow Bout goes high when you must borrow — A is 0 and B is 1. Place the XOR for D first, then NOT+AND for Bout.
 
 ## Truth table
 
@@ -94,7 +94,7 @@ The reference uses 3 gates (XOR ×1 · NOT ×1 · AND ×1), matching par 3. Any 
 
 ## In-game hint draft
 
-> A−B: difference D=A⊕B, borrow Bout=¬A∧B.
+> Half subtractor: compute A − B. Difference D is A⊕B (same as half-adder sum). Borrow Bout goes high when you must borrow — A is 0 and B is 1. Place the XOR for D first, then NOT+AND for Bout.
 
 ## Authoring notes
 

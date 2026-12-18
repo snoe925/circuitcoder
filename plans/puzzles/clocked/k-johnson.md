@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Twisted ring: D0=¬Q2, D1=Q0, D2=Q1. Six states per lap, ÷6 — each flop output is a clean phase.
+Johnson (twisted-ring) counter: three DFFs share CLK and sample on rising edges. Feed D0=¬Q2 (one NOT), D1=Q0, D2=Q1 — six clean phases per lap. No data inputs; press Run and read Q2 Q1 Q0.
 
 ## What it teaches
 

@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Buzz when any contestant (A,B,C) presses AND the host hasn't locked out.
+Quiz buzzer Y fires when any contestant A, B, or C presses, and the host has not locked out (L). “Any of A/B/C” is a three-input OR (chain two ORs); “and not locked” ANDs with ¬L. OR the contestants, invert L, AND them into Y. Reinforced: Y = (A ∨ B ∨ C) ∧ ¬L.
 
 ## Truth table
 
@@ -110,7 +110,7 @@ The reference uses 4 gates (OR ×2 · NOT ×1 · AND ×1), matching par 4. Any s
 
 ## In-game hint draft
 
-> Buzz when any contestant (A,B,C) presses AND the host hasn't locked out.
+> Quiz buzzer Y fires when any contestant A, B, or C presses, and the host has not locked out (L). “Any of A/B/C” is a three-input OR (chain two ORs); “and not locked” ANDs with ¬L. OR the contestants, invert L, AND them into Y. Reinforced: Y = (A ∨ B ∨ C) ∧ ¬L.
 
 ## Authoring notes
 

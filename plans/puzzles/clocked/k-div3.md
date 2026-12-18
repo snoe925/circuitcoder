@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Synchronous ÷3: two T flops (T0=HI, T1=Q0) plus an AND watching for 11 that jams async reset. Counts 00,01,01,10,10,00…
+Synchronous ÷3: two TFFs on shared CLK (T0=HI, T1=Q0) plus an AND of Q1∧Q0 that async-resets both when the count hits 11. Toggle HI to 1, build the counter, add the reset term, then press Run for 00,01,01,10,10,00…
 
 ## What it teaches
 

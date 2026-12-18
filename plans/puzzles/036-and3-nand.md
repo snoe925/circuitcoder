@@ -19,7 +19,7 @@
 
 ## The challenge
 
-3-input AND: NAND+NOT for the first pair (2), NAND+NOT with C (2).
+Build a 3-input AND so Y is high only when A, B, and C are all high, using only NAND gates (budget 4). Recall that a tied-input NAND is NOT, so NAND followed by that invert is a 2-input AND. First NAND A with B, invert to get A∧B, then fold in C the same way.
 
 ## Truth table
 
@@ -102,7 +102,7 @@ The reference uses 4 gates (NAND ×4), matching par 4. Any solution with at most
 
 ## In-game hint draft
 
-> 3-input AND: NAND+NOT for the first pair (2), NAND+NOT with C (2).
+> Build a 3-input AND so Y is high only when A, B, and C are all high, using only NAND gates (budget 4). Recall that a tied-input NAND is NOT, so NAND followed by that invert is a 2-input AND. First NAND A with B, invert to get A∧B, then fold in C the same way.
 
 ## Authoring notes
 

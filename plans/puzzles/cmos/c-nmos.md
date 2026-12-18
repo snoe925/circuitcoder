@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 2 of 12 |
+| **Level** | 2 of 15 |
 | **ID** | `c-nmos` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Transistor |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-An NMOS connects its two ends only when the gate is 1. Wire VDD through the NMOS to Y, and wire a resistor from Y down to GND so Y reads 0 when the switch is open (else it floats!).
+An NMOS conducts between channel ends A and B only when gate G is 1. Pass VDD through the NMOS to probe Y, and put a RESISTOR from Y to GND so Y stays 0 when the switch is open (else amber FLOAT). Watch for SHORT if VDD meets GND with no resistance.
 
 ## What it teaches
 

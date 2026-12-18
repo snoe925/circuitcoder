@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Half adder gates are right but S and C outputs are crossed. Swap two wires.
+Half-adder goal: S = A XOR B (sum), C = A AND B (carry). Gates look right but S and C disagree with the truth table — often swapped. Fix the existing output wiring; do not rebuild the adder from scratch.
 
 ## Truth table
 
@@ -52,7 +52,7 @@ Read the live expression on the bench and compare it with the target. Look for a
 
 ### 3. Make the smallest fix
 
-Half adder gates are right but S and C outputs are crossed. Swap two wires.
+Half-adder goal: S = A XOR B (sum), C = A AND B (carry). Gates look right but S and C disagree with the truth table — often swapped. Fix the existing output wiring; do not rebuild the adder from scratch.
 
 ## Bench at start (debug level)
 
@@ -70,7 +70,7 @@ The level loads with these parts already placed:
 
 ### What is wrong
 
-Half adder gates are right but S and C outputs are crossed. Swap two wires.
+Half-adder goal: S = A XOR B (sum), C = A AND B (carry). Gates look right but S and C disagree with the truth table — often swapped. Fix the existing output wiring; do not rebuild the adder from scratch.
 
 ### Target expression
 
@@ -110,7 +110,7 @@ The reference uses 2 gates (XOR ×1 · AND ×1), matching par 2. Any solution wi
 
 ## In-game hint draft
 
-> Half adder gates are right but S and C outputs are crossed. Swap two wires.
+> Half-adder goal: S = A XOR B (sum), C = A AND B (carry). Gates look right but S and C disagree with the truth table — often swapped. Fix the existing output wiring; do not rebuild the adder from scratch.
 
 ## Authoring notes
 

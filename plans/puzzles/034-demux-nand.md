@@ -19,7 +19,7 @@
 
 ## The challenge
 
-1:2 DEMUX from NANDs: NOT→1, each AND→2. Inputs D,S.
+Build a 1:2 demultiplexer: steer data D to Y0 or Y1 according to select S, using only NAND gates (budget 5). Y0 should carry D when S=0; Y1 when S=1. A tied-input NAND is NOT, and NAND+NAND makes AND via De Morgan. Start by making ¬S with a tied NAND.
 
 ## Truth table
 
@@ -103,7 +103,7 @@ The reference uses 5 gates (NAND ×5), matching par 5. Any solution with at most
 
 ## In-game hint draft
 
-> 1:2 DEMUX from NANDs: NOT→1, each AND→2. Inputs D,S.
+> Build a 1:2 demultiplexer: steer data D to Y0 or Y1 according to select S, using only NAND gates (budget 5). Y0 should carry D when S=0; Y1 when S=1. A tied-input NAND is NOT, and NAND+NAND makes AND via De Morgan. Start by making ¬S with a tied NAND.
 
 ## Authoring notes
 

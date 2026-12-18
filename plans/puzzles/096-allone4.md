@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Y=1 iff ABCD=1111: 3-AND tree.
+All-one detector: Y is 1 only when A, B, C, and D are all 1. Any zero input kills Y. AND is the natural gate — fold four inputs with a three-AND tree.
 
 ## Truth table
 
@@ -102,7 +102,7 @@ The reference uses 3 gates (AND ×3), matching par 3. Any solution with at most 
 
 ## In-game hint draft
 
-> Y=1 iff ABCD=1111: 3-AND tree.
+> All-one detector: Y is 1 only when A, B, C, and D are all 1. Any zero input kills Y. AND is the natural gate — fold four inputs with a three-AND tree.
 
 ## Authoring notes
 

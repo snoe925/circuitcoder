@@ -1,6 +1,6 @@
 # 020 · Full Adder
 
-> **4 · Building Blocks** · *Add with carry* · **Par 5** · **AND ×4 · OR ×2 · NOT ×2 · XOR ×3**
+> **4 · Building Blocks** · *Add with carry* · **Par 5** · **AND ×4 · OR ×2 · NOT ×2 · XOR ×3 · HA ×2**
 
 | | |
 |---|---|
@@ -12,14 +12,14 @@
 | **Outputs** | `S`, `Cout` |
 | **Tests** | 8 (exhaustive) |
 | **Par** | 5 gates |
-| **Budget** | AND ×4 · OR ×2 · NOT ×2 · XOR ×3 |
+| **Budget** | AND ×4 · OR ×2 · NOT ×2 · XOR ×3 · HA ×2 |
 | **Stars** | ★★★ ≤ 5 · ★★ ≤ 7 · ★ otherwise |
 | **Source** | `src/levels.js` |
 | **Doc status** | ✅ reviewed (core campaign) |
 
 ## The challenge
 
-Add three bits: A + B + Cin. S is the sum bit (A ⊕ B ⊕ Cin), and Cout is 1 when at least two of the three inputs are 1. Hint: compute T = A ⊕ B first and reuse it for both S and Cout!
+Add three bits: A, B, and carry-in Cin. S is the sum bit A ⊕ B ⊕ Cin; Cout is 1 when at least two of the three inputs are 1. After solving Half Adder you can drop HA chips — two HAs plus one OR — or build the same idea from XOR/AND gates and reuse T = A ⊕ B.
 
 ## Truth table
 
@@ -49,25 +49,25 @@ A full adder adds three bits. Reuse T = A ⊕ B for both the sum and the carry: 
 
 ## Hint ladder
 
-### 1. Reuse T = A ⊕ B instead of computing Carry from scratch
+### 1. Two half-adders share one OR for Cout
+
+A full adder is two half adders plus an OR. If you solved Half Adder, drop two HA chips: first add A+B, then add that sum to Cin, and OR the two carries for Cout.
+
+```
+2× HA + 1 OR  (or 2 XOR + 2 AND + 1 OR = 5 gates)
+```
+
+### 2. Reuse T = A ⊕ B instead of computing Carry from scratch
 
 Building Cout as (A∧B)∨(A∧Cin)∨(B∧Cin) takes 5 gates on its own. Instead, reuse T = A ⊕ B from the sum path!
 
 ```
-T = A ⊕ B,  S = T ⊕ Cin
-```
-
-### 2. Two half-adders share one OR for Cout
-
-A carry happens if A and B are both 1, OR if exactly one of them is 1 (T=1) and Cin is 1.
-
-```
-Cout = (A ∧ B) ∨ (T ∧ Cin)  →  2 XOR + 2 AND + 1 OR = 5 gates
+T = A ⊕ B,  S = T ⊕ Cin,  Cout = (A ∧ B) ∨ (T ∧ Cin)
 ```
 
 ## Reference solution (par)
 
-**Gate budget:** AND ×4 · OR ×2 · NOT ×2 · XOR ×3. **Reference count:** 5 gates (XOR ×2 · AND ×2 · OR ×1).
+**Gate budget:** AND ×4 · OR ×2 · NOT ×2 · XOR ×3 · HA ×2. **Reference count:** 5 gates (XOR ×2 · AND ×2 · OR ×1).
 
 **Boolean result:**
 

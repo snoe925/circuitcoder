@@ -19,7 +19,7 @@
 
 ## The challenge
 
-S=0: straight (Y0=A,Y1=B). S=1: crossed. Two MUXes sharing one NOT: 7 gates.
+A 2×2 crossbar routes A and B to Y0 and Y1 under select S. When S=0 (straight): Y0=A and Y1=B. When S=1 (crossed): Y0=B and Y1=A. First move: invert S once and share ¬S across both 2:1 muxes.
 
 ## Truth table
 
@@ -103,7 +103,7 @@ The reference uses 7 gates (NOT ×1 · AND ×4 · OR ×2), matching par 7. Any s
 
 ## In-game hint draft
 
-> S=0: straight (Y0=A,Y1=B). S=1: crossed. Two MUXes sharing one NOT: 7 gates.
+> A 2×2 crossbar routes A and B to Y0 and Y1 under select S. When S=0 (straight): Y0=A and Y1=B. When S=1 (crossed): Y0=B and Y1=A. First move: invert S once and share ¬S across both 2:1 muxes.
 
 ## Authoring notes
 

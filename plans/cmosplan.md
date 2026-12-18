@@ -1,12 +1,13 @@
 # CMOS Lab (+ Op-Amp Lab) — New Play Mode Plan
 
-> **Shipped** (Phase 1 CMOS C1–C12 + Phase 2 Op-Amp O1–O8). Engines/UIs/
-> catalogues/references/progress are in-tree. **Remaining open work called
-> out here: CMOS debug-prefill levels** (same `prefill` idea as Gates Debug
-> Ward). Draft table ids below omit the live `c-` / `o-` prefixes and some
-> names differ (`nmos-sw` → `c-nmos`, `power` → `c-power`, …) — trust
-> `src/cmos-levels.js` / `src/analog-levels.js` and
-> [`puzzles/README.md`](puzzles/README.md). Index: [`README.md`](README.md).
+> **Shipped** (Phase 1 CMOS C1–C12 + Phase 2 Op-Amp O1–O8 + **C13–C15 Usagi
+> tube logic**). Engines/UIs/catalogues/references/progress are in-tree.
+> **Remaining open work called out here: CMOS debug-prefill levels** (same
+> `prefill` idea as Gates Debug Ward). Draft table ids below omit the live
+> `c-` / `o-` prefixes and some names differ (`nmos-sw` → `c-nmos`,
+> `power` → `c-power`, …) — trust `src/cmos-levels.js` /
+> `src/analog-levels.js` and [`puzzles/README.md`](puzzles/README.md).
+> Index: [`README.md`](README.md).
 
 Proposal (executed) for a second play mode family next to the binary gate bench:
 **CMOS Lab** (build gates from transistors, diodes, resistors) first,
@@ -91,6 +92,9 @@ Draft ids in this table → live ids in parentheses (`src/cmos-levels.js`).
 | C10 | `dtl-nand` → `c-dtl` | DTL NAND | Diode AND + NPN inverter | Diode logic drives a transistor — the 1960s. |
 | C11 | `tgate` → `c-tgate` | Transmission Gate | NMOS+PMOS parallel, complementary gates | Pass A when S=1 (S to NMOS, ¬S to PMOS — needs an inverter, 3 parts + INV). |
 | C12 | `sr-latch` → `c-sr` | SR Latch (capstone) | 2× CMOS NOR (8T) | Cross-coupled NORs; tests: set, reset, hold (fixed-point stable states — no clocks needed). |
+| C13 | `diode-or` → `c-diode-or` | Diode OR | 2 diodes + pull-down | Usagi NOR front-end: join cathodes, pull down. |
+| C14 | `tube-inv` → `c-tube` | Tube Inverter | TUBE + plate resistor | Switch-level 6AU6 at +24V (grid high → plate↔cathode). |
+| C15 | `tube-nor` → `c-tube-nor` | Tube NOR | Diode OR + TUBE inverter | Usagi Electric universal gate — NOR twin of DTL NAND. |
 
 Par = transistor/resistor counts above; budgets exact-fit early, +1–2 later.
 

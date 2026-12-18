@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 8 of 12 |
+| **Level** | 8 of 15 |
 | **ID** | `c-and` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Compose |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-You know the pattern from gates: NAND (4T) then an inverter (2T). Six transistors, one AND.
+Build AND as CMOS NAND (4T) then a CMOS inverter (2T). NAND: parallel PMOS pull-up to VDD, series NMOS pull-down to GND. Inverter: one PMOS to VDD and one NMOS to GND on an intermediate node N, feeding probe Y. No resistors — missing a network floats amber; fighting rails SHORT.
 
 ## What it teaches
 

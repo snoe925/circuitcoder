@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Just like NAND, tying both inputs of a NOR gate to A turns it into an inverter: Y = A ⊽ A = ¬A.
+Make a NOT from one NOR by tying both inputs to A — the same trick as with NAND. Wire A into both NOR pins and send the output to Y so Y = ¬A.
 
 ## Truth table
 

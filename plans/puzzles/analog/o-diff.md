@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Four matched 10k: Out = Vb−Va. Common signals cancel, differences amplify.
+Difference amp: Out = Vb − Va with four matched 10k. Va path is inverting (R into −, Rf OUT→−); Vb path is non-inverting (R into +, R from + to GND). Click resistors to 10k. First move: place the OPAMP and wire Va through a 10k into −. Both sources are ground-referenced; probe OUT.
 
 ## What it teaches
 

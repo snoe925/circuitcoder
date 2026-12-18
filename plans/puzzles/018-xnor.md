@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Build XNOR (Y = 1 when A equals B) from AND / OR / NOT: either both are 1 (A ∧ B) OR both are 0 (¬A ∧ ¬B).
+Build XNOR (equality) from AND, OR, and NOT. Y should be 1 when A equals B. Make the 'both 1' case with AND, the 'both 0' case with AND of the inverted inputs, then OR those cases into Y.
 
 ## Truth table
 

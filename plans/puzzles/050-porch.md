@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Light is on with motion but not in daylight: Y = M∧¬L.
+The porch light Y should come on when motion sensor M detects someone, but not while daylight sensor L says it is day. “Motion and not daylight” → AND plus NOT. Invert L first with a NOT, then AND that with M into Y. Reinforced: Y = M ∧ ¬L.
 
 ## Truth table
 
@@ -95,7 +95,7 @@ The reference uses 2 gates (NOT ×1 · AND ×1), matching par 2. Any solution wi
 
 ## In-game hint draft
 
-> Light is on with motion but not in daylight: Y = M∧¬L.
+> The porch light Y should come on when motion sensor M detects someone, but not while daylight sensor L says it is day. “Motion and not daylight” → AND plus NOT. Invert L first with a NOT, then AND that with M into Y. Reinforced: Y = M ∧ ¬L.
 
 ## Authoring notes
 

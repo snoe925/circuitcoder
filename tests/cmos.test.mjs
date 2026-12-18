@@ -56,6 +56,16 @@ describe("switches", () => {
     assert.equal(simulateCmos(net, { [A.id]: 1 }).states[Y].v, 0);
     assert.equal(simulateCmos(net, { [A.id]: 0 }).states[Y].v, 1);
   });
+
+  it("TUBE behaves like NPN (grid high conducts plate↔cathode)", () => {
+    const net = createNet();
+    const { vdd, gnd } = rails(net);
+    const A = input(net, "A"), Y = addNetNode(net, "Y");
+    addDevice(net, "TUBE", { grid: A.net, plate: Y, cathode: gnd });
+    addDevice(net, "RESISTOR", { a: Y, b: vdd });
+    assert.equal(simulateCmos(net, { [A.id]: 1 }).states[Y].v, 0);
+    assert.equal(simulateCmos(net, { [A.id]: 0 }).states[Y].v, 1);
+  });
 });
 
 describe("gates from transistors", () => {
@@ -143,6 +153,39 @@ describe("faults", () => {
     for (const [a, b, exp] of [[0, 0, 0], [0, 1, 0], [1, 0, 0], [1, 1, 1]]) {
       const s = simulateCmos(net, { [A.id]: a, [B.id]: b });
       assert.equal(s.states[Y].v, exp, `diode-AND ${a},${b}`);
+      assert.equal(s.short, false, `diode-AND ${a},${b} must not short`);
+    }
+  });
+
+  it("diode OR lifts high through the weak pull-down (Usagi NOR front-end)", () => {
+    const net = createNet();
+    const A = input(net, "A"), B = input(net, "B"), Y = addNetNode(net, "Y");
+    addDevice(net, "DIODE", { anode: A.net, cathode: Y });
+    addDevice(net, "DIODE", { anode: B.net, cathode: Y });
+    addDevice(net, "PULLDOWN", { net: Y });
+    probe(net, Y);
+    for (const [a, b, exp] of [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 1]]) {
+      const s = simulateCmos(net, { [A.id]: a, [B.id]: b });
+      assert.equal(s.states[Y].v, exp, `diode-OR ${a},${b}`);
+      assert.equal(s.short, false, `diode-OR ${a},${b} must not short`);
+    }
+  });
+
+  it("tube NOR = diode OR + tube inverter", () => {
+    const net = createNet();
+    const { vdd, gnd } = rails(net);
+    const A = input(net, "A"), B = input(net, "B");
+    const M = addNetNode(net, "M"), Y = addNetNode(net, "Y");
+    addDevice(net, "DIODE", { anode: A.net, cathode: M });
+    addDevice(net, "DIODE", { anode: B.net, cathode: M });
+    addDevice(net, "RESISTOR", { a: M, b: gnd });
+    addDevice(net, "TUBE", { grid: M, plate: Y, cathode: gnd });
+    addDevice(net, "RESISTOR", { a: vdd, b: Y });
+    probe(net, Y);
+    for (const [a, b, exp] of [[0, 0, 1], [0, 1, 0], [1, 0, 0], [1, 1, 0]]) {
+      const s = simulateCmos(net, { [A.id]: a, [B.id]: b });
+      assert.equal(s.status, "STABLE");
+      assert.equal(s.states[Y].v, exp, `tube-NOR ${a},${b}`);
     }
   });
 });

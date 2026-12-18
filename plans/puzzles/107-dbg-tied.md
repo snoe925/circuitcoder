@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Both AND inputs are fed by A; B dangles. Move one wire to B.
+Y should be A AND B. The prefilled AND ignores B — Y only tracks A. Fix the wiring on the existing gate; do not rebuild from scratch.
 
 ## Truth table
 
@@ -52,7 +52,7 @@ Read the live expression on the bench and compare it with the target. Look for a
 
 ### 3. Make the smallest fix
 
-Both AND inputs are fed by A; B dangles. Move one wire to B.
+Y should be A AND B. The prefilled AND ignores B — Y only tracks A. Fix the wiring on the existing gate; do not rebuild from scratch.
 
 ## Bench at start (debug level)
 
@@ -68,7 +68,7 @@ The level loads with these parts already placed:
 
 ### What is wrong
 
-Both AND inputs are fed by A; B dangles. Move one wire to B.
+Y should be A AND B. The prefilled AND ignores B — Y only tracks A. Fix the wiring on the existing gate; do not rebuild from scratch.
 
 ### Target expression
 
@@ -104,7 +104,7 @@ The reference uses 1 gate (AND ×1), matching par 1. Any solution with at most 1
 
 ## In-game hint draft
 
-> Both AND inputs are fed by A; B dangles. Move one wire to B.
+> Y should be A AND B. The prefilled AND ignores B — Y only tracks A. Fix the wiring on the existing gate; do not rebuild from scratch.
 
 ## Authoring notes
 

@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Upper-left bar: on for {0,4,5,6,8,9}.
+Drive segment f — the upper-left bar. Inputs wxyz are BCD 0–9 with don't-cares 10–15. Use Hint: Karnaugh map for the SOP cover, then share ¬y and ¬z before building the three AND terms and OR tree.
 
 ## Truth table
 
@@ -102,7 +102,7 @@ The reference uses 8 gates (NOT ×2 · AND ×3 · OR ×3), matching par 8. Any s
 
 ## In-game hint draft
 
-> Upper-left bar: on for {0,4,5,6,8,9}.
+> Drive segment f — the upper-left bar. Inputs wxyz are BCD 0–9 with don't-cares 10–15. Use Hint: Karnaugh map for the SOP cover, then share ¬y and ¬z before building the three AND terms and OR tree.
 
 ## Authoring notes
 

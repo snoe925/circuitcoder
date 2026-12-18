@@ -107,6 +107,8 @@ body {
 .kind-PROBE { border-style: dashed; border-color: var(--accent); }
 .kind-VDD { border-color: #b91c1c; }
 .kind-GND { border-color: var(--muted); }
+.kind-TUBE { border-color: #94a3b8; }
+.cdev.kind-TUBE .node-title { position: relative; z-index: 1; }
 .term-vdd { color: #f87171 !important; }
 .node-lamp.on-static { background: #064e3b; border-color: var(--on); color: #d1fae5; }
 /* Seven-segment live display (seg puzzle levels) */

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 12 of 12 |
+| **Level** | 12 of 15 |
 | **ID** | `c-sr` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Memory |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Two cross-coupled CMOS NORs (8T): Q=¬(R∨Qb), Qb=¬(S∨Q). Set, hold, reset, hold — the first circuit that remembers. Vectors run in order with state carried.
+SR latch: two cross-coupled CMOS NORs (8T). Each NOR has series PMOS pull-up to VDD and parallel NMOS pull-down to GND. Q = ¬(R ∨ Qb), Qb = ¬(S ∨ Q). Cross-wire the outputs into the other gate's inputs. Missing feedback floats or fails hold; fighting rails is SHORT. Vectors run in order and keep state.
 
 ## What it teaches
 
@@ -79,4 +79,4 @@ Two CMOS NORs; `NOR(R,Qb) → Q`, `NOR(S,Q) → Qb`.
 
 ## Related
 
-← [Transmission Gate](c-tgate.md)
+← [Transmission Gate](c-tgate.md) · [Diode OR](c-diode-or.md) →

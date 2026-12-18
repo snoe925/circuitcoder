@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 11 of 12 |
+| **Level** | 11 of 15 |
 | **ID** | `c-tgate` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Switch |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-NMOS + PMOS in parallel pass A through when S=1 (PMOS needs ¬S — build the inverter too). Checked in the ON state only: an open gate floats!
+Transmission gate: NMOS + PMOS channels in parallel between input A and probe Y. Drive NMOS gate G with S; PMOS gate G needs ¬S — spend the spare NMOS+PMOS as a CMOS inverter on S. Tests only check S=1; if the pass path never closes, Y floats amber. Avoid SHORT by not tying VDD to GND in the inverter.
 
 ## What it teaches
 

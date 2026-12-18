@@ -19,7 +19,7 @@
 
 ## The challenge
 
-This XOR attempt feeds A,B straight into the ANDs — the two NOTs are missing. Add and rewire.
+Target is XOR: Y should be 1 only when A and B differ. The prefilled two-AND-plus-OR skeleton fails those rows. Repair the existing attempt — add what is missing and rewire; do not scrap the whole board unless you must.
 
 ## Truth table
 
@@ -52,7 +52,7 @@ Read the live expression on the bench and compare it with the target. Look for a
 
 ### 3. Make the smallest fix
 
-This XOR attempt feeds A,B straight into the ANDs — the two NOTs are missing. Add and rewire.
+Target is XOR: Y should be 1 only when A and B differ. The prefilled two-AND-plus-OR skeleton fails those rows. Repair the existing attempt — add what is missing and rewire; do not scrap the whole board unless you must.
 
 ## Bench at start (debug level)
 
@@ -70,7 +70,7 @@ The level loads with these parts already placed:
 
 ### What is wrong
 
-This XOR attempt feeds A,B straight into the ANDs — the two NOTs are missing. Add and rewire.
+Target is XOR: Y should be 1 only when A and B differ. The prefilled two-AND-plus-OR skeleton fails those rows. Repair the existing attempt — add what is missing and rewire; do not scrap the whole board unless you must.
 
 ### Target expression
 
@@ -110,7 +110,7 @@ The reference uses 5 gates (NOT ×2 · AND ×2 · OR ×1), matching par 5. Any s
 
 ## In-game hint draft
 
-> This XOR attempt feeds A,B straight into the ANDs — the two NOTs are missing. Add and rewire.
+> Target is XOR: Y should be 1 only when A and B differ. The prefilled two-AND-plus-OR skeleton fails those rows. Repair the existing attempt — add what is missing and rewire; do not scrap the whole board unless you must.
 
 ## Authoring notes
 

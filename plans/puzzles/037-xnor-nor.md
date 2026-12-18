@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Build the 6-NOR XOR, then a tied-NOR inverter (7 total).
+Make Y an XNOR of A and B using only NOR gates (par 7). XNOR is “equal”: Y is 1 when A and B match. Reminder: a tied-input NOR is NOT, and NOR+NOR rebuilds OR and AND via the De Morgan dual. First move: build the six-NOR XOR of A and B, then invert that result with one more tied NOR.
 
 ## Truth table
 
@@ -102,7 +102,7 @@ The reference uses 7 gates (NOR ×7), matching par 7. Any solution with at most 
 
 ## In-game hint draft
 
-> Build the 6-NOR XOR, then a tied-NOR inverter (7 total).
+> Make Y an XNOR of A and B using only NOR gates (par 7). XNOR is “equal”: Y is 1 when A and B match. Reminder: a tied-input NOR is NOT, and NOR+NOR rebuilds OR and AND via the De Morgan dual. First move: build the six-NOR XOR of A and B, then invert that result with one more tied NOR.
 
 ## Authoring notes
 

@@ -1,7 +1,9 @@
 /**
- * CMOS Lab catalogue C1–C12. Rails (VDD/GND), IN switches and PROBE lamps
+ * CMOS Lab catalogue C1–C15. Rails (VDD/GND), IN switches and PROBE lamps
  * are free bench infrastructure; `allowed` budgets only the parts in
- * CMOS_PARTS. Tests are { in, out } vectors; C12 is stateful (see cmos.js).
+ * CMOS_PARTS. Tests are { in, out } vectors; C12 (SR latch) is stateful
+ * (see cmos.js). C13–C15 add Usagi Electric–style 24V tube logic after the
+ * DTL history beat so existing unlocks stay intact.
  */
 import { applyPlayCopy } from "./play-copy.js";
 
@@ -60,5 +62,17 @@ export const LEVELS_CMOS = [
       { in: [0, 1], out: [0, 1], fresh: true },
       { in: [0, 0], out: [0, 1] },
     ] },
+  { id: "c-diode-or", mode: "cmos", chapter: "CMOS Lab", name: "Diode OR", tag: "Tubes",
+    briefing: "Mirror of diode AND: two diodes with anodes on A,B and cathodes joined at Y, pull Y down to GND through a resistor. Any high input lifts Y. Y=A∨B — the front half of Usagi Electric's 24V tube NOR.",
+    allowed: { DIODE: 2, RESISTOR: 1 }, par: 3, inputs: ["A", "B"], probes: ["Y"],
+    tests: [{ in: [0, 0], out: [0] }, { in: [0, 1], out: [1] }, { in: [1, 0], out: [1] }, { in: [1, 1], out: [1] }] },
+  { id: "c-tube", mode: "cmos", chapter: "CMOS Lab", name: "Tube Inverter", tag: "Tubes",
+    briefing: "Usagi Electric runs 6AU6 pentodes at a safe +24V plate (heaters series-wired off the same rail). On this bench a TUBE is the hollow-state twin of an NPN: grid high conducts plate→cathode. Pull Y up to VDD through a resistor, cathode to GND, grid from A — Y=¬A.",
+    allowed: { TUBE: 1, RESISTOR: 1 }, par: 2, inputs: ["A"], probes: ["Y"],
+    tests: [{ in: [0], out: [1] }, { in: [1], out: [0] }] },
+  { id: "c-tube-nor", mode: "cmos", chapter: "CMOS Lab", name: "Tube NOR", tag: "Tubes",
+    briefing: "Usagi's universal gate: diode OR into a tube inverter. Anodes on A/B, cathodes at mid M with a pull-down to GND; M drives the tube grid; plate at Y with a pull-up to VDD, cathode to GND. Y=¬(A∨B) — same idea as DTL NAND, flipped to NOR with a hollow-state amp.",
+    allowed: { DIODE: 2, TUBE: 1, RESISTOR: 2 }, par: 5, inputs: ["A", "B"], probes: ["Y"],
+    tests: [{ in: [0, 0], out: [1] }, { in: [0, 1], out: [0] }, { in: [1, 0], out: [0] }, { in: [1, 1], out: [0] }] },
 ];
 applyPlayCopy(LEVELS_CMOS);

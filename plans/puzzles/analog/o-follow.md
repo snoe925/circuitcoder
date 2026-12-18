@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Wire output back to − and the source to +. The op-amp copies Vin to Vout.
+Voltage follower: Out tracks Vin. Op-amp pins are +, −, OUT; rails saturate near ±11 V. Golden rule: V+ ≈ V− until the rails. Drop the OPAMP, wire Vin (P) to +, then short OUT back to −, and wire the Out probe to OUT. Vin is ground-referenced — its negative is already 0 V.
 
 ## What it teaches
 

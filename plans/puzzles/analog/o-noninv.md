@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Gain = 1 + Rf/R1: 1k to GND, 10k feedback. 1V in → 11V out (mind the rails).
+Non-inverting amp, gain ×11. Vin goes to +; a 1k from − to GND and a 10k from OUT to − set the gain (click resistors to step 1k→10k→100k). Golden rule V+ ≈ V− holds until the ±11 V rails. First move: place the OPAMP and wire Vin (P) to +. Drop a GND for the 1k — or use the bench ground, same node — and probe OUT. The source is already ground-referenced.
 
 ## What it teaches
 

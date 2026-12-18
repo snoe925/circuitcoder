@@ -13,14 +13,16 @@
  */
 
 export const CMOS_KINDS = [
-  "NMOS", "PMOS", "NPN", "DIODE", "RESISTOR", "PULLUP", "PULLDOWN",
+  "NMOS", "PMOS", "NPN", "TUBE", "DIODE", "RESISTOR", "PULLUP", "PULLDOWN",
   "VDD", "GND", "IN", "PROBE",
 ];
 
 // Budgeted parts (rails/IN/PROBE are free bench infrastructure).
 // NOTE: gameplay uses the honest 2-terminal RESISTOR (wire one end to a
 // rail yourself). PULLUP/PULLDOWN remain as engine-supported legacy ideals.
-export const CMOS_PARTS = ["NMOS", "PMOS", "NPN", "DIODE", "RESISTOR"];
+// TUBE is a switch-level pentode/triode (Usagi Electric 24V style): grid
+// high conducts plate↔cathode — same digital role as NPN, drawn as a tube.
+export const CMOS_PARTS = ["NMOS", "PMOS", "NPN", "TUBE", "DIODE", "RESISTOR"];
 
 export function createNet() {
   return { nets: {}, devices: {}, seq: 1 };
@@ -40,6 +42,7 @@ export function addNetNode(net, name, id) {
 /**
  * Add a device. Terminals reference net ids:
  *   NMOS/PMOS: { gate, a, b }          NPN: { base, c, e }
+ *   TUBE: { grid, plate, cathode }     (conducts plate↔cathode when grid=1)
  *   DIODE: { anode, cathode }           RESISTOR: { a, b }
  *   PULLUP/PULLDOWN/VDD/GND/IN/PROBE: { net }
  */
@@ -60,7 +63,7 @@ export function removeDevice(net, id) {
 export function mergeNets(net, keep, gone) {
   if (keep === gone || !net.nets[keep] || !net.nets[gone]) return false;
   for (const d of Object.values(net.devices)) {
-    for (const k of ["gate", "a", "b", "base", "c", "e", "anode", "cathode", "net"]) {
+    for (const k of ["gate", "a", "b", "base", "c", "e", "grid", "plate", "cathode", "anode", "net"]) {
       if (d[k] === gone) d[k] = keep;
     }
   }
@@ -132,6 +135,7 @@ export function simulateCmos(net, inputValues = {}, opts = {}) {
       switch (d.kind) {
         case "NMOS": if (on(d.gate)) union(d.a, d.b); break;
         case "NPN": if (on(d.base)) union(d.c, d.e); break;
+        case "TUBE": if (on(d.grid)) union(d.plate, d.cathode); break;
         case "PMOS": if (off(d.gate)) union(d.a, d.b); break;
         case "RESISTOR": {
           // Honest weak link, both directions: a rail holding one end still
@@ -145,9 +149,23 @@ export function simulateCmos(net, inputValues = {}, opts = {}) {
           break;
         }
         case "DIODE": {
+          // Ideal switch-level diode for both History topologies:
+          //   AND — cathodes on inputs, anodes joined + pull-up
+          //   OR  — anodes on inputs, cathodes joined + pull-down (Usagi NOR)
+          // Only a *strong* high anode raises the cathode (diode OR). A weak
+          // pull-up on the anode (diode AND idle high) must not shove 1 onto
+          // a low input or the solver oscillates between SHORT and FLOAT.
+          // Low cathode lowers a non-strong anode (diode AND); skip when the
+          // anode is already a strong 1 so OR + weak pull-down does not
+          // false-SHORT against the input.
+          const a = states[d.anode];
           const k = states[d.cathode];
-          if (k?.v === 0) pushX(d.anode, 0, 2); // forward bias: drag anode low hard
-          else if (states[d.anode]?.v === "X" && k?.v === 1) pushX(d.anode, 1, 1);
+          if (a?.v === 1 && a?.s === 2) pushX(d.cathode, 1, 2);
+          if (k?.v === 0) {
+            if (!(a?.v === 1 && a?.s === 2)) pushX(d.anode, 0, 2);
+          } else if (a?.v === "X" && k?.v === 1) {
+            pushX(d.anode, 1, 1);
+          }
           break;
         }
         default: break;

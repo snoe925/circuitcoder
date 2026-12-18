@@ -19,7 +19,7 @@
 
 ## The challenge
 
-This MUX picks B when S=0 — the select legs are swapped. Swap two wires.
+2:1 MUX: Y should equal A when S=0 and B when S=1. The prefilled mux is inverted — it picks the other data. Fix select wiring on the existing bench; do not rebuild from scratch.
 
 ## Truth table
 
@@ -56,7 +56,7 @@ Read the live expression on the bench and compare it with the target. Look for a
 
 ### 3. Make the smallest fix
 
-This MUX picks B when S=0 — the select legs are swapped. Swap two wires.
+2:1 MUX: Y should equal A when S=0 and B when S=1. The prefilled mux is inverted — it picks the other data. Fix select wiring on the existing bench; do not rebuild from scratch.
 
 ## Bench at start (debug level)
 
@@ -75,7 +75,7 @@ The level loads with these parts already placed:
 
 ### What is wrong
 
-This MUX picks B when S=0 — the select legs are swapped. Swap two wires.
+2:1 MUX: Y should equal A when S=0 and B when S=1. The prefilled mux is inverted — it picks the other data. Fix select wiring on the existing bench; do not rebuild from scratch.
 
 ### Target expression
 
@@ -114,7 +114,7 @@ The reference uses 4 gates (NOT ×1 · AND ×2 · OR ×1), matching par 4. Any s
 
 ## In-game hint draft
 
-> This MUX picks B when S=0 — the select legs are swapped. Swap two wires.
+> 2:1 MUX: Y should equal A when S=0 and B when S=1. The prefilled mux is inverted — it picks the other data. Fix select wiring on the existing bench; do not rebuild from scratch.
 
 ## Authoring notes
 

@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Bottom bar: on for {0,2,3,5,6,8,9}. Five product terms — the beast of the set.
+Drive segment d — the bottom bar, the densest cover in this chapter (five product terms). Inputs wxyz are BCD 0–9; 10–15 are don't-cares. Open Hint: Karnaugh map, then share ¬x, ¬y, and ¬z before building the AND/OR tree.
 
 ## Truth table
 
@@ -107,7 +107,7 @@ The reference uses 12 gates (NOT ×3 · AND ×5 · OR ×4), matching par 12. Any
 
 ## In-game hint draft
 
-> Bottom bar: on for {0,2,3,5,6,8,9}. Five product terms — the beast of the set.
+> Drive segment d — the bottom bar, the densest cover in this chapter (five product terms). Inputs wxyz are BCD 0–9; 10–15 are don't-cares. Open Hint: Karnaugh map, then share ¬x, ¬y, and ¬z before building the AND/OR tree.
 
 ## Authoring notes
 

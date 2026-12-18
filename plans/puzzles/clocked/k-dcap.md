@@ -17,7 +17,7 @@
 
 ## The challenge
 
-A DFF samples D onto Q at every rising edge. Hold D=1: Q lags one tick behind, then tracks.
+A DFF samples D onto Q on each rising edge (odd ticks on period-2 CLK). Click D and set it to the held value 1, wire D→DFF.D and CLK→DFF.CLK, probe Q, then press Run — Q stays 0 at t=0 and rises on the first edge.
 
 ## What it teaches
 

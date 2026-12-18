@@ -19,7 +19,7 @@
 
 ## The challenge
 
-One NAND in the XOR is fed B,B instead of B,D. Find it, move one wire.
+Y must implement XOR using the NAND-only network already on the bench. Most rows are close, but a few fail — one gate has a bad feed. Fix that wire on the existing layout; do not rebuild unless needed.
 
 ## Truth table
 
@@ -52,7 +52,7 @@ Read the live expression on the bench and compare it with the target. Look for a
 
 ### 3. Make the smallest fix
 
-One NAND in the XOR is fed B,B instead of B,D. Find it, move one wire.
+Y must implement XOR using the NAND-only network already on the bench. Most rows are close, but a few fail — one gate has a bad feed. Fix that wire on the existing layout; do not rebuild unless needed.
 
 ## Bench at start (debug level)
 
@@ -71,7 +71,7 @@ The level loads with these parts already placed:
 
 ### What is wrong
 
-One NAND in the XOR is fed B,B instead of B,D. Find it, move one wire.
+Y must implement XOR using the NAND-only network already on the bench. Most rows are close, but a few fail — one gate has a bad feed. Fix that wire on the existing layout; do not rebuild unless needed.
 
 ### Target expression
 
@@ -110,7 +110,7 @@ The reference uses 4 gates (NAND ×4), matching par 4. Any solution with at most
 
 ## In-game hint draft
 
-> One NAND in the XOR is fed B,B instead of B,D. Find it, move one wire.
+> Y must implement XOR using the NAND-only network already on the bench. Most rows are close, but a few fail — one gate has a bad feed. Fix that wire on the existing layout; do not rebuild unless needed.
 
 ## Authoring notes
 

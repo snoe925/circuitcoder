@@ -19,7 +19,7 @@
 
 ## The challenge
 
-The input is wired but the lamp stays dark — the NOT output goes nowhere. Finish the job: wire NOT → Y.
+This bench should invert A into Y (Y = ¬A). The lamp never lights even when A is 0 — something on the existing layout is unfinished. Repair the prefilled inverter; do not clear the board and start over.
 
 ## Truth table
 
@@ -50,7 +50,7 @@ Read the live expression on the bench and compare it with the target. Look for a
 
 ### 3. Make the smallest fix
 
-The input is wired but the lamp stays dark — the NOT output goes nowhere. Finish the job: wire NOT → Y.
+This bench should invert A into Y (Y = ¬A). The lamp never lights even when A is 0 — something on the existing layout is unfinished. Repair the prefilled inverter; do not clear the board and start over.
 
 ## Bench at start (debug level)
 
@@ -66,7 +66,7 @@ The level loads with these parts already placed:
 
 ### What is wrong
 
-The input is wired but the lamp stays dark — the NOT output goes nowhere. Finish the job: wire NOT → Y.
+This bench should invert A into Y (Y = ¬A). The lamp never lights even when A is 0 — something on the existing layout is unfinished. Repair the prefilled inverter; do not clear the board and start over.
 
 ### Target expression
 
@@ -102,7 +102,7 @@ The reference uses 1 gate (NOT ×1), matching par 1. Any solution with at most 1
 
 ## In-game hint draft
 
-> The input is wired but the lamp stays dark — the NOT output goes nowhere. Finish the job: wire NOT → Y.
+> This bench should invert A into Y (Y = ¬A). The lamp never lights even when A is 0 — something on the existing layout is unfinished. Repair the prefilled inverter; do not clear the board and start over.
 
 ## Authoring notes
 

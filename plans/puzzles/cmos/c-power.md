@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 1 of 12 |
+| **Level** | 1 of 15 |
 | **ID** | `c-power` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Rails |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-The bench has power rails: wire VDD to lamp P1 (lights 1) and GND to lamp P2 (dark 0). No inputs on this one.
+Learn the rails before any transistors. Wire rail VDD to probe P1 (reads 1) and rail GND to probe P2 (reads 0). Never join VDD straight to GND — that is a SHORT. An unconnected probe floats amber (FLOAT).
 
 ## What it teaches
 

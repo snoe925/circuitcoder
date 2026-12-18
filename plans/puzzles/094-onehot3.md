@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Y=1 iff exactly one input is 1: parity AND NOT(any pair). 2 XOR + 3 AND + 2 OR + NOT.
+Y lights only when exactly one of A, B, C is 1 (one-hot). Zero, two, or three highs must keep Y low. Think “odd parity, but reject any pair that is both high,” then AND those two checks.
 
 ## Truth table
 
@@ -103,7 +103,7 @@ The reference uses 9 gates (XOR ×2 · AND ×4 · OR ×2 · NOT ×1), matching p
 
 ## In-game hint draft
 
-> Y=1 iff exactly one input is 1: parity AND NOT(any pair). 2 XOR + 3 AND + 2 OR + NOT.
+> Y lights only when exactly one of A, B, C is 1 (one-hot). Zero, two, or three highs must keep Y low. Think “odd parity, but reject any pair that is both high,” then AND those two checks.
 
 ## Authoring notes
 

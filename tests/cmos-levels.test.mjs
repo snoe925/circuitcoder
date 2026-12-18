@@ -143,10 +143,38 @@ ref("c-sr", () => {
   nor(S.net, Q, Qb);
   return { net, inIds: [S.id, R.id], probeNets: [Q, Qb] };
 });
+ref("c-diode-or", () => {
+  const { net, gnd } = base();
+  const [A, B] = mkInputs(net, ["A", "B"]);
+  const Y = addNetNode(net, "Y");
+  addDevice(net, "DIODE", { anode: A.net, cathode: Y });
+  addDevice(net, "DIODE", { anode: B.net, cathode: Y });
+  addDevice(net, "RESISTOR", { a: Y, b: gnd });
+  return { net, inIds: [A.id, B.id], probeNets: [Y] };
+});
+ref("c-tube", () => {
+  const { net, vdd, gnd } = base();
+  const [A] = mkInputs(net, ["A"]);
+  const Y = addNetNode(net, "Y");
+  addDevice(net, "RESISTOR", { a: vdd, b: Y });
+  addDevice(net, "TUBE", { grid: A.net, plate: Y, cathode: gnd });
+  return { net, inIds: [A.id], probeNets: [Y] };
+});
+ref("c-tube-nor", () => {
+  const { net, vdd, gnd } = base();
+  const [A, B] = mkInputs(net, ["A", "B"]);
+  const M = addNetNode(net, "M"), Y = addNetNode(net, "Y");
+  addDevice(net, "DIODE", { anode: A.net, cathode: M });
+  addDevice(net, "DIODE", { anode: B.net, cathode: M });
+  addDevice(net, "RESISTOR", { a: M, b: gnd });
+  addDevice(net, "TUBE", { grid: M, plate: Y, cathode: gnd });
+  addDevice(net, "RESISTOR", { a: vdd, b: Y });
+  return { net, inIds: [A.id, B.id], probeNets: [Y] };
+});
 
 describe("cmos catalogue", () => {
-  it("has 12 levels with sane tables and budgets", () => {
-    assert.equal(LEVELS_CMOS.length, 12);
+  it("has 15 levels with sane tables and budgets", () => {
+    assert.equal(LEVELS_CMOS.length, 15);
     for (const l of LEVELS_CMOS) {
       assert.ok(l.mode === "cmos" && l.chapter === "CMOS Lab");
       assert.ok(l.tests.length >= 1);
@@ -158,7 +186,7 @@ describe("cmos catalogue", () => {
   });
 
   it("every CMOS level is solvable within budget at par", () => {
-    assert.equal(Object.keys(R).length, 12);
+    assert.equal(Object.keys(R).length, 15);
     for (const level of LEVELS_CMOS) {
       assert.ok(R[level.id], `missing reference for ${level.id}`);
       const { net, inIds, probeNets } = R[level.id]();

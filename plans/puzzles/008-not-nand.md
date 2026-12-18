@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Here is the trick that makes NAND universal: wire the SAME signal A into BOTH inputs of one NAND gate! When A=0, 0 NAND 0 = 1. When A=1, 1 NAND 1 = 0. One NAND gate just replaced NOT.
+Turn one NAND into a NOT by tying both of its inputs to the same signal A. Wire A into both left pins of the NAND, then wire the output to Y. When A=0 you get 1; when A=1 you get 0.
 
 ## Truth table
 

@@ -1,10 +1,5 @@
 # Puzzle documentation
 
-> Generated mirror of live level data. Design-plan index:
-> [`plans/README.md`](../README.md). **SSOT:** `src/*-levels.js` /
-> `src/levels.js` + `src/pack2.js` (+ Gates solutions) — edit code, then
-> regenerate; do not treat these markdown files as the primary edit surface.
-
 One document per challenge across all four benches — Gates, Clocked, CMOS Lab, and Op-Amp Lab — generated from the level data (and, for Gates, the par-solution builders). Truth tables, waveforms, and Gates par netlists therefore cannot drift from the game; curated mode builds are checked against the reference tests.
 
 **Why this exists:** the in-game briefing is intentionally short. These docs capture the full spec, the teaching goal, a progressive hint ladder, the par solution, common mistakes, and a draft in-game hint so hints can be authored and reviewed consistently.
@@ -27,7 +22,7 @@ This is an authoring script only; it is not part of the game bundle. Regenerate 
 
 **Status legend:** ✅ reviewed (core campaign) · 🌱 seeded (data extracted; editorial pass pending).
 
-**Scope:** all 145 challenges — 113 Gates campaign, 12 Clocked, 12 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.
+**Scope:** all 148 challenges — 113 Gates campaign, 12 Clocked, 15 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.
 
 ## Document conventions
 
@@ -358,9 +353,9 @@ Discrete-tick sequential bench: flops, clocks, delays, counters, and traces. Eac
 | 11 | `k-johnson` | Johnson Counter | Ring | 4 | [clocked/k-johnson.md](clocked/k-johnson.md) |
 | 12 | `k-pwm` | PWM Generator | Capstone | 9 | [clocked/k-pwm.md](clocked/k-pwm.md) |
 
-## CMOS Lab (12)
+## CMOS Lab (15)
 
-Switch-level bench: NMOS/PMOS, diodes, resistors, and rails. Each doc includes the test vectors and the FLOAT/SHORT pitfalls.
+Switch-level bench: NMOS/PMOS, NPN, TUBE, diodes, resistors, and rails. Each doc includes the test vectors and the FLOAT/SHORT pitfalls.
 
 | # | ID | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|---|
@@ -376,6 +371,9 @@ Switch-level bench: NMOS/PMOS, diodes, resistors, and rails. Each doc includes t
 | 10 | `c-dtl` | DTL NAND | History | 5 | [cmos/c-dtl.md](cmos/c-dtl.md) |
 | 11 | `c-tgate` | Transmission Gate | Switch | 4 | [cmos/c-tgate.md](cmos/c-tgate.md) |
 | 12 | `c-sr` | SR Latch | Memory | 8 | [cmos/c-sr.md](cmos/c-sr.md) |
+| 13 | `c-diode-or` | Diode OR | Tubes | 3 | [cmos/c-diode-or.md](cmos/c-diode-or.md) |
+| 14 | `c-tube` | Tube Inverter | Tubes | 2 | [cmos/c-tube.md](cmos/c-tube.md) |
+| 15 | `c-tube-nor` | Tube NOR | Tubes | 5 | [cmos/c-tube-nor.md](cmos/c-tube-nor.md) |
 
 ## Op-Amp Lab (8)
 

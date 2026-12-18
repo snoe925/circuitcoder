@@ -19,7 +19,7 @@
 
 ## The challenge
 
-2:1 MUX: NOT→1, each AND→3, OR→2. Inputs A,B,S.
+Build a 2:1 mux: Y selects A when S=0 and B when S=1, using only NOR (par 9). Think of the classic form (A ∧ ¬S) ∨ (B ∧ S), then replace every NOT/AND/OR with NOR duals. Tied-input NOR is NOT; AND needs inverted inputs then a NOR; OR is NOR plus a tied NOT. First move: invert S with a tied NOR so you have both S and ¬S for the two select arms.
 
 ## Truth table
 
@@ -110,7 +110,7 @@ The reference uses 9 gates (NOR ×9), matching par 9. Any solution with at most 
 
 ## In-game hint draft
 
-> 2:1 MUX: NOT→1, each AND→3, OR→2. Inputs A,B,S.
+> Build a 2:1 mux: Y selects A when S=0 and B when S=1, using only NOR (par 9). Think of the classic form (A ∧ ¬S) ∨ (B ∧ S), then replace every NOT/AND/OR with NOR duals. Tied-input NOR is NOT; AND needs inverted inputs then a NOR; OR is NOR plus a tied NOT. First move: invert S with a tied NOR so you have both S and ¬S for the two select arms.
 
 ## Authoring notes
 

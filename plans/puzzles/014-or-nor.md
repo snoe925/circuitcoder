@@ -19,7 +19,7 @@
 
 ## The challenge
 
-NOR is NOT-OR, so inverting a NOR with a tied-input NOR gives OR back in 2 gates.
+Recover OR from NOR in two gates: NOR is already ¬(A∨B), so invert that output once. Wire A and B into a first NOR, then invert with a second tied-input NOR into Y.
 
 ## Truth table
 

@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Alarm = armed AND (glass OR motion OR pressure). Chain two ORs.
+Case alarm Y trips when the system is armed (M) and any sensor fires: glass break G, motion O, or pressure P. “Armed and (glass or motion or pressure)” needs two OR gates chained for three sensors, then AND with M. OR two sensors, OR in the third, AND with armed. Reinforced: Y = M ∧ (G ∨ O ∨ P).
 
 ## Truth table
 
@@ -108,7 +108,7 @@ The reference uses 3 gates (OR ×2 · AND ×1), matching par 3. Any solution wit
 
 ## In-game hint draft
 
-> Alarm = armed AND (glass OR motion OR pressure). Chain two ORs.
+> Case alarm Y trips when the system is armed (M) and any sensor fires: glass break G, motion O, or pressure P. “Armed and (glass or motion or pressure)” needs two OR gates chained for three sensors, then AND with M. OR two sensors, OR in the third, AND with armed. Reinforced: Y = M ∧ (G ∨ O ∨ P).
 
 ## Authoring notes
 

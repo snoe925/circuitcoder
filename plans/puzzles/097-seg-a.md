@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Top bar from BCD wxyz: on for digits {0,2,3,5,6,7,8,9}. K-map it: A=¬x∧¬z ∨ y ∨ x∧z ∨ w.
+Drive segment a — the top bar of the seven-segment digit. Inputs wxyz are BCD digits 0–9 (codes 10–15 are don't-cares). Open Hint: Karnaugh map under the truth table, read the minimized SOP, then place shared ¬x and ¬z first.
 
 ## Truth table
 
@@ -102,7 +102,7 @@ The reference uses 7 gates (NOT ×2 · AND ×2 · OR ×3), matching par 7. Any s
 
 ## In-game hint draft
 
-> Top bar from BCD wxyz: on for digits {0,2,3,5,6,7,8,9}. K-map it: A=¬x∧¬z ∨ y ∨ x∧z ∨ w.
+> Drive segment a — the top bar of the seven-segment digit. Inputs wxyz are BCD digits 0–9 (codes 10–15 are don't-cares). Open Hint: Karnaugh map under the truth table, read the minimized SOP, then place shared ¬x and ¬z first.
 
 ## Authoring notes
 

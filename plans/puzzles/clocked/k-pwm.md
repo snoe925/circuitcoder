@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Capstone: a synchronous 2-bit counter plus compare logic so OUT=1 while count < duty (D1D0). Shown: duty 2 (50% — high at counts 0 and 1).
+Capstone PWM: a sync 2-bit counter (toggle HI to 1; T0=HI, T1=Q0) plus compare logic so OUT=1 while count < duty. Click D1/D0 and hold them at 1,0 (duty 2 = 50%). Press Run and check the mark/space on the OUT lane.
 
 ## What it teaches
 

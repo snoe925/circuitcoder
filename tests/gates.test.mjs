@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { gateSVG, GATE_ART_HEIGHT, SEG_DIGITS, sevenSegSVG } from "../src/gates.js";
 
-const ALL = ["AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR"];
+const ALL = ["AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR", "HA"];
 
 describe("gateSVG", () => {
   it("renders an SVG sized to the node box for every gate", () => {
@@ -16,12 +16,20 @@ describe("gateSVG", () => {
   });
 
   it("output leads reach the right edge at mid-height", () => {
-    for (const t of ALL) {
+    for (const t of ALL.filter((x) => x !== "HA")) {
       const svg = gateSVG(t);
       const y = t === "NOT" ? 26 : 34;
       assert.ok(svg.includes(`H92`), `${t} lead reaches x=92`);
       assert.ok(svg.includes(`${y}H92`) || svg.includes(`M67 26H92`), `${t} lead at y=${y}`);
     }
+  });
+
+  it("HA chip has dual leads and S/C labels", () => {
+    const svg = gateSVG("HA");
+    assert.ok(svg.includes("H92"));
+    assert.match(svg, />HA</);
+    assert.match(svg, />S</);
+    assert.match(svg, />C</);
   });
 
   it("only inverting gates get a bubble circle", () => {

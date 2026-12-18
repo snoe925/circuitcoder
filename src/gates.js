@@ -16,6 +16,7 @@ export const GATE_ART_HEIGHT = {
   NOR: 68,
   XOR: 68,
   XNOR: 68,
+  HA: 68,
   CLOCK: 52,
   DFF: 68,
   TFF: 68,
@@ -98,6 +99,17 @@ function art(type) {
         `<rect x="16" y="10" width="60" height="32" fill="${BODY_FILL}" stroke="${INK}" stroke-width="2"/>` +
         `<text x="46" y="32" fill="${INK}" font-size="12" text-anchor="middle">Δ1</text>` +
         `<path d="M76 26H92" stroke="${LEAD}" stroke-width="2" fill="none"/>`
+      );
+    case "HA":
+      return (
+        `<path d="M0 23H16M0 45H16" stroke="${LEAD}" stroke-width="2" fill="none"/>` +
+        `<rect x="16" y="8" width="60" height="52" fill="${BODY_FILL}" stroke="${INK}" stroke-width="2"/>` +
+        `<text x="46" y="24" fill="${INK}" font-size="11" text-anchor="middle">HA</text>` +
+        `<text x="22" y="40" fill="${LEAD}" font-size="9">A</text>` +
+        `<text x="22" y="54" fill="${LEAD}" font-size="9">B</text>` +
+        `<text x="62" y="34" fill="${INK}" font-size="10">S</text>` +
+        `<text x="62" y="52" fill="${LEAD}" font-size="9">C</text>` +
+        `<path d="M76 23H92M76 45H92" stroke="${LEAD}" stroke-width="2" fill="none"/>`
       );
     default:
       throw new Error(`No gate artwork for type: ${type}`);

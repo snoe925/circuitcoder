@@ -116,9 +116,9 @@ export function layoutCircuit(circuit, inputIds, outputIds) {
 
 // ---------- Compact builder helpers ----------
 
-function W(c, from, to, toPin = 0) {
-  const r = addWire(c, from, to, toPin, 0);
-  if (!r.ok) throw new Error(`solution wire ${from}->${to}:${toPin} failed: ${r.error}`);
+function W(c, from, to, toPin = 0, fromPin = 0) {
+  const r = addWire(c, from, to, toPin, fromPin);
+  if (!r.ok) throw new Error(`solution wire ${from}->${to}:${toPin} (fromPin ${fromPin}) failed: ${r.error}`);
 }
 
 function G(c, type) {
@@ -173,6 +173,17 @@ function faBlock(c, A, B, Cin) {
   W(c, A, c1, 0); W(c, B, c1, 1); W(c, t, c2, 0); W(c, Cin, c2, 1);
   W(c, c1, co, 0); W(c, c2, co, 1);
   return { s, co };
+}
+
+/** Full adder from two HA chips + OR (player unlock path after Half Adder). */
+export function faFromHalfAdders(c, A, B, Cin) {
+  const ha1 = G(c, "HA"), ha2 = G(c, "HA"), co = G(c, "OR");
+  W(c, A, ha1, 0); W(c, B, ha1, 1);
+  W(c, ha1, ha2, 0, 0); // S1 → HA2.A
+  W(c, Cin, ha2, 1);
+  W(c, ha1, co, 0, 1); // C1 → OR
+  W(c, ha2, co, 1, 1); // C2 → OR
+  return { s: ha2, co }; // S is HA2 pin 0 (wire with fromPin 0)
 }
 
 function chainGate(type) {

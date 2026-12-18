@@ -13,7 +13,7 @@
  *   - Feedback through an edge is legal; pure combinational loops still
  *     fail with UNSETTLED.
  */
-import { GATE_DEFS, computeGate } from "./engine.js";
+import { GATE_DEFS, computeGateOutputs } from "./engine.js";
 
 export const CLOCKED_TYPES = new Set(["CLOCK", "DFF", "TFF", "DLATCH", "DELAY"]);
 
@@ -67,13 +67,16 @@ export function simulateClocked(circuit, programs = {}, ticks = 8, opts = {}) {
       for (const n of nodes) {
         if (n.type === "DFF" || n.type === "TFF" || n.type === "DELAY") out[n.id] = frz[n.id] ?? 0;
       }
+      const outPins = {}; // `${id}:${pin}` for multi-output combinational chips
       const srcVal = (w) => {
         const sn = byId[w.from];
         if (!sn) return 0;
         if ((sn.type === "DFF" || sn.type === "TFF") && w.fromPin === 1) {
           return (frz[sn.id] ?? 0) ? 0 : 1;
         }
-        return out[w.from] ?? 0;
+        const fp = w.fromPin ?? 0;
+        if (fp === 0) return out[w.from] ?? 0;
+        return outPins[`${w.from}:${fp}`] ?? 0;
       };
       const readPin = (nodeId, pin) => {
         const w = inc.get(`${nodeId}:${pin}`);
@@ -83,6 +86,7 @@ export function simulateClocked(circuit, programs = {}, ticks = 8, opts = {}) {
       const maxPasses = nodes.length + 2;
       for (let pass = 0; pass < maxPasses; pass++) {
         const next = { ...out };
+        const nextPins = { ...outPins };
         let changed = false;
         for (const n of nodes) {
           if (n.type === "INPUT" || n.type === "CLOCK") continue;
@@ -97,13 +101,22 @@ export function simulateClocked(circuit, programs = {}, ticks = 8, opts = {}) {
             const k = GATE_DEFS[n.type].inputs;
             const ins = [];
             for (let p = 0; p < k; p++) ins.push(readPin(n.id, p));
-            v = computeGate(n.type, ins);
+            const outs = computeGateOutputs(n.type, ins);
+            for (let o = 0; o < outs.length; o++) {
+              const key = `${n.id}:${o}`;
+              if ((nextPins[key] ?? 0) !== outs[o]) {
+                nextPins[key] = outs[o];
+                changed = true;
+              }
+            }
+            v = outs[0];
           } else {
             throw new Error(`simulateClocked: unsupported type ${n.type}`);
           }
           if (next[n.id] !== v) { next[n.id] = v; changed = true; }
         }
         Object.assign(out, next);
+        Object.assign(outPins, nextPins);
         if (!changed) return { out, readPin, settled: true };
       }
       return { out, readPin: null, settled: false };

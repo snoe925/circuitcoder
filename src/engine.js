@@ -12,6 +12,7 @@
  *   - OUTPUT: 1 input (pin 0), 0 outputs
  *   - NOT: 1 in, 1 out
  *   - AND/OR/NAND/NOR/XOR/XNOR: 2 in, 1 out
+ *   - HA (half adder chip): 2 in (A,B), 2 out (S,C)
  */
 
 export const GATE_DEFS = {
@@ -24,6 +25,16 @@ export const GATE_DEFS = {
   NOR: { inputs: 2, outputs: 1, label: "NOR", symbol: "⊽" },
   XOR: { inputs: 2, outputs: 1, label: "XOR", symbol: "⊕" },
   XNOR: { inputs: 2, outputs: 1, label: "XNOR", symbol: "⊙" },
+  // Reusable half-adder IC (unlocked after solving the Half Adder level).
+  // Pins: A=0, B=1 → S=0 (sum/XOR), C=1 (carry/AND).
+  HA: {
+    inputs: 2,
+    outputs: 2,
+    label: "Half Adder",
+    symbol: "HA",
+    inLabels: ["A", "B"],
+    outLabels: ["S", "C"],
+  },
   // PROBE is a passive observer: one input, no output, never drives the
   // net it watches. Free measurement tool (no budget, no par cost).
   PROBE: { inputs: 1, outputs: 0, label: "PROBE", symbol: "●" },
@@ -37,6 +48,11 @@ export const GATE_DEFS = {
 };
 
 export const GATE_TYPES = Object.keys(GATE_DEFS);
+
+/** Combinational chips unlocked by solving a named level (stars > 0). */
+export const CHIP_UNLOCK_LEVEL = {
+  HA: "halfadder",
+};
 
 let uidCounter = 1;
 
@@ -145,7 +161,7 @@ export function buildTests(nInputs, fn) {
   return allCombos(nInputs).map((inp) => ({ in: inp, out: fn(inp) }));
 }
 
-/** Boolean function of a gate given its input bits (array of 0|1). */
+/** Boolean function of a single-output gate given its input bits (array of 0|1). */
 export function computeGate(type, inputs) {
   const b = inputs.map((v) => (v ? 1 : 0));
   switch (type) {
@@ -168,8 +184,25 @@ export function computeGate(type, inputs) {
   }
 }
 
+/**
+ * All output pin values for a combinational gate (length = GATE_DEFS[type].outputs).
+ * Multi-output chips like HA return [S, C]; single-output gates return [y].
+ */
+export function computeGateOutputs(type, inputs) {
+  if (type === "HA") {
+    const a = inputs[0] ? 1 : 0;
+    const b = inputs[1] ? 1 : 0;
+    return [a ^ b ? 1 : 0, a & b ? 1 : 0];
+  }
+  return [computeGate(type, inputs)];
+}
+
 function inputCount(node) {
   return GATE_DEFS[node.type].inputs;
+}
+
+function outputCount(node) {
+  return GATE_DEFS[node.type].outputs;
 }
 
 /**
@@ -178,7 +211,8 @@ function inputCount(node) {
  * @param {object} circuit
  * @param {Record<string, 0|1>} inputValues map INPUT node id -> bit
  * @returns {{
- *   nodeOutputs: Record<string, 0|1>,
+ *   nodeOutputs: Record<string, 0|1>,  // primary (pin 0) per node
+ *   outPins: Record<string, 0|1>,      // `${nodeId}:${outPin}` for every drive pin
  *   pinValues: Record<string, 0|1>,   // `${nodeId}:${pin}` for input pins
  *   status: 'STABLE' | 'UNSTABLE',
  *   ticks: number
@@ -187,13 +221,17 @@ function inputCount(node) {
 export function simulate(circuit, inputValues = {}) {
   const nodes = Object.values(circuit.nodes);
   const nodeOutputs = {};
+  const outPins = {};
   // Seed
   for (const n of nodes) {
     if (n.type === "INPUT") {
       const v = inputValues[n.id] ?? n.value ?? 0;
       nodeOutputs[n.id] = v ? 1 : 0;
+      outPins[`${n.id}:0`] = nodeOutputs[n.id];
     } else {
       nodeOutputs[n.id] = 0;
+      const nOut = outputCount(n);
+      for (let o = 0; o < nOut; o++) outPins[`${n.id}:${o}`] = 0;
     }
   }
 
@@ -203,10 +241,16 @@ export function simulate(circuit, inputValues = {}) {
     incoming.set(`${w.to}:${w.toPin}`, w);
   }
 
-  const readPin = (nodeId, pin, outputs) => {
+  const srcVal = (w, outputs, pins) => {
+    const fp = w.fromPin ?? 0;
+    if (fp === 0) return outputs[w.from] ? 1 : 0;
+    return pins[`${w.from}:${fp}`] ? 1 : 0;
+  };
+
+  const readPin = (nodeId, pin, outputs, pins) => {
     const w = incoming.get(`${nodeId}:${pin}`);
     if (!w) return 0;
-    return outputs[w.from] ? 1 : 0;
+    return srcVal(w, outputs, pins);
   };
 
   const maxPasses = nodes.length + 1;
@@ -215,27 +259,46 @@ export function simulate(circuit, inputValues = {}) {
   for (let pass = 0; pass < maxPasses; pass++) {
     ticks = pass + 1;
     const next = { ...nodeOutputs };
+    const nextPins = { ...outPins };
     let changed = false;
     for (const n of nodes) {
       if (n.type === "INPUT") continue;
       if (n.type === "OUTPUT" || n.type === "PROBE") {
-        const v = readPin(n.id, 0, nodeOutputs);
+        const v = readPin(n.id, 0, nodeOutputs, outPins);
         if (next[n.id] !== v) {
           next[n.id] = v;
           changed = true;
         }
         continue;
       }
+      // Clocked parts are owned by simulateClocked; treat as frozen 0 here.
+      if (
+        n.type === "CLOCK" ||
+        n.type === "DFF" ||
+        n.type === "TFF" ||
+        n.type === "DLATCH" ||
+        n.type === "DELAY"
+      ) {
+        continue;
+      }
       const k = inputCount(n);
       const ins = [];
-      for (let p = 0; p < k; p++) ins.push(readPin(n.id, p, nodeOutputs));
-      const v = computeGate(n.type, ins);
-      if (next[n.id] !== v) {
-        next[n.id] = v;
+      for (let p = 0; p < k; p++) ins.push(readPin(n.id, p, nodeOutputs, outPins));
+      const outs = computeGateOutputs(n.type, ins);
+      for (let o = 0; o < outs.length; o++) {
+        const key = `${n.id}:${o}`;
+        if ((nextPins[key] ?? 0) !== outs[o]) {
+          nextPins[key] = outs[o];
+          changed = true;
+        }
+      }
+      if (next[n.id] !== outs[0]) {
+        next[n.id] = outs[0];
         changed = true;
       }
     }
     Object.assign(nodeOutputs, next);
+    Object.assign(outPins, nextPins);
     if (!changed) {
       status = "STABLE";
       break;
@@ -246,10 +309,10 @@ export function simulate(circuit, inputValues = {}) {
   const pinValues = {};
   for (const n of nodes) {
     const k = inputCount(n);
-    for (let p = 0; p < k; p++) pinValues[`${n.id}:${p}`] = readPin(n.id, p, nodeOutputs);
+    for (let p = 0; p < k; p++) pinValues[`${n.id}:${p}`] = readPin(n.id, p, nodeOutputs, outPins);
   }
 
-  return { nodeOutputs, pinValues, status, ticks };
+  return { nodeOutputs, outPins, pinValues, status, ticks };
 }
 
 /**

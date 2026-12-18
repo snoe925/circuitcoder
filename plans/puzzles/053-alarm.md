@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Alarm sounds when armed AND (door OR window opens).
+The burglar alarm Y sounds when the system is armed (M) and either the door (D) or the window (W) opens. “Armed and (door or window)” → AND outside an inclusive OR. OR D with W first, then AND that breach signal with M into Y. Reinforced: Y = M ∧ (D ∨ W).
 
 ## Truth table
 
@@ -99,7 +99,7 @@ The reference uses 2 gates (OR ×1 · AND ×1), matching par 2. Any solution wit
 
 ## In-game hint draft
 
-> Alarm sounds when armed AND (door OR window opens).
+> The burglar alarm Y sounds when the system is armed (M) and either the door (D) or the window (W) opens. “Armed and (door or window)” → AND outside an inclusive OR. OR D with W first, then AND that breach signal with M into Y. Reinforced: Y = M ∧ (D ∨ W).
 
 ## Authoring notes
 

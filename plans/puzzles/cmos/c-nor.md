@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 7 of 12 |
+| **Level** | 7 of 15 |
 | **ID** | `c-nor` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Classic |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Dual of NAND: two PMOS in series to VDD, two NMOS in parallel to GND.
+CMOS NOR (dual of NAND): two PMOS in series pull Y up to VDD (both must conduct); two NMOS in parallel pull Y down to GND (either can dump Y). Tie gates G so A and B each drive one PMOS and one NMOS. Series pull-up + parallel pull-down — avoid SHORT/FLOAT.
 
 ## What it teaches
 

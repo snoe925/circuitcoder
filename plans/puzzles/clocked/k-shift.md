@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Three DFFs in a chain share one clock: program 0,1,0,1 into D and watch each stage hand its bit down the line (edges sample odd ticks).
+Three DFFs in a chain share CLK; each samples on rising edges (odd ticks). Click D and program the per-tick waveform 0,1,0,1,0,0,0,0, wire D→Q0→Q1→Q2, then press Run and watch the bits walk down the probes.
 
 ## What it teaches
 

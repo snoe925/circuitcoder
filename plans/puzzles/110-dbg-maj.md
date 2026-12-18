@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Majority is missing its B∧C term (only two ANDs + ORs). Add the term.
+Y is 3-input majority: on when at least two of A, B, C are high. The prefilled SOP is incomplete — some two-high cases stay dark. Extend the existing ANDs/ORs; do not wipe the bench and start over.
 
 ## Truth table
 
@@ -56,7 +56,7 @@ Read the live expression on the bench and compare it with the target. Look for a
 
 ### 3. Make the smallest fix
 
-Majority is missing its B∧C term (only two ANDs + ORs). Add the term.
+Y is 3-input majority: on when at least two of A, B, C are high. The prefilled SOP is incomplete — some two-high cases stay dark. Extend the existing ANDs/ORs; do not wipe the bench and start over.
 
 ## Bench at start (debug level)
 
@@ -75,7 +75,7 @@ The level loads with these parts already placed:
 
 ### What is wrong
 
-Majority is missing its B∧C term (only two ANDs + ORs). Add the term.
+Y is 3-input majority: on when at least two of A, B, C are high. The prefilled SOP is incomplete — some two-high cases stay dark. Extend the existing ANDs/ORs; do not wipe the bench and start over.
 
 ### Target expression
 
@@ -115,7 +115,7 @@ The reference uses 5 gates (AND ×3 · OR ×2), matching par 5. Any solution wit
 
 ## In-game hint draft
 
-> Majority is missing its B∧C term (only two ANDs + ORs). Add the term.
+> Y is 3-input majority: on when at least two of A, B, C are high. The prefilled SOP is incomplete — some two-high cases stay dark. Extend the existing ANDs/ORs; do not wipe the bench and start over.
 
 ## Authoring notes
 

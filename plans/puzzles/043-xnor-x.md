@@ -19,7 +19,7 @@
 
 ## The challenge
 
-XNOR = NOT after XOR. Short and sweet.
+Y should be 1 when A and B match (both 0 or both 1) — that's XNOR, also called equivalence. You already know XOR is 1 when they differ; flip that result with a NOT. First move: XOR A with B.
 
 ## Truth table
 
@@ -89,7 +89,7 @@ The reference uses 2 gates (XOR ×1 · NOT ×1), matching par 2. Any solution wi
 
 ## In-game hint draft
 
-> XNOR = NOT after XOR. Short and sweet.
+> Y should be 1 when A and B match (both 0 or both 1) — that's XNOR, also called equivalence. You already know XOR is 1 when they differ; flip that result with a NOT. First move: XOR A with B.
 
 ## Authoring notes
 

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 6 of 12 |
+| **Level** | 6 of 15 |
 | **ID** | `c-nand` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Classic |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-4 transistors: two PMOS in parallel to VDD (either can pull up), two NMOS in series to GND (both must pull down).
+CMOS NAND: two PMOS in parallel pull Y up to VDD (either can raise Y); two NMOS in series pull Y down to GND (both must conduct). Gates G: one PMOS and one NMOS per input A and B. Parallel pull-up + series pull-down — never both networks hard-on (SHORT) or neither (FLOAT).
 
 ## What it teaches
 

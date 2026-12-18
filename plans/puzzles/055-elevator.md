@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Doors open when (at floor AND stopped) OR attendant key: Y=(F∧D)∨A.
+Doors Y open when the car is at the floor (F) and stopped (D), or when the attendant key A is turned. “At floor and stopped” is AND; “or attendant” is inclusive OR. AND F with D, then OR with A into Y. Reinforced: Y = (F ∧ D) ∨ A.
 
 ## Truth table
 
@@ -99,7 +99,7 @@ The reference uses 2 gates (AND ×1 · OR ×1), matching par 2. Any solution wit
 
 ## In-game hint draft
 
-> Doors open when (at floor AND stopped) OR attendant key: Y=(F∧D)∨A.
+> Doors Y open when the car is at the floor (F) and stopped (D), or when the attendant key A is turned. “At floor and stopped” is AND; “or attendant” is inclusive OR. AND F with D, then OR with A into Y. Reinforced: Y = (F ∧ D) ∨ A.
 
 ## Authoring notes
 

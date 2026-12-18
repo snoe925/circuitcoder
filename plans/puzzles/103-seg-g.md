@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Middle bar: on for {2,3,4,5,6,8,9}.
+Drive segment g — the middle bar of the digit. wxyz are BCD 0–9; 10–15 are don't-cares. Open Hint: Karnaugh map for the SOP cover, then share ¬x, ¬y, and ¬z before wiring the three ANDs and OR tree.
 
 ## Truth table
 
@@ -104,7 +104,7 @@ The reference uses 9 gates (NOT ×3 · AND ×3 · OR ×3), matching par 9. Any s
 
 ## In-game hint draft
 
-> Middle bar: on for {2,3,4,5,6,8,9}.
+> Drive segment g — the middle bar of the digit. wxyz are BCD 0–9; 10–15 are don't-cares. Open Hint: Karnaugh map for the SOP cover, then share ¬x, ¬y, and ¬z before wiring the three ANDs and OR tree.
 
 ## Authoring notes
 

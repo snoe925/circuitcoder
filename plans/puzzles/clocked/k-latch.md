@@ -17,7 +17,7 @@
 
 ## The challenge
 
-A DLATCH is transparent while EN=1 and frozen while EN=0. With D=0,1,0,0,0 and EN=1,1,0,0,1 the output must hold 1 through the closed window.
+A DLATCH is level-sensitive: transparent while EN=1, frozen while EN=0 (unlike a DFF, which only samples rising edges). Click D and EN and program per-tick waveforms D=0,1,0,0,0 and EN=1,1,0,0,1, wire them to the latch, then press Run — Y must hold 1 while EN is closed.
 
 ## What it teaches
 

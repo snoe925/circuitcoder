@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Synchronous 3-bit counter (T2=Q0∧Q1) with reset wired to spot 101. Five states then home — decade style.
+Synchronous ÷5: the 3-bit counter (T0=HI, T1=Q0, T2=Q0∧Q1) plus a second AND that resets on 101 (Q2∧Q0). Toggle HI to 1, share CLK on all TFFs, then press Run — five states, then home.
 
 ## What it teaches
 

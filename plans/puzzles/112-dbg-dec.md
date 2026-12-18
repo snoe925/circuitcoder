@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Y2 lights for 01 instead of 10 — one minterm uses ¬A instead of A. Move one wire.
+2-to-4 decoder: exactly one of Y0–Y3 should light for each AB code (Y0=00 … Y3=11). One minterm is wrong — Y2 fires on the wrong code. Fix the existing AND/NOT wiring; do not rebuild the whole decoder.
 
 ## Truth table
 
@@ -52,7 +52,7 @@ Read the live expression on the bench and compare it with the target. Look for a
 
 ### 3. Make the smallest fix
 
-Y2 lights for 01 instead of 10 — one minterm uses ¬A instead of A. Move one wire.
+2-to-4 decoder: exactly one of Y0–Y3 should light for each AB code (Y0=00 … Y3=11). One minterm is wrong — Y2 fires on the wrong code. Fix the existing AND/NOT wiring; do not rebuild the whole decoder.
 
 ## Bench at start (debug level)
 
@@ -76,7 +76,7 @@ The level loads with these parts already placed:
 
 ### What is wrong
 
-Y2 lights for 01 instead of 10 — one minterm uses ¬A instead of A. Move one wire.
+2-to-4 decoder: exactly one of Y0–Y3 should light for each AB code (Y0=00 … Y3=11). One minterm is wrong — Y2 fires on the wrong code. Fix the existing AND/NOT wiring; do not rebuild the whole decoder.
 
 ### Target expression
 
@@ -126,7 +126,7 @@ The reference uses 6 gates (NOT ×2 · AND ×4), matching par 6. Any solution wi
 
 ## In-game hint draft
 
-> Y2 lights for 01 instead of 10 — one minterm uses ¬A instead of A. Move one wire.
+> 2-to-4 decoder: exactly one of Y0–Y3 should light for each AB code (Y0=00 … Y3=11). One minterm is wrong — Y2 fires on the wrong code. Fix the existing AND/NOT wiring; do not rebuild the whole decoder.
 
 ## Authoring notes
 

@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Gain = −Rf/Rin: 1k in, 10k back, + grounded. Sign flips, magnitude ×10.
+Inverting amp, gain −10. Vin feeds − through a 1k; a 10k goes from OUT back to −; + is grounded. Click resistors to step 1k→10k→100k. First move: place the OPAMP and tie + straight to a GND symbol. Sources are already ground-referenced. Probe OUT — rails are ±11 V.
 
 ## What it teaches
 

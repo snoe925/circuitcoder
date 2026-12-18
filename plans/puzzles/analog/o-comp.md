@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Open loop against a 6V divider (two 10k from +12 to GND): Vin above 6 slams +, below slams −. Stay clear of exactly 6.
+Open-loop comparator: slam Out to ±11 V depending on whether Vin is above or below 6 V. Build a 1:1 divider from +12 V to a GND symbol with two 10k resistors (click a resistor to step 1k→10k→100k), feed the mid-point to −, and put Vin on +. No feedback — leave OUT open. Vin is already referenced to ground. Every GND symbol is the same 0 V node, so drop one on the bottom of the divider or use the bench ground. Probe OUT.
 
 ## What it teaches
 

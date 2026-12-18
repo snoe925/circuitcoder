@@ -19,7 +19,7 @@
 
 ## The challenge
 
-You've built NOT, AND, and OR from NAND — now build XOR using only 4 NAND gates! Start by computing D = A ⊼ B (that's 0 only when both inputs are 1). Then combine D with A (E = A ⊼ D) and with B (F = B ⊼ D), and finally Y = E ⊼ F.
+Capstone: XOR from only four NAND gates. First compute D = A NAND B. Then make E = A NAND D and F = B NAND D. Finally Y = E NAND F. Wire those four stages and verify Y is 1 only when A and B differ.
 
 ## Truth table
 

@@ -1131,7 +1131,7 @@ function buildIndex() {
   lines.push("");
   lines.push("**Status legend:** ✅ reviewed (core campaign) · 🌱 seeded (data extracted; editorial pass pending).");
   lines.push("");
-  lines.push("**Scope:** all 145 challenges — 113 Gates campaign, 12 Clocked, 12 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.");
+  lines.push("**Scope:** all 148 challenges — 113 Gates campaign, 12 Clocked, 15 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.");
   lines.push("");
   lines.push("## Document conventions");
   lines.push("");
@@ -1174,9 +1174,9 @@ function buildIndex() {
     lines.push(`| ${i + 1} | \`${l.id}\` | ${l.name} | ${l.tag} | ${l.par} | [clocked/${l.id}.md](clocked/${l.id}.md) |`);
   }
   lines.push("");
-  lines.push("## CMOS Lab (12)");
+  lines.push(`## CMOS Lab (${LEVELS_CMOS.length})`);
   lines.push("");
-  lines.push("Switch-level bench: NMOS/PMOS, diodes, resistors, and rails. Each doc includes the test vectors and the FLOAT/SHORT pitfalls.");
+  lines.push("Switch-level bench: NMOS/PMOS, NPN, TUBE, diodes, resistors, and rails. Each doc includes the test vectors and the FLOAT/SHORT pitfalls.");
   lines.push("");
   lines.push("| # | ID | Challenge | Tag | Par | Doc |");
   lines.push("|---|---|---|---|---|---|");
@@ -1388,6 +1388,24 @@ const MODE_CURATED = {
     hint: "Build two CMOS NORs: Q=¬(R∨Qb) and Qb=¬(S∨Q). Cross-couple Q and Qb.",
     build: "Two CMOS NORs; `NOR(R,Qb) → Q`, `NOR(S,Q) → Qb`.",
     mistakes: ["Building two independent inverters instead of cross-coupling.", "Asserting S and R together, which is the invalid state."],
+  },
+  "c-diode-or": {
+    teaches: "Diode OR is the mirror of diode AND: anodes on the inputs, cathodes joined, and a pull-down defines the low when no diode conducts. It is the front half of Usagi Electric's 24V tube NOR.",
+    hint: "Two diodes with anodes on A and B and cathodes joined at Y; pull Y down to GND with a resistor.",
+    build: "`DIODE(A→Y)`, `DIODE(B→Y)`, `RESISTOR(Y,GND)`.",
+    mistakes: ["Joining anodes instead of cathodes (that is diode AND).", "Omitting the pull-down, so Y floats when both inputs are low."],
+  },
+  "c-tube": {
+    teaches: "A vacuum tube at switch level is the hollow-state twin of an NPN: grid high conducts plate to cathode. Usagi Electric runs 6AU6 pentodes at a safe +24V plate supply; this bench abstracts the −12V grid bias into a clean digital switch.",
+    hint: "Pull Y up to VDD through a resistor, wire the tube cathode to GND and the grid to A.",
+    build: "`RESISTOR(VDD,Y)`; `TUBE` plate at Y, cathode `GND`, grid from A.",
+    mistakes: ["Forgetting the plate resistor (FLOAT when the tube is off).", "Wiring the cathode to VDD instead of GND."],
+  },
+  "c-tube-nor": {
+    teaches: "Usagi Electric's universal gate is diode OR into a tube inverter — the NOR twin of DTL NAND. Silicon diodes plus a low-voltage pentode were historically honest for late-1950s machines.",
+    hint: "Diode OR (two diodes + pull-down) drives the tube grid; add a plate resistor to VDD and a cathode to GND.",
+    build: "`DIODE(A→M)`, `DIODE(B→M)`, pull-down `RESISTOR(M,GND)`; `M → TUBE.grid`, cathode `GND`, plate `Y` with `RESISTOR(VDD,Y)`.",
+    mistakes: ["Building diode AND instead of diode OR.", "Forgetting the plate resistor, so the output cannot pull high."],
   },
 
   // ---- Op-Amp ----

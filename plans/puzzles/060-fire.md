@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Alarm = smoke OR (heat AND NOT test mode).
+Fire panel alarm Y trips on smoke (S), or on heat (H) when not in test mode (T). “Smoke or (heat and not test)” → NOT on T, AND with H, then OR with S. Invert T first, then finish the heat path and merge smoke. Reinforced: Y = S ∨ (H ∧ ¬T).
 
 ## Truth table
 
@@ -100,7 +100,7 @@ The reference uses 3 gates (NOT ×1 · AND ×1 · OR ×1), matching par 3. Any s
 
 ## In-game hint draft
 
-> Alarm = smoke OR (heat AND NOT test mode).
+> Fire panel alarm Y trips on smoke (S), or on heat (H) when not in test mode (T). “Smoke or (heat and not test)” → NOT on T, AND with H, then OR with S. Invert T first, then finish the heat path and merge smoke. Reinforced: Y = S ∨ (H ∧ ¬T).
 
 ## Authoring notes
 

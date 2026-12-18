@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Send one pulse through two DELAYs: out[t] = in[t−2]. Program D = 1,0,0,0,0,0,0,0 and read Y.
+Shift a pulse two ticks: click D and program the per-tick waveform 1,0,0,0,0,0,0,0 (not a held scalar). Chain two DELAY parts so Y[t] = D[t−2], then press Run and look for the 1 at tick 2.
 
 ## What it teaches
 

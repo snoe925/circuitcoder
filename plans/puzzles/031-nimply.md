@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Y = A∧¬B (A but not B). Build from NOT + AND.
+NIMPLY is “A but not B”: Y is 1 only when A is high and B is low. Invert B with the NOT, AND that with A, and send the AND to Y.
 
 ## Truth table
 
@@ -88,7 +88,7 @@ The reference uses 2 gates (NOT ×1 · AND ×1), matching par 2. Any solution wi
 
 ## In-game hint draft
 
-> Y = A∧¬B (A but not B). Build from NOT + AND.
+> NIMPLY is “A but not B”: Y is 1 only when A is high and B is low. Invert B with the NOT, AND that with A, and send the AND to Y.
 
 ## Authoring notes
 

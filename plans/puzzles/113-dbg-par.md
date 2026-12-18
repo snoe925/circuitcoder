@@ -19,7 +19,7 @@
 
 ## The challenge
 
-The XOR chain is right but a stray NOT flips the answer. Delete it and rewire.
+P should be even/odd parity of A,B,C,D via XOR (P = A⊕B⊕C⊕D). The XOR chain is present but every answer is flipped. Fix the existing bench — remove the stray inversion; do not rebuild the chain from scratch.
 
 ## Truth table
 
@@ -64,7 +64,7 @@ Read the live expression on the bench and compare it with the target. Look for a
 
 ### 3. Make the smallest fix
 
-The XOR chain is right but a stray NOT flips the answer. Delete it and rewire.
+P should be even/odd parity of A,B,C,D via XOR (P = A⊕B⊕C⊕D). The XOR chain is present but every answer is flipped. Fix the existing bench — remove the stray inversion; do not rebuild the chain from scratch.
 
 ## Bench at start (debug level)
 
@@ -83,7 +83,7 @@ The level loads with these parts already placed:
 
 ### What is wrong
 
-The XOR chain is right but a stray NOT flips the answer. Delete it and rewire.
+P should be even/odd parity of A,B,C,D via XOR (P = A⊕B⊕C⊕D). The XOR chain is present but every answer is flipped. Fix the existing bench — remove the stray inversion; do not rebuild the chain from scratch.
 
 ## Reference solution (par)
 
@@ -113,7 +113,7 @@ The reference uses 3 gates (XOR ×3), matching par 3. Any solution with at most 
 
 ## In-game hint draft
 
-> The XOR chain is right but a stray NOT flips the answer. Delete it and rewire.
+> P should be even/odd parity of A,B,C,D via XOR (P = A⊕B⊕C⊕D). The XOR chain is present but every answer is flipped. Fix the existing bench — remove the stray inversion; do not rebuild the chain from scratch.
 
 ## Authoring notes
 

@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Pump runs when (water high AND NOT in service) OR test switch.
+Pump Y runs when water is high (H) and the unit is not in service mode (M), or when the test switch T is on. “High and not in service” needs NOT on M then AND with H; “or test” is inclusive OR. Invert M, AND with H, OR with T into Y. Reinforced: Y = (H ∧ ¬M) ∨ T.
 
 ## Truth table
 
@@ -100,7 +100,7 @@ The reference uses 3 gates (NOT ×1 · AND ×1 · OR ×1), matching par 3. Any s
 
 ## In-game hint draft
 
-> Pump runs when (water high AND NOT in service) OR test switch.
+> Pump Y runs when water is high (H) and the unit is not in service mode (M), or when the test switch T is on. “High and not in service” needs NOT on M then AND with H; “or test” is inclusive OR. Invert M, AND with H, OR with T into Y. Reinforced: Y = (H ∧ ¬M) ∨ T.
 
 ## Authoring notes
 

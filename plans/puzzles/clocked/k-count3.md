@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Synchronous trick: every flop shares CLK; T0=HI, T1=Q0, T2=Q0∧Q1 (one AND). Each count held 2 ticks — read the staircase.
+Synchronous 3-bit counter: all TFFs share CLK (rising edges on odd ticks). Toggle HI to 1; enable T0=HI, T1=Q0, T2=Q0∧Q1 (one AND). Press Run and read the Q2 Q1 Q0 staircase — each count holds for two ticks.
 
 ## What it teaches
 

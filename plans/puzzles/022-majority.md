@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Y = 1 when at least two of A, B, C are 1. Check all three pairs — (A∧B), (A∧C), (B∧C) — and chain two 2-input ORs to combine them.
+Y should be 1 when at least two of A, B, and C are 1 — a 2-of-3 vote. AND each pair (A∧B, A∧C, B∧C), then OR those three pair-results together into Y (chain two 2-input ORs).
 
 ## Truth table
 

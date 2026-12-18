@@ -19,7 +19,7 @@
 
 ## The challenge
 
-The task needs OR but an AND sits on the bench, fully wired. Swap the gate.
+Y must be the OR of A and B. The prefilled circuit is fully wired but fails rows where only one input is high. Fix the existing bench — swap or replace what is wrong instead of rebuilding from scratch.
 
 ## Truth table
 
@@ -52,7 +52,7 @@ Read the live expression on the bench and compare it with the target. Look for a
 
 ### 3. Make the smallest fix
 
-The task needs OR but an AND sits on the bench, fully wired. Swap the gate.
+Y must be the OR of A and B. The prefilled circuit is fully wired but fails rows where only one input is high. Fix the existing bench — swap or replace what is wrong instead of rebuilding from scratch.
 
 ## Bench at start (debug level)
 
@@ -68,7 +68,7 @@ The level loads with these parts already placed:
 
 ### What is wrong
 
-The task needs OR but an AND sits on the bench, fully wired. Swap the gate.
+Y must be the OR of A and B. The prefilled circuit is fully wired but fails rows where only one input is high. Fix the existing bench — swap or replace what is wrong instead of rebuilding from scratch.
 
 ### Target expression
 
@@ -104,7 +104,7 @@ The reference uses 1 gate (OR ×1), matching par 1. Any solution with at most 1 
 
 ## In-game hint draft
 
-> The task needs OR but an AND sits on the bench, fully wired. Swap the gate.
+> Y must be the OR of A and B. The prefilled circuit is fully wired but fails rows where only one input is high. Fix the existing bench — swap or replace what is wrong instead of rebuilding from scratch.
 
 ## Authoring notes
 

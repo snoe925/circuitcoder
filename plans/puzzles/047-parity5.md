@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Odd parity over 5 bits. Four XORs (32 test cases).
+Odd parity over five bits A–E: P is 1 when an odd number of them are high (32 test rows). Extend the XOR chain one more hop. First move: start folding with XOR(A, B).
 
 ## Truth table
 
@@ -73,7 +73,7 @@ De Morgan duality and XOR parity chains. Parity is associative, so a chain of XO
 
 ### 1. Read the target
 
-The briefing states the target: *Odd parity over 5 bits. Four XORs (32 test cases).*
+The briefing states the target: *Odd parity over five bits A–E: P is 1 when an odd number of them are high (32 test rows). Extend the XOR chain one more hop. First move: start folding with XOR(A, B).*
 
 ### 2. Plan the gate count
 
@@ -118,7 +118,7 @@ The reference uses 4 gates (XOR ×4), matching par 4. Any solution with at most 
 
 ## In-game hint draft
 
-> Odd parity over 5 bits. Four XORs (32 test cases).
+> Odd parity over five bits A–E: P is 1 when an odd number of them are high (32 test rows). Extend the XOR chain one more hop. First move: start folding with XOR(A, B).
 
 ## Authoring notes
 

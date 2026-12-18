@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Upper-right bar: on for {0,1,2,3,4,7,8,9}. B=¬x ∨ ¬y∧¬z ∨ y∧z.
+Drive segment b — the upper-right bar. Inputs wxyz encode BCD 0–9; 10–15 are don't-cares. Use Hint: Karnaugh map for the SOP cover, then share ¬x, ¬y, and ¬z before wiring the AND/OR tree.
 
 ## Truth table
 
@@ -103,7 +103,7 @@ The reference uses 7 gates (NOT ×3 · AND ×2 · OR ×2), matching par 7. Any s
 
 ## In-game hint draft
 
-> Upper-right bar: on for {0,1,2,3,4,7,8,9}. B=¬x ∨ ¬y∧¬z ∨ y∧z.
+> Drive segment b — the upper-right bar. Inputs wxyz encode BCD 0–9; 10–15 are don't-cares. Use Hint: Karnaugh map for the SOP cover, then share ¬x, ¬y, and ¬z before wiring the AND/OR tree.
 
 ## Authoring notes
 

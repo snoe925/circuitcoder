@@ -19,7 +19,7 @@
 
 ## The challenge
 
-An OR gate is 0 only when BOTH A and B are 0 — i.e. when both ¬A and ¬B are 1. Invert A with a tied NAND, invert B with a tied NAND, then feed both into a third NAND! (See the De Morgan's Laws hint below.)
+Build OR from three NANDs using De Morgan: invert A, invert B, then NAND those two inverted signals. Place a tied NAND on A, a tied NAND on B, and feed both results into a third NAND into Y.
 
 ## Truth table
 

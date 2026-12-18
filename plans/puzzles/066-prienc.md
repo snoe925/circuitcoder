@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Highest live input wins: Y1=I3∨I2, Y0=I3∨(¬I2∧I1).
+A priority encoder still outputs a 2-bit code on Y1 Y0, but when several of I3..I0 are high the highest index wins (I3 > I2 > I1 > I0). First move: build Y1 the easy way — OR I3 with I2 — then tackle the gated term on Y0.
 
 ## Truth table
 
@@ -107,7 +107,7 @@ The reference uses 4 gates (OR ×2 · NOT ×1 · AND ×1), matching par 4. Any s
 
 ## In-game hint draft
 
-> Highest live input wins: Y1=I3∨I2, Y0=I3∨(¬I2∧I1).
+> A priority encoder still outputs a 2-bit code on Y1 Y0, but when several of I3..I0 are high the highest index wins (I3 > I2 > I1 > I0). First move: build Y1 the easy way — OR I3 with I2 — then tackle the gated term on Y0.
 
 ## Authoring notes
 

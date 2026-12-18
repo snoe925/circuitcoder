@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Walk sign = button pressed AND no traffic: Y = B∧¬T.
+Walk sign Y lights only when the pedestrian button B is pressed and there is no traffic (T). “Button and not traffic” → AND with a NOT on T. Invert T, AND with B, wire to Y. Reinforced: Y = B ∧ ¬T.
 
 ## Truth table
 
@@ -95,7 +95,7 @@ The reference uses 2 gates (NOT ×1 · AND ×1), matching par 2. Any solution wi
 
 ## In-game hint draft
 
-> Walk sign = button pressed AND no traffic: Y = B∧¬T.
+> Walk sign Y lights only when the pedestrian button B is pressed and there is no traffic (T). “Button and not traffic” → AND with a NOT on T. Invert T, AND with B, wire to Y. Reinforced: Y = B ∧ ¬T.
 
 ## Authoring notes
 

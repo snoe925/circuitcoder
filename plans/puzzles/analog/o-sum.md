@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Two 10k inputs, one 10k back: Out = −(Va+Vb). Superposition you can touch.
+Inverting summer: Out = −(Va+Vb). Three matched 10k resistors — one from Va to −, one from Vb to −, one from OUT to − — and + tied to GND. Click resistors to step 1k→10k→100k (leave all at 10k). First move: place the OPAMP and ground +. Both sources are already ground-referenced; probe OUT.
 
 ## What it teaches
 

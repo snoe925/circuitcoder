@@ -19,7 +19,7 @@
 
 ## The challenge
 
-A∨B = ¬(¬A∧¬B). Two input NOTs, one AND, one output NOT.
+Make Y behave like OR — high when A or B (or both) is high — without using an OR gate. De Morgan's trick: flip the combine (AND instead of OR), negate both inputs, then negate the result. First move: place two NOTs and invert A and B.
 
 ## Truth table
 
@@ -105,7 +105,7 @@ The reference uses 4 gates (NOT ×3 · AND ×1), matching par 4. Any solution wi
 
 ## In-game hint draft
 
-> A∨B = ¬(¬A∧¬B). Two input NOTs, one AND, one output NOT.
+> Make Y behave like OR — high when A or B (or both) is high — without using an OR gate. De Morgan's trick: flip the combine (AND instead of OR), negate both inputs, then negate the result. First move: place two NOTs and invert A and B.
 
 ## Authoring notes
 

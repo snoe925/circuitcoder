@@ -17,7 +17,7 @@
 
 ## The challenge
 
-One wire to start: connect the CLK terminal to the Y probe, then run. The clock starts low and rises on odd ticks — watch the Y lane copy it.
+Learn the clocked bench: period-2 CLK starts low and rises on odd ticks (1, 3, 5…). Connect CLK straight to the Y probe, then press Run (or scrub the transport) and watch the Y lane copy 0,1,0,1…
 
 ## What it teaches
 

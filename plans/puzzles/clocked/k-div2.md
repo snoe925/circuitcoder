@@ -17,7 +17,7 @@
 
 ## The challenge
 
-A T flop with T tied HIGH toggles every edge: the fundamental divider. Toggle input HI to 1 and leave it as your logic-high.
+Divide CLK by two with a TFF: it toggles when T=1 on each rising edge. HI is a logic-high terminal — click it and toggle to 1, wire HI→T and CLK→clock, probe Q, then press Run for 0,1,1,0,0,1,1,0…
 
 ## What it teaches
 

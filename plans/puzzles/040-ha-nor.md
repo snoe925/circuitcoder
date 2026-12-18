@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Sum via 6-NOR XOR, carry via NOR-built AND (3). Outputs S,C.
+Half-add A and B with NOR only: sum S is XOR, carry C is AND (par 9). Reminder: tied-input NOR = NOT; OR is NOR then that NOT; AND inverts both inputs and NORs them. First move: grow the six-NOR XOR for S, then spend three more NORs on AND(A,B) for C — share the input inverters if you can.
 
 ## Truth table
 
@@ -109,7 +109,7 @@ The reference uses 9 gates (NOR ×9), matching par 9. Any solution with at most 
 
 ## In-game hint draft
 
-> Sum via 6-NOR XOR, carry via NOR-built AND (3). Outputs S,C.
+> Half-add A and B with NOR only: sum S is XOR, carry C is AND (par 9). Reminder: tied-input NOR = NOT; OR is NOR then that NOT; AND inverts both inputs and NORs them. First move: grow the six-NOR XOR for S, then spend three more NORs on AND(A,B) for C — share the input inverters if you can.
 
 ## Authoring notes
 

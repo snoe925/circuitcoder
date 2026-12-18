@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Lower-left bar: on for {0,2,6,8}. E=(¬x∧¬z) ∨ (y∧¬z).
+Drive segment e — the lower-left bar (on for 0, 2, 6, 8). wxyz are BCD 0–9; codes 10–15 are don't-cares. Hint: Karnaugh map yields two products that both need ¬z — share ¬x and ¬z first.
 
 ## Truth table
 
@@ -99,7 +99,7 @@ The reference uses 5 gates (NOT ×2 · AND ×2 · OR ×1), matching par 5. Any s
 
 ## In-game hint draft
 
-> Lower-left bar: on for {0,2,6,8}. E=(¬x∧¬z) ∨ (y∧¬z).
+> Drive segment e — the lower-left bar (on for 0, 2, 6, 8). wxyz are BCD 0–9; codes 10–15 are don't-cares. Hint: Karnaugh map yields two products that both need ¬z — share ¬x and ¬z first.
 
 ## Authoring notes
 

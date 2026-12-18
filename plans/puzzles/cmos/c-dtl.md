@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 10 of 12 |
+| **Level** | 10 of 15 |
 | **ID** | `c-dtl` |
 | **Chapter** | CMOS Lab |
 | **Tag** | History |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Diode-transistor logic, the 1960s: diode AND (output node pulled to VDD through a resistor) into an NPN inverter (collector pulled to VDD through a second resistor, emitter to GND).
+DTL NAND: diode AND into an NPN inverter. Diodes: K on A/B, anodes at mid M with RESISTOR M←VDD. NPN: pin G (base) from M, collector A at Y with second RESISTOR Y←VDD, emitter B to GND. Resistors prevent FLOAT; a collector–emitter short to VDD/GND with no resistor is SHORT.
 
 ## What it teaches
 

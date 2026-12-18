@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Build the 4-NAND XOR, then invert its output with a tied NAND.
+Make Y an XNOR of A and B — high when the inputs match — using only NAND gates (budget 5). A tied-input NAND is a NOT, so you can invert anything you build. Start by assembling the classic 4-NAND XOR of A and B; the fifth NAND inverts that XOR into XNOR.
 
 ## Truth table
 
@@ -99,7 +99,7 @@ The reference uses 5 gates (NAND ×5), matching par 5. Any solution with at most
 
 ## In-game hint draft
 
-> Build the 4-NAND XOR, then invert its output with a tied NAND.
+> Make Y an XNOR of A and B — high when the inputs match — using only NAND gates (budget 5). A tied-input NAND is a NOT, so you can invert anything you build. Start by assembling the classic 4-NAND XOR of A and B; the fifth NAND inverts that XOR into XNOR.
 
 ## Authoring notes
 

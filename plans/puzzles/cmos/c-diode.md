@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 9 of 12 |
+| **Level** | 9 of 15 |
 | **ID** | `c-diode` |
 | **Chapter** | CMOS Lab |
 | **Tag** | History |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Before transistors did logic: two diodes with cathodes on A,B, output pulled up to VDD through a resistor. Any low input drags Y down. Y=A∧B with zero transistors.
+Diode AND with zero transistors: two diodes, cathodes K on inputs A and B, anodes A joined at Y; RESISTOR from VDD to Y so highs are defined. Any low input conducts and drags Y down. Skip the resistor and Y floats amber when both inputs are high. Never short VDD to GND.
 
 ## What it teaches
 

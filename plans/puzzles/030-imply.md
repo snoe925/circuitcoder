@@ -19,7 +19,7 @@
 
 ## The challenge
 
-A→B is 0 only when A=1 and B=0. Build ¬A∨B from NOT + OR.
+Implication A→B fails only when A is 1 and B is 0; otherwise Y stays 1. Build ¬A∨B: invert A with the NOT, then OR that with B and wire the result to Y.
 
 ## Truth table
 
@@ -88,7 +88,7 @@ The reference uses 2 gates (NOT ×1 · OR ×1), matching par 2. Any solution wit
 
 ## In-game hint draft
 
-> A→B is 0 only when A=1 and B=0. Build ¬A∨B from NOT + OR.
+> Implication A→B fails only when A is 1 and B is 0; otherwise Y stays 1. Build ¬A∨B: invert A with the NOT, then OR that with B and wire the result to Y.
 
 ## Authoring notes
 

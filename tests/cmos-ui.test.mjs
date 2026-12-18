@@ -7,6 +7,7 @@ describe("CMOS geometry", () => {
   it("pin sets per kind", () => {
     assert.deepEqual(devicePins("NMOS"), ["G", "A", "B"]);
     assert.deepEqual(devicePins("NPN"), ["G", "A", "B"]);
+    assert.deepEqual(devicePins("TUBE"), ["G", "A", "B"]);
     assert.deepEqual(devicePins("DIODE"), ["A", "K"]);
     assert.deepEqual(devicePins("PROBE"), ["A"]);
     for (const k of ["PULLUP", "VDD", "GND", "IN"]) assert.deepEqual(devicePins(k), ["Y"]);
@@ -37,6 +38,23 @@ describe("buildEngineNet", () => {
     assert.equal(endpointNet["a:Y"], endpointNet["n:G"]);
     assert.notEqual(endpointNet["n:A"], endpointNet["n:G"]);
     assert.equal(net.devices.n.gate, endpointNet["a:Y"]);
+  });
+
+  it("maps TUBE pins to grid/plate/cathode", () => {
+    const devices = {
+      a: { id: "a", kind: "IN", x: 0, y: 0 },
+      t: { id: "t", kind: "TUBE", x: 0, y: 0 },
+      g: { id: "g", kind: "GND", x: 0, y: 0 },
+    };
+    const segs = {
+      s1: { id: "s1", from: { dev: "a", pin: "Y" }, to: { dev: "t", pin: "G" } },
+      s2: { id: "s2", from: { dev: "t", pin: "B" }, to: { dev: "g", pin: "Y" } },
+    };
+    const { net, endpointNet } = buildEngineNet(devices, segs);
+    assert.equal(net.devices.t.kind, "TUBE");
+    assert.equal(net.devices.t.grid, endpointNet["a:Y"]);
+    assert.equal(net.devices.t.cathode, endpointNet["g:Y"]);
+    assert.equal(net.devices.t.plate, endpointNet["t:A"]);
   });
 
   it("built inverter netlist inverts", () => {

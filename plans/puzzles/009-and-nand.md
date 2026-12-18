@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Since NAND is NOT-AND, flipping a NAND's output gives you AND back! Wire A and B into a first NAND, then invert its output using a second tied-input NAND (your NOT-from-NAND trick).
+Recover AND from NAND: NAND is already ¬(A∧B), so invert that result once more. Wire A and B into a first NAND, then invert its output with a second NAND whose inputs are tied together (the NOT-from-NAND trick).
 
 ## Truth table
 

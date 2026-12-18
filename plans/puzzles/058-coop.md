@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Door opens at dawn AND (not raining OR manual): Y=D∧(¬R∨M).
+Coop door Y opens at dawn (D) when it is not raining (R), or when someone uses the manual override M — still only at dawn. “Dawn and (not rain or manual)” → NOT on R, OR with M, AND with D. Invert R first, then build the rest. Reinforced: Y = D ∧ (¬R ∨ M).
 
 ## Truth table
 
@@ -100,7 +100,7 @@ The reference uses 3 gates (NOT ×1 · OR ×1 · AND ×1), matching par 3. Any s
 
 ## In-game hint draft
 
-> Door opens at dawn AND (not raining OR manual): Y=D∧(¬R∨M).
+> Coop door Y opens at dawn (D) when it is not raining (R), or when someone uses the manual override M — still only at dawn. “Dawn and (not rain or manual)” → NOT on R, OR with M, AND with D. Invert R first, then build the rest. Reinforced: Y = D ∧ (¬R ∨ M).
 
 ## Authoring notes
 

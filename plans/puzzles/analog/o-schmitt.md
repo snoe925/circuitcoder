@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Positive feedback to + (1k in, 10k back, − grounded): the trip points split to ∓1.1V. Static extremes checked here — open the transfer plot to see the loop.
+Schmitt trigger (positive feedback / hysteresis). − is grounded; Vin feeds + through 1k; 10k feedback goes from OUT to + (not −). Click resistors to step 1k→10k→100k. First move: place the OPAMP and wire − to a GND symbol. Vin is already ground-referenced. Probe OUT — extremes slam to ±11 V.
 
 ## What it teaches
 

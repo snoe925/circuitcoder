@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Motion passes with a 2-of-3 majority AND no veto: reuse the majority pattern, then AND with ¬V.
+Motion Y passes when at least two of voters A, B, C say yes, and there is no veto V. Reuse a 2-of-3 majority (pair ANDs OR’d together), then AND with ¬V. Build the three pairwise ANDs, OR them into a majority bit, invert V, AND into Y. Reinforced: Y = maj(A,B,C) ∧ ¬V.
 
 ## Truth table
 
@@ -115,7 +115,7 @@ The reference uses 7 gates (AND ×4 · OR ×2 · NOT ×1), matching par 7. Any s
 
 ## In-game hint draft
 
-> Motion passes with a 2-of-3 majority AND no veto: reuse the majority pattern, then AND with ¬V.
+> Motion Y passes when at least two of voters A, B, C say yes, and there is no veto V. Reuse a 2-of-3 majority (pair ANDs OR’d together), then AND with ¬V. Build the three pairwise ANDs, OR them into a majority bit, invert V, AND into Y. Reinforced: Y = maj(A,B,C) ∧ ¬V.
 
 ## Authoring notes
 

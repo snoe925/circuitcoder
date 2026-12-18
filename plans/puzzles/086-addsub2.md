@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Half-subtract bit0, full-subtract bit1 with the borrow chained.
+Subtract two 2-bit unsigned numbers: A − B. Outputs D1,D0 are the difference (D1 MSB, D0 LSB); Bout is 1 when A < B (final borrow). Chain a half-subtractor on the LSB (a0−b0), then a full-subtractor on the MSB using that borrow. Start with a0⊕b0 for D0.
 
 ## Truth table
 
@@ -52,7 +52,7 @@ Arithmetic blocks: comparators, adders, subtractors, incrementers, and multiplie
 
 ### 1. Read the target
 
-The briefing states the target: *Half-subtract bit0, full-subtract bit1 with the borrow chained.*
+The briefing states the target: *Subtract two 2-bit unsigned numbers: A − B. Outputs D1,D0 are the difference (D1 MSB, D0 LSB); Bout is 1 when A < B (final borrow). Chain a half-subtractor on the LSB (a0−b0), then a full-subtractor on the MSB using that borrow. Start with a0⊕b0 for D0.*
 
 ### 2. Plan the gate count
 
@@ -108,7 +108,7 @@ The reference uses 10 gates (XOR ×3 · NOT ×3 · AND ×3 · OR ×1), matching 
 
 ## In-game hint draft
 
-> Half-subtract bit0, full-subtract bit1 with the borrow chained.
+> Subtract two 2-bit unsigned numbers: A − B. Outputs D1,D0 are the difference (D1 MSB, D0 LSB); Bout is 1 when A < B (final borrow). Chain a half-subtractor on the LSB (a0−b0), then a full-subtractor on the MSB using that borrow. Start with a0⊕b0 for D0.
 
 ## Authoring notes
 

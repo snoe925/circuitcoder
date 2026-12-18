@@ -19,7 +19,7 @@
 
 ## The challenge
 
-A−B−Bin: S=A⊕B⊕Bin, Bout=(¬A∧B)∨(¬(A⊕B)∧Bin). Hint: compute T=A⊕B first.
+Full subtractor: A − B − Bin. Output S is the difference bit (A⊕B⊕Bin). Bout is the outgoing borrow to the next higher bit. First move: compute T = A⊕B with one XOR — that intermediate feeds both S and the borrow logic.
 
 ## Truth table
 
@@ -102,7 +102,7 @@ The reference uses 7 gates (XOR ×2 · NOT ×2 · AND ×2 · OR ×1), matching p
 
 ## In-game hint draft
 
-> A−B−Bin: S=A⊕B⊕Bin, Bout=(¬A∧B)∨(¬(A⊕B)∧Bin). Hint: compute T=A⊕B first.
+> Full subtractor: A − B − Bin. Output S is the difference bit (A⊕B⊕Bin). Bout is the outgoing borrow to the next higher bit. First move: compute T = A⊕B with one XOR — that intermediate feeds both S and the borrow logic.
 
 ## Authoring notes
 

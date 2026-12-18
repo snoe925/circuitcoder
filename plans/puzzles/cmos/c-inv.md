@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 5 of 12 |
+| **Level** | 5 of 15 |
 | **ID** | `c-inv` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Classic |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-The 2-transistor classic: PMOS pulls Y to VDD when A=0, NMOS pulls Y to GND when A=1. No resistor needed — one side is always driving.
+CMOS inverter — no resistor. PMOS pulls Y up to VDD when A=0; NMOS pulls Y down to GND when A=1. Both gates G tie to input A. Channel ends A/B: PMOS between VDD and Y, NMOS between Y and GND. Complementary drive prevents FLOAT; both on at once would SHORT.
 
 ## What it teaches
 

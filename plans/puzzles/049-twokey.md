@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Launch needs both keys turned: Y = A∧B.
+Missile launch needs both keys turned at once — key A and key B. In English, “both … and …” becomes AND. Place one AND gate, wire A and B into its inputs, and send the output to Y. Reinforced: Y = A ∧ B.
 
 ## Truth table
 
@@ -94,7 +94,7 @@ The reference uses 1 gate (AND ×1), matching par 1. Any solution with at most 1
 
 ## In-game hint draft
 
-> Launch needs both keys turned: Y = A∧B.
+> Missile launch needs both keys turned at once — key A and key B. In English, “both … and …” becomes AND. Place one AND gate, wire A and B into its inputs, and send the output to Y. Reinforced: Y = A ∧ B.
 
 ## Authoring notes
 

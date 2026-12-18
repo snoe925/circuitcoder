@@ -19,7 +19,7 @@
 
 ## The challenge
 
-1:2 DEMUX: NOT→1, each AND→3. Inputs D,S.
+Steer data D onto Y0 or Y1 with select S, using only NOR (par 7). Y0 gets D when S=0; Y1 gets D when S=1 — two steered ANDs, no OR. Tied-input NOR is your NOT; AND is De Morgan’s dual: invert both inputs, then NOR. First move: make ¬S with NOR(S,S), then build D∧¬S for Y0 and D∧S for Y1.
 
 ## Truth table
 
@@ -107,7 +107,7 @@ The reference uses 7 gates (NOR ×7), matching par 7. Any solution with at most 
 
 ## In-game hint draft
 
-> 1:2 DEMUX: NOT→1, each AND→3. Inputs D,S.
+> Steer data D onto Y0 or Y1 with select S, using only NOR (par 7). Y0 gets D when S=0; Y1 gets D when S=1 — two steered ANDs, no OR. Tied-input NOR is your NOT; AND is De Morgan’s dual: invert both inputs, then NOR. First move: make ¬S with NOR(S,S), then build D∧¬S for Y0 and D∧S for Y1.
 
 ## Authoring notes
 

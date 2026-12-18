@@ -162,8 +162,9 @@
       <h3>CMOS Lab cheat-sheet</h3>
       <ul class="cheat">
         <li><b>NMOS</b> connects when gate=1 · <b>PMOS</b> connects when gate=0 — pins are labeled <b>G</b> (gate) and <b>A/B</b> (channel ends)</li>
-        <li><b>Diode</b> anode <b>A</b> / cathode <b>K</b> · <b>resistor</b> holds weakly — wire one end to a rail yourself</li>
-        <li>Amber dashed wires are <b>floating (?)</b> — complete the path. Red means <b>SHORT</b>: VDD meets GND.</li>
+        <li><b>NPN</b> / <b>TUBE</b> conduct when control pin <b>G</b> is 1 (base / grid) — <b>A</b> is collector/plate, <b>B</b> is emitter/cathode</li>
+        <li><b>Diode</b> anode <b>A</b> / cathode <b>K</b> · join anodes + pull-up for AND · join cathodes + pull-down for OR (Usagi NOR front-end)</li>
+        <li><b>Resistor</b> holds weakly — wire one end to a rail yourself. Amber dashed wires are <b>floating (?)</b>; red means <b>SHORT</b>: VDD meets GND.</li>
       </ul>
       <h3>Op-Amp Lab cheat-sheet</h3>
       <ul class="cheat">

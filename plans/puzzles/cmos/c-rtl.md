@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 4 of 12 |
+| **Level** | 4 of 15 |
 | **ID** | `c-rtl` |
 | **Chapter** | CMOS Lab |
 | **Tag** | RTL |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Pull Y up to VDD through a resistor, then drag it down with an NMOS gated by A. Y=¬A — and see what happens if you leave the resistor's top end dangling (FLOAT!).
+RTL inverter: RESISTOR from VDD to Y (pull-up), NMOS channel from Y to GND with input A on gate G. When G=1 the NMOS wins and Y=0; when G=0 the resistor holds Y=1. Leave the resistor off VDD and Y goes amber FLOAT. Do not wire VDD straight through the channel to GND with no resistor — SHORT.
 
 ## What it teaches
 

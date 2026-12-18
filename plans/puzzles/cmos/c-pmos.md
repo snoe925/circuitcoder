@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 3 of 12 |
+| **Level** | 3 of 15 |
 | **ID** | `c-pmos` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Transistor |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-A PMOS is the mirror: it connects only when the gate is 0. Wire VDD through the PMOS to Y, with a resistor from Y down to GND. Expect Y=1 exactly when A=0.
+A PMOS conducts between channel ends A and B only when gate G is 0. Pass VDD through the PMOS to Y, with a RESISTOR from Y down to GND so open-switch Y is 0 (else FLOAT). Y should be 1 exactly when A=0. Avoid SHORT: VDD must not meet GND hard.
 
 ## What it teaches
 

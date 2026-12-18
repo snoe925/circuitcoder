@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Opens on code (A AND B) or code (C without B): Y=(A∧B)∨(C∧¬B).
+Safe unlock Y accepts code A-and-B, or code C-without-B. “Without B” means C and NOT B. Build two AND paths — (A ∧ B) and (C ∧ ¬B) — then OR them into Y. Invert B first so the second code can use ¬B. Reinforced: Y = (A ∧ B) ∨ (C ∧ ¬B).
 
 ## Truth table
 
@@ -102,7 +102,7 @@ The reference uses 4 gates (NOT ×1 · AND ×2 · OR ×1), matching par 4. Any s
 
 ## In-game hint draft
 
-> Opens on code (A AND B) or code (C without B): Y=(A∧B)∨(C∧¬B).
+> Safe unlock Y accepts code A-and-B, or code C-without-B. “Without B” means C and NOT B. Build two AND paths — (A ∧ B) and (C ∧ ¬B) — then OR them into Y. Invert B first so the second code can use ¬B. Reinforced: Y = (A ∧ B) ∨ (C ∧ ¬B).
 
 ## Authoring notes
 

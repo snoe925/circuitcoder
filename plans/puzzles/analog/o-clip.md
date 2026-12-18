@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Same ×11 amp as before, but drive it with 2V: the math says 22, the rails say ±11. Design on the edge — verify it clips exactly.
+Clipping lab — same non-inverting ×11 as before (1k −→GND, 10k OUT→−, Vin on +), but 2 V in wants 22 V and the rails say ±11 V. Click resistors to step 1k→10k→100k. First move: place the OPAMP and wire Vin (P) to +. The source is already ground-referenced. Probe OUT and watch saturation break V+ ≈ V−.
 
 ## What it teaches
 

@@ -18,6 +18,7 @@ import { fitStage as fitStageTo } from "./stage-scale.js";
 
 export const CMOS_SIZE = {
   NMOS: { w: 84, h: 104 }, PMOS: { w: 84, h: 104 }, NPN: { w: 84, h: 104 },
+  TUBE: { w: 84, h: 104 },
   DIODE: { w: 84, h: 52 }, RESISTOR: { w: 84, h: 44 },
   VDD: { w: 92, h: 52 }, GND: { w: 92, h: 52 }, IN: { w: 92, h: 52 }, PROBE: { w: 92, h: 52 },
 };
@@ -25,7 +26,7 @@ export const CMOS_SIZE = {
 const W = 960, H = 540, PIN_R = 12;
 
 export function devicePins(kind) {
-  if (kind === "NMOS" || kind === "PMOS" || kind === "NPN") return ["G", "A", "B"];
+  if (kind === "NMOS" || kind === "PMOS" || kind === "NPN" || kind === "TUBE") return ["G", "A", "B"];
   if (kind === "DIODE") return ["A", "K"];
   if (kind === "RESISTOR") return ["A", "B"];
   if (kind === "PROBE") return ["A"];
@@ -44,6 +45,11 @@ export function pinRole(kind, pin) {
     if (pin === "A") return "collector (top)";
     if (pin === "B") return "emitter (bottom)";
   }
+  if (kind === "TUBE") {
+    if (pin === "G") return "grid";
+    if (pin === "A") return "plate (top)";
+    if (pin === "B") return "cathode (bottom)";
+  }
   if (kind === "DIODE") return pin === "A" ? "anode A" : "cathode K";
   if (kind === "RESISTOR") return `end ${pin}`;
   if (kind === "PROBE") return "probe input";
@@ -53,7 +59,7 @@ export function pinRole(kind, pin) {
 /** Pin anchor in device-local coords (center of the 24px hit target). */
 export function pinAnchor(kind, pin) {
   const { w, h } = CMOS_SIZE[kind];
-  if (kind === "NMOS" || kind === "PMOS" || kind === "NPN") {
+  if (kind === "NMOS" || kind === "PMOS" || kind === "NPN" || kind === "TUBE") {
     if (pin === "G") return { x: 0, y: h / 2 };
     if (pin === "A") return { x: w / 2, y: 0 };
     return { x: w / 2, y: h };
@@ -109,6 +115,9 @@ export function buildEngineNet(devices, segs) {
       case "NPN":
         net.devices[d.id] = { id: d.id, kind: "NPN", base: t("G"), c: t("A"), e: t("B") };
         break;
+      case "TUBE":
+        net.devices[d.id] = { id: d.id, kind: "TUBE", grid: t("G"), plate: t("A"), cathode: t("B") };
+        break;
       case "DIODE":
         net.devices[d.id] = { id: d.id, kind: "DIODE", anode: t("A"), cathode: t("K") };
         break;
@@ -136,6 +145,22 @@ function mosArt(kind) {
     + `<path d="M${cx - 8} ${mid - 13}V${mid + 13}" stroke="#e8eefc" stroke-width="3"/>`
     + bubble + arrow + `</svg>`;
 }
+/** Classic triode envelope: plate (top), grid (left), cathode (bottom). */
+function tubeArt() {
+  const { w, h } = CMOS_SIZE.TUBE;
+  const cx = w / 2, mid = h / 2 + 6; // sit below the title so the envelope clears it
+  const r = 24;
+  return `<svg class="cdev-art" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">`
+    + `<circle cx="${cx}" cy="${mid}" r="${r}" fill="#16213c" stroke="#e8eefc" stroke-width="2"/>`
+    + `<path d="M0 ${mid}H${cx - r}" stroke="#8ea2c8" stroke-width="2"/>`
+    + `<path d="M${cx} 0V${mid - r}" stroke="#8ea2c8" stroke-width="2"/>`
+    + `<path d="M${cx} ${mid + r}V${h}" stroke="#8ea2c8" stroke-width="2"/>`
+    + `<path d="M${cx - 12} ${mid - 12}H${cx + 12}" stroke="#e8eefc" stroke-width="3"/>`
+    + `<path d="M${cx - 14} ${mid}H${cx + 8}" stroke="#e8eefc" stroke-width="2" stroke-dasharray="3 3"/>`
+    + `<path d="M${cx - 10} ${mid + 12}H${cx + 10}" stroke="#e8eefc" stroke-width="3"/>`
+    + `<path d="M${cx - 6} ${mid + 12}V${mid + 17}H${cx + 6}V${mid + 12}" fill="none" stroke="#8ea2c8" stroke-width="1.5"/>`
+    + `</svg>`;
+}
 function diodeArt() {
   const { w, h } = CMOS_SIZE.DIODE;
   return `<svg class="cdev-art" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">`
@@ -158,6 +183,8 @@ function deviceInner(dev, lamp) {
   switch (dev.kind) {
     case "NMOS": case "PMOS": case "NPN":
       return `<div class="node-title">${dev.kind}</div>${mosArt(dev.kind)}`;
+    case "TUBE":
+      return `<div class="node-title">TUBE</div>${tubeArt()}`;
     case "DIODE":
       return `<div class="node-title">DIODE</div>${diodeArt()}`;
     case "RESISTOR":

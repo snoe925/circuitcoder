@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Beep when the door is open AND (it's night OR long open).
+Fridge beep Y sounds when the door is open (D) and either it is night (N) or the door has been open a long time (T). “Door open and (night or long-open)” → OR the two reasons, AND with D. OR N with T, AND with D into Y. Reinforced: Y = D ∧ (N ∨ T).
 
 ## Truth table
 
@@ -99,7 +99,7 @@ The reference uses 2 gates (OR ×1 · AND ×1), matching par 2. Any solution wit
 
 ## In-game hint draft
 
-> Beep when the door is open AND (it's night OR long open).
+> Fridge beep Y sounds when the door is open (D) and either it is night (N) or the door has been open a long time (T). “Door open and (night or long-open)” → OR the two reasons, AND with D. OR N with T, AND with D into Y. Reinforced: Y = D ∧ (N ∨ T).
 
 ## Authoring notes
 

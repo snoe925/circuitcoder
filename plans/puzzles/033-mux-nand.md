@@ -19,7 +19,7 @@
 
 ## The challenge
 
-2:1 MUX from NANDs only: NOT→1, each AND→2, the OR→3. Inputs A,B,S.
+Build a 2:1 multiplexer: Y equals A when S is 0 and B when S is 1, using only NAND gates (budget 8). Think of the usual NOT–AND–OR mux, then replace each gate with NAND equivalents — a tied NAND is NOT, and NAND+NAND can make AND or OR via De Morgan. First invent ¬S with a tied NAND on S.
 
 ## Truth table
 
@@ -107,7 +107,7 @@ The reference uses 8 gates (NAND ×8), matching par 8. Any solution with at most
 
 ## In-game hint draft
 
-> 2:1 MUX from NANDs only: NOT→1, each AND→2, the OR→3. Inputs A,B,S.
+> Build a 2:1 multiplexer: Y equals A when S is 0 and B when S is 1, using only NAND gates (budget 8). Think of the usual NOT–AND–OR mux, then replace each gate with NAND equivalents — a tied NAND is NOT, and NAND+NAND can make AND or OR via De Morgan. First invent ¬S with a tied NAND on S.
 
 ## Authoring notes
 

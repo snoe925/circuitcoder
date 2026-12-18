@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Clock a second T flop from Q0's falling edge (wire Q0b — Qb rises exactly when Q0 falls). Two stages, ÷4.
+Ripple ÷4: first TFF divides CLK; clock the second from Q0's falling edge. Qb is inverted Q — when Q0 falls, Q0b rises, so wire Q0b into the second clock. Toggle HI to 1 for both T pins, then press Run.
 
 ## What it teaches
 

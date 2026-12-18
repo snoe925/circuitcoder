@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Odd parity over a 5-wire bus. Four XORs in a chain.
+Odd parity over a 5-wire bus A…E: P is 1 when an odd number of those wires are 1. XOR is exactly that counter mod 2. Chain four XORs left-to-right.
 
 ## Truth table
 
@@ -73,7 +73,7 @@ Codes and detectors: Gray code, parity, exactly-one, all-zero, and all-one detec
 
 ### 1. Read the target
 
-The briefing states the target: *Odd parity over a 5-wire bus. Four XORs in a chain.*
+The briefing states the target: *Odd parity over a 5-wire bus A…E: P is 1 when an odd number of those wires are 1. XOR is exactly that counter mod 2. Chain four XORs left-to-right.*
 
 ### 2. Plan the gate count
 
@@ -118,7 +118,7 @@ The reference uses 4 gates (XOR ×4), matching par 4. Any solution with at most 
 
 ## In-game hint draft
 
-> Odd parity over a 5-wire bus. Four XORs in a chain.
+> Odd parity over a 5-wire bus A…E: P is 1 when an odd number of those wires are 1. XOR is exactly that counter mod 2. Chain four XORs left-to-right.
 
 ## Authoring notes
 

@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Sum via 4-NAND XOR, carry via NAND+NOT. Outputs S,C.
+Build a half adder with only NAND gates (budget 6): sum S is A⊕B and carry C is A∧B. Tied-input NAND is NOT, and two NANDs make AND. Start with the 4-NAND XOR for S; the remaining two NANDs build the carry AND.
 
 ## Truth table
 
@@ -104,7 +104,7 @@ The reference uses 6 gates (NAND ×6), matching par 6. Any solution with at most
 
 ## In-game hint draft
 
-> Sum via 4-NAND XOR, carry via NAND+NOT. Outputs S,C.
+> Build a half adder with only NAND gates (budget 6): sum S is A⊕B and carry C is A∧B. Tied-input NAND is NOT, and two NANDs make AND. Start with the 4-NAND XOR for S; the remaining two NANDs build the carry AND.
 
 ## Authoring notes
 

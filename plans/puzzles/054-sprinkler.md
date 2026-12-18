@@ -19,7 +19,7 @@
 
 ## The challenge
 
-Water when (hot AND dry) OR manual: Y=(H∧D)∨O.
+Sprinklers Y water when it is hot (H) and dry (D), or when the manual switch O is on. Same shape as the greenhouse: AND the weather pair, then OR with the override. Wire H and D into an AND, OR that with O into Y. Reinforced: Y = (H ∧ D) ∨ O.
 
 ## Truth table
 
@@ -99,7 +99,7 @@ The reference uses 2 gates (AND ×1 · OR ×1), matching par 2. Any solution wit
 
 ## In-game hint draft
 
-> Water when (hot AND dry) OR manual: Y=(H∧D)∨O.
+> Sprinklers Y water when it is hot (H) and dry (D), or when the manual switch O is on. Same shape as the greenhouse: AND the weather pair, then OR with the override. Wire H and D into an AND, OR that with O into Y. Reinforced: Y = (H ∧ D) ∨ O.
 
 ## Authoring notes
 

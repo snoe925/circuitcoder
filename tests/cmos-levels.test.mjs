@@ -143,6 +143,14 @@ ref("c-sr", () => {
   nor(S.net, Q, Qb);
   return { net, inIds: [S.id, R.id], probeNets: [Q, Qb] };
 });
+ref("c-tube-meet", () => {
+  const { net, vdd, gnd } = base();
+  const [A] = mkInputs(net, ["A"]);
+  const Y = addNetNode(net, "Y");
+  addDevice(net, "TUBE", { grid: A.net, plate: vdd, cathode: Y });
+  addDevice(net, "RESISTOR", { a: Y, b: gnd });
+  return { net, inIds: [A.id], probeNets: [Y] };
+});
 ref("c-diode-or", () => {
   const { net, gnd } = base();
   const [A, B] = mkInputs(net, ["A", "B"]);
@@ -173,8 +181,8 @@ ref("c-tube-nor", () => {
 });
 
 describe("cmos catalogue", () => {
-  it("has 15 levels with sane tables and budgets", () => {
-    assert.equal(LEVELS_CMOS.length, 15);
+  it("has 16 levels with sane tables and budgets", () => {
+    assert.equal(LEVELS_CMOS.length, 16);
     for (const l of LEVELS_CMOS) {
       assert.ok(l.mode === "cmos" && l.chapter === "CMOS Lab");
       assert.ok(l.tests.length >= 1);
@@ -185,8 +193,16 @@ describe("cmos catalogue", () => {
     }
   });
 
+  it("tube chapter opens with teach graphics on Meet the Tube", () => {
+    const meet = LEVELS_CMOS.find((l) => l.id === "c-tube-meet");
+    assert.ok(meet);
+    assert.equal(meet.teach, "tube");
+    assert.equal(meet.teachOpen, true);
+    assert.ok(LEVELS_CMOS.filter((l) => l.tag === "Tubes").length >= 4);
+  });
+
   it("every CMOS level is solvable within budget at par", () => {
-    assert.equal(Object.keys(R).length, 15);
+    assert.equal(Object.keys(R).length, 16);
     for (const level of LEVELS_CMOS) {
       assert.ok(R[level.id], `missing reference for ${level.id}`);
       const { net, inIds, probeNets } = R[level.id]();

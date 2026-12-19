@@ -1,11 +1,11 @@
-# 15 · Tube NOR
+# 16 · Tube NOR
 
 > **CMOS Lab** · *Tubes* · **Par 5** · **DIODE ×2 · TUBE ×1 · RESISTOR ×2**
 
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 15 of 15 |
+| **Level** | 16 of 16 |
 | **ID** | `c-tube-nor` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Tubes |

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 11 of 15 |
+| **Level** | 11 of 16 |
 | **ID** | `c-tgate` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Switch |

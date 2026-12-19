@@ -15,6 +15,7 @@ import { LEVELS_CMOS } from "./cmos-levels.js";
 import { starsFor } from "./levels.js";
 import { renderPlayHints, resetPlayHints } from "./play-hints-ui.js";
 import { fitStage as fitStageTo } from "./stage-scale.js";
+import { tubeTeachHtml, isTubeTeachLevel } from "./tube-teach.js";
 
 export const CMOS_SIZE = {
   NMOS: { w: 84, h: 104 }, PMOS: { w: 84, h: 104 }, NPN: { w: 84, h: 104 },
@@ -637,6 +638,18 @@ export function createCmosUI(deps) {
     });
   }
 
+  function renderTubeTeach(lv) {
+    const slot = $("#tube-teach-slot");
+    if (!slot) return;
+    if (!lv || !isTubeTeachLevel(lv)) {
+      slot.hidden = true;
+      slot.innerHTML = "";
+      return;
+    }
+    slot.hidden = false;
+    slot.innerHTML = tubeTeachHtml({ open: Boolean(lv.teachOpen) });
+  }
+
   function renderSpec() {
     const isChallenge = !isPlayground();
     $("#spec-challenge").hidden = !isChallenge;
@@ -653,9 +666,11 @@ export function createCmosUI(deps) {
       const budget = Object.entries(lv.allowed).map(([t, n]) => `${t}×${n}`).join(" · ") || "rails only";
       const used = Object.values(S.devices).filter((d) => d.kind !== "IN" && d.kind !== "PROBE" && d.kind !== "VDD" && d.kind !== "GND").length;
       $("#level-budget").textContent = `Budget: ${budget} · Par: ${lv.par} parts · Parts used: ${used}`;
+      renderTubeTeach(lv);
       renderPlayHints(lv);
       renderCmosTable();
     } else {
+      renderTubeTeach(null);
       renderPlayHints(null);
       const ndev = Object.keys(S.devices).length, nseg = Object.keys(S.segs).length;
       $("#sandbox-info").textContent = `Devices: ${ndev} · Wires: ${nseg}${

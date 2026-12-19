@@ -1131,7 +1131,7 @@ function buildIndex() {
   lines.push("");
   lines.push("**Status legend:** ✅ reviewed (core campaign) · 🌱 seeded (data extracted; editorial pass pending).");
   lines.push("");
-  lines.push("**Scope:** all 148 challenges — 113 Gates campaign, 12 Clocked, 15 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.");
+  lines.push("**Scope:** all 149 challenges — 113 Gates campaign, 12 Clocked, 16 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.");
   lines.push("");
   lines.push("## Document conventions");
   lines.push("");
@@ -1388,6 +1388,12 @@ const MODE_CURATED = {
     hint: "Build two CMOS NORs: Q=¬(R∨Qb) and Qb=¬(S∨Q). Cross-couple Q and Qb.",
     build: "Two CMOS NORs; `NOR(R,Qb) → Q`, `NOR(S,Q) → Qb`.",
     mistakes: ["Building two independent inverters instead of cross-coupling.", "Asserting S and R together, which is the invalid state."],
+  },
+  "c-tube-meet": {
+    teaches: "A vacuum tube is a hollow-state switch: heater, cathode, grid, and plate. Grid high conducts plate↔cathode — the same digital role as an NMOS/NPN. The intro panel shows internals and a cutoff/conduction chart before the player wires a pass switch.",
+    hint: "Pass VDD through the TUBE to Y when grid A is 1; pull Y down to GND with a resistor so open-grid Y is 0.",
+    build: "`TUBE` between VDD and Y with grid from A; `RESISTOR(Y,GND)`.",
+    mistakes: ["Forgetting the pull-down (FLOAT when the grid is low).", "Expecting inversion — this level is a pass switch, not an inverter."],
   },
   "c-diode-or": {
     teaches: "Diode OR is the mirror of diode AND: anodes on the inputs, cathodes joined, and a pull-down defines the low when no diode conducts. It is the front half of Usagi Electric's 24V tube NOR.",

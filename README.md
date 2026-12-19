@@ -42,9 +42,10 @@ npm run serve   # then open http://localhost:8000
 ## Modes
 
 - **Gates:** 113 challenges (Core ramp + Pack 2).
-- **CMOS Lab:** 15 challenges (rails → transistors → CMOS gates → DTL →
-  transmission gate → SR latch → Usagi-style 24V tube OR/NOR). Transistors
-  and tubes are voltage-controlled switches: amber wires float, red means short.
+- **CMOS Lab:** 16 challenges (rails → transistors → CMOS gates → DTL →
+  transmission gate → SR latch → Meet the Tube → Usagi-style 24V OR/NOR).
+  Tube levels open an internals diagram + conduction chart. Transistors and
+  tubes are voltage-controlled switches: amber wires float, red means short.
 - **Op-Amp Lab:** 8 challenges (follower → comparator → amps → summer →
   Schmitt → difference → clipping) + Sandbox. Ideal op-amps (±11V
   rails, tolerance-checked), gradient wires, voltmeter probes, transfer
@@ -102,7 +103,7 @@ npm run test:all # both
   a wrong-circuit sanity check fails as expected.
 - `pack2.test.mjs`: same bar for all 100 Pack 2 levels (budgets, par, 3 stars).
 - `cmos.test.mjs` + `cmos-levels.test.mjs`: switch truths, CMOS NAND/NOR,
-  FLOAT/SHORT faults, diode AND/OR, tube NOR, stateful SR latch, and all 15 CMOS Lab
+  FLOAT/SHORT faults, diode AND/OR, tube NOR, stateful SR latch, and all 16 CMOS Lab
   references at par (bench UI still to come — see `plans/cmosplan.md`).
 - `gates.test.mjs`: every gate renders an SVG sized to its node box with
   leads reaching the pins, bubbles only on inverters, XOR pre-curve present.

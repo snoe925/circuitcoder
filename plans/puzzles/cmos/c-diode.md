@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 9 of 15 |
+| **Level** | 9 of 16 |
 | **ID** | `c-diode` |
 | **Chapter** | CMOS Lab |
 | **Tag** | History |

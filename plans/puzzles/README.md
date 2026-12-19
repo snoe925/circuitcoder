@@ -22,7 +22,7 @@ This is an authoring script only; it is not part of the game bundle. Regenerate 
 
 **Status legend:** ✅ reviewed (core campaign) · 🌱 seeded (data extracted; editorial pass pending).
 
-**Scope:** all 148 challenges — 113 Gates campaign, 12 Clocked, 15 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.
+**Scope:** all 149 challenges — 113 Gates campaign, 12 Clocked, 16 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.
 
 ## Document conventions
 
@@ -353,7 +353,7 @@ Discrete-tick sequential bench: flops, clocks, delays, counters, and traces. Eac
 | 11 | `k-johnson` | Johnson Counter | Ring | 4 | [clocked/k-johnson.md](clocked/k-johnson.md) |
 | 12 | `k-pwm` | PWM Generator | Capstone | 9 | [clocked/k-pwm.md](clocked/k-pwm.md) |
 
-## CMOS Lab (15)
+## CMOS Lab (16)
 
 Switch-level bench: NMOS/PMOS, NPN, TUBE, diodes, resistors, and rails. Each doc includes the test vectors and the FLOAT/SHORT pitfalls.
 
@@ -371,9 +371,10 @@ Switch-level bench: NMOS/PMOS, NPN, TUBE, diodes, resistors, and rails. Each doc
 | 10 | `c-dtl` | DTL NAND | History | 5 | [cmos/c-dtl.md](cmos/c-dtl.md) |
 | 11 | `c-tgate` | Transmission Gate | Switch | 4 | [cmos/c-tgate.md](cmos/c-tgate.md) |
 | 12 | `c-sr` | SR Latch | Memory | 8 | [cmos/c-sr.md](cmos/c-sr.md) |
-| 13 | `c-diode-or` | Diode OR | Tubes | 3 | [cmos/c-diode-or.md](cmos/c-diode-or.md) |
-| 14 | `c-tube` | Tube Inverter | Tubes | 2 | [cmos/c-tube.md](cmos/c-tube.md) |
-| 15 | `c-tube-nor` | Tube NOR | Tubes | 5 | [cmos/c-tube-nor.md](cmos/c-tube-nor.md) |
+| 13 | `c-tube-meet` | Meet the Tube | Tubes | 2 | [cmos/c-tube-meet.md](cmos/c-tube-meet.md) |
+| 14 | `c-diode-or` | Diode OR | Tubes | 3 | [cmos/c-diode-or.md](cmos/c-diode-or.md) |
+| 15 | `c-tube` | Tube Inverter | Tubes | 2 | [cmos/c-tube.md](cmos/c-tube.md) |
+| 16 | `c-tube-nor` | Tube NOR | Tubes | 5 | [cmos/c-tube-nor.md](cmos/c-tube-nor.md) |
 
 ## Op-Amp Lab (8)
 

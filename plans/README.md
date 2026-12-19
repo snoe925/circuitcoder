@@ -10,7 +10,7 @@ mirrors.
 |------|-----------|------:|
 | Gates | `src/levels.js` + `src/pack2.js` (+ `src/solutions.js` for pars) | 113 |
 | Clocked | `src/clocked-levels.js` | 12 |
-| CMOS Lab | `src/cmos-levels.js` | 15 |
+| CMOS Lab | `src/cmos-levels.js` | 16 |
 | Op-Amp Lab | `src/analog-levels.js` | 8 |
 
 Per-challenge authoring mirrors: [`puzzles/README.md`](puzzles/README.md)

@@ -2,7 +2,7 @@
 
 > **Historical plan (retired as a scope guide).** This was the original v1
 > sketch (~12 combinational challenges). The **shipped** game is four modes and
-> **148** challenges: 113 Gates (14 chapters) + 12 Clocked + 15 CMOS Lab + 8
+> **149** challenges: 113 Gates (14 chapters) + 12 Clocked + 16 CMOS Lab + 8
 > Op-Amp Lab. Do not use the body below for level counts, non-goals, or
 > deliverables.
 >

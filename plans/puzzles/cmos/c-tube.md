@@ -1,11 +1,11 @@
-# 14 · Tube Inverter
+# 15 · Tube Inverter
 
 > **CMOS Lab** · *Tubes* · **Par 2** · **TUBE ×1 · RESISTOR ×1**
 
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 14 of 15 |
+| **Level** | 15 of 16 |
 | **ID** | `c-tube` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Tubes |
@@ -17,7 +17,7 @@
 
 ## The challenge
 
-Tube inverter (Usagi Electric 24V style): TUBE conducts plate↔cathode when grid G is 1 — same digital role as an NPN, drawn as a hollow-state envelope. RESISTOR from VDD to Y (plate), cathode B to GND, input A on grid G. Grid high → plate dumps to GND → Y=0; grid low → pull-up holds Y=1. Missing the resistor floats amber; bare VDD–GND through the tube is SHORT.
+Tube inverter — flip the Meet the Tube pass switch into Usagi's +24V building block. RESISTOR from VDD to Y (plate), cathode B to GND, input A on grid G. Grid high → plate dumps to GND → Y=0; grid low → pull-up holds Y=1. Missing the resistor floats amber; bare VDD–GND through the tube is SHORT.
 
 ## What it teaches
 

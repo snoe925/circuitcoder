@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 12 of 15 |
+| **Level** | 12 of 16 |
 | **ID** | `c-sr` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Memory |
@@ -79,4 +79,4 @@ Two CMOS NORs; `NOR(R,Qb) → Q`, `NOR(S,Q) → Qb`.
 
 ## Related
 
-← [Transmission Gate](c-tgate.md) · [Diode OR](c-diode-or.md) →
+← [Transmission Gate](c-tgate.md) · [Meet the Tube](c-tube-meet.md) →

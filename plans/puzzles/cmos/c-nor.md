@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 7 of 15 |
+| **Level** | 7 of 16 |
 | **ID** | `c-nor` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Classic |

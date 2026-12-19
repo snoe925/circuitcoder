@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Mode** | CMOS Lab |
-| **Level** | 1 of 15 |
+| **Level** | 1 of 16 |
 | **ID** | `c-power` |
 | **Chapter** | CMOS Lab |
 | **Tag** | Rails |

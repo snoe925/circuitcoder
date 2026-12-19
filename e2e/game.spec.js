@@ -478,7 +478,7 @@ test("free play shows prev/next level buttons on each bench", async ({ page }) =
   await page.locator("#level-prev").click();
   await expect(page.locator("#level-nav-pos")).toHaveText("Level 1 of 113");
   await page.locator("#mode-cmos").click();
-  await expect(page.locator("#level-nav-pos")).toHaveText("Level 1 of 15");
+  await expect(page.locator("#level-nav-pos")).toHaveText("Level 1 of 16");
   await page.locator("#level-next").click();
   await expect(page.locator("#level-name")).toContainText("C2. ");
   await page.locator("#mode-sandbox").click();

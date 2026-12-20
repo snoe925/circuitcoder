@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Level** | 13 of 113 |
+| **Level** | 13 of 114 |
 | **ID** | `not-nor` |
 | **Chapter** | 3 · Universal NOR |
 | **Tag** | Tie the inputs |

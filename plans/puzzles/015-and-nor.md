@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Level** | 15 of 113 |
+| **Level** | 15 of 114 |
 | **ID** | `and-nor` |
 | **Chapter** | 3 · Universal NOR |
 | **Tag** | De Morgan II |

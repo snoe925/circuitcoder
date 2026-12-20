@@ -20,7 +20,7 @@ import { buildReductionSteps } from "./reduce.js";
 import { LEVELS_CLOCKED } from "./clocked-levels.js";
 import { simulateClocked, evaluateClocked } from "./clocked.js";
 import { defaultSave, loadSave, persistSave } from "./store.js";
-import { gateSVG, sevenSegSVG } from "./gates.js";
+import { gateSVG, sevenSegSVG, GATE_ART_HEIGHT } from "./gates.js";
 import { outputExprs } from "./synth.js";
 import { kmapString } from "./minimize.js";
 import { createCmosUI } from "./cmos-ui.js";
@@ -122,8 +122,9 @@ const PIN_GEOM = {
 };
 
 function nodeHeight(node) {
-  const k = GATE_DEFS[node.type].inputs;
   if (node.type === "INPUT" || node.type === "OUTPUT") return 52;
+  if (GATE_ART_HEIGHT[node.type]) return GATE_ART_HEIGHT[node.type];
+  const k = GATE_DEFS[node.type].inputs;
   return k >= 2 ? 68 : 52;
 }
 
@@ -320,7 +321,7 @@ function persistSandbox() {
 // Every buildable gate. In challenges INPUT/OUTPUT terminals are pre-placed,
 // so the palette offers gates only; disallowed ones show disabled instead of
 // vanishing (an almost-empty palette looks broken).
-const ALL_GATES = ["AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR", "HA"];
+const ALL_GATES = ["AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR", "HA", "FA"];
 const ALL_PARTS = ["INPUT", "OUTPUT", ...ALL_GATES, "PROBE"];
 const CLOCKED_PARTS = ["DFF", "TFF", "DLATCH", "DELAY", "CLOCK"];
 
@@ -397,7 +398,9 @@ function renderPalette() {
           ? "Drag or click to add a free PROBE — oversized LED watchpoint (fan-out is free, doesn't count against par)"
           : type === "HA"
             ? "Drag onto bench or click to add Half Adder chip (S = A⊕B, C = A∧B)"
-            : `Drag onto bench or click to add ${type}`;
+            : type === "FA"
+              ? "Drag onto bench or click to add Full Adder chip (S = A⊕B⊕Cin, Cout = majority)"
+              : `Drag onto bench or click to add ${type}`;
     btn.setAttribute("aria-label", `Add ${def.label ?? type}`);
     btn.addEventListener("pointerdown", (e) => {
       if (btn.disabled || (e.pointerType === "mouse" && e.button !== 0)) return;
@@ -1693,7 +1696,8 @@ function checkSolution() {
   const fails = results.filter((r) => !r.ok);
   if (passed) {
     const stars = starsFor(level, gates);
-    const firstHalfAdderSolve = level.id === "halfadder" && !(save.stars[level.id] > 0);
+    const firstChipSolve =
+      (level.id === "halfadder" || level.id === "fulladder") && !(save.stars[level.id] > 0);
     res.innerHTML = `<span class="pass">✓ Solved! ${"★".repeat(stars)}${"☆".repeat(3 - stars)} (${gates} gates, par ${level.par})</span>`;
     // persist progress (flat unlock: 1-by-1 for basics, +3 ahead from OR onward)
     const prev = save.stars[level.id] ?? 0;
@@ -1701,15 +1705,17 @@ function checkSolution() {
     save.unlocked = unlockedAfterSolve(state.levelIndex, save.unlocked, LEVELS.length);
     persistSave(save);
     renderLevels();
-    setStatus(
-      firstHalfAdderSolve
-        ? `Level solved with ${stars} stars. Half Adder chip (HA) unlocked for later puzzles!`
-        : `Level solved with ${stars} stars.`
-    );
-    if (firstHalfAdderSolve) {
+    const chipTip =
+      level.id === "halfadder" && firstChipSolve
+        ? { status: `Level solved with ${stars} stars. Half Adder chip (HA) unlocked for the 2-bit Adder!`, label: " · HA chip unlocked — use it on 2-bit Adder" }
+        : level.id === "fulladder" && firstChipSolve
+          ? { status: `Level solved with ${stars} stars. Full Adder chip (FA) unlocked for the 2-bit Adder!`, label: " · FA chip unlocked — use it on 2-bit Adder" }
+          : null;
+    setStatus(chipTip?.status ?? `Level solved with ${stars} stars.`);
+    if (chipTip) {
       const tip = document.createElement("span");
       tip.className = "pass";
-      tip.textContent = " · HA chip unlocked — use it on Full Adder";
+      tip.textContent = chipTip.label;
       res.appendChild(tip);
     }
     if (state.levelIndex + 1 < LEVELS.length) {

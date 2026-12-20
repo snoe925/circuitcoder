@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Level** | 11 of 113 |
+| **Level** | 11 of 114 |
 | **ID** | `nand` |
 | **Chapter** | 2 · Universal NAND |
 | **Tag** | Universal capstone |

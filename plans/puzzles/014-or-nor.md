@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Level** | 14 of 113 |
+| **Level** | 14 of 114 |
 | **ID** | `or-nor` |
 | **Chapter** | 3 · Universal NOR |
 | **Tag** | Double flip |

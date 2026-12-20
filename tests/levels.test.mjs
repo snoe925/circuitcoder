@@ -8,7 +8,7 @@ import {
   countGates,
 } from "../src/engine.js";
 import { LEVELS, LEVELS_CORE, starsFor, unlockedAfterSolve } from "../src/levels.js";
-import { buildParSolution, gateBreakdown, faFromHalfAdders } from "../src/solutions.js";
+import { buildParSolution, gateBreakdown } from "../src/solutions.js";
 
 function W(c, from, to, toPin = 0, fromPin = 0) {
   const r = addWire(c, from, to, toPin, fromPin);
@@ -16,9 +16,9 @@ function W(c, from, to, toPin = 0, fromPin = 0) {
 }
 
 describe("levels catalogue (Core campaign)", () => {
-  it("has 23 core levels in smooth pedagogical order with exhaustive tests", () => {
-    assert.equal(LEVELS_CORE.length, 23);
-    assert.equal(LEVELS.length, 113);
+  it("has 24 core levels in smooth pedagogical order with exhaustive tests", () => {
+    assert.equal(LEVELS_CORE.length, 24);
+    assert.equal(LEVELS.length, 114);
     // Early ramp: NOT -> AND -> OR -> Meet XOR -> XOR From Scratch -> Meet NAND -> Build NAND -> NOT/AND/OR from NAND -> XOR from NAND
     assert.deepEqual(
       LEVELS_CORE.slice(0, 11).map((l) => l.id),
@@ -67,12 +67,12 @@ describe("levels catalogue (Core campaign)", () => {
   });
 
   it("flat progression unlocks 1-by-1 for basics, then +3 ahead from OR onward", () => {
-    assert.equal(unlockedAfterSolve(0, 1, 113), 2); // solve NOT -> unlocks AND
-    assert.equal(unlockedAfterSolve(1, 2, 113), 3); // solve AND -> unlocks OR
-    assert.equal(unlockedAfterSolve(2, 3, 113), 6); // solve OR -> unlocks Meet XOR, XOR From Scratch, Meet NAND
-    assert.equal(unlockedAfterSolve(3, 6, 113), 7); // solve #4 -> unlocks up to #7
-    assert.equal(unlockedAfterSolve(0, 6, 113), 6); // re-solving earlier level never shrinks unlock
-    assert.equal(unlockedAfterSolve(112, 110, 113), 113); // clamps to totalLevels
+    assert.equal(unlockedAfterSolve(0, 1, 114), 2); // solve NOT -> unlocks AND
+    assert.equal(unlockedAfterSolve(1, 2, 114), 3); // solve AND -> unlocks OR
+    assert.equal(unlockedAfterSolve(2, 3, 114), 6); // solve OR -> unlocks Meet XOR, XOR From Scratch, Meet NAND
+    assert.equal(unlockedAfterSolve(3, 6, 114), 7); // solve #4 -> unlocks up to #7
+    assert.equal(unlockedAfterSolve(0, 6, 114), 6); // re-solving earlier level never shrinks unlock
+    assert.equal(unlockedAfterSolve(113, 110, 114), 114); // clamps to totalLevels
   });
 
   it("wrong circuits fail (sanity: AND level with OR gate)", () => {
@@ -86,21 +86,18 @@ describe("levels catalogue (Core campaign)", () => {
     assert.equal(passed, false);
   });
 
-  it("full adder can be built from two unlocked HA chips + OR", () => {
-    const level = LEVELS.find((l) => l.id === "fulladder");
-    assert.ok((level.allowed.HA ?? 0) >= 2, "fulladder budgets two HA chips");
-    const c = createCircuit();
-    const ins = level.inputs.map((name) => addNode(c, "INPUT", 0, 0, { name }).id);
-    const outs = level.outputs.map((name) => addNode(c, "OUTPUT", 0, 0, { name }).id);
-    const { s, co } = faFromHalfAdders(c, ins[0], ins[1], ins[2]);
-    W(c, s, outs[0], 0, 0); // HA2.S → S
-    W(c, co, outs[1], 0, 0);
-    const used = gateBreakdown(c);
-    assert.equal(used.HA, 2);
-    assert.equal(used.OR, 1);
-    assert.equal(countGates(c), 3);
-    const { passed, results } = evaluateLevel(c, level, ins, outs);
+  it("full adder is gates-only; 2-bit adder composes HA + FA chips", () => {
+    const fa = LEVELS.find((l) => l.id === "fulladder");
+    assert.equal(fa.allowed.HA, undefined);
+    assert.equal(fa.allowed.FA, undefined);
+    const add2 = LEVELS.find((l) => l.id === "add2");
+    assert.equal(add2.allowed.HA, 1);
+    assert.equal(add2.allowed.FA, 1);
+    const { circuit, inputIds, outputIds } = buildParSolution(add2);
+    assert.deepEqual(gateBreakdown(circuit), { HA: 1, FA: 1 });
+    assert.equal(countGates(circuit), 2);
+    const { passed, results } = evaluateLevel(circuit, add2, inputIds, outputIds);
     assert.equal(passed, true, JSON.stringify(results.filter((r) => !r.ok)));
-    assert.equal(starsFor(level, countGates(c)), 3);
+    assert.equal(starsFor(add2, 2), 3);
   });
 });

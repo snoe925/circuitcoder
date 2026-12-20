@@ -383,20 +383,41 @@ export const COPY_CORE = {
 
   fulladder: {
     briefing:
-      "Add three bits: A, B, and carry-in Cin. S is the sum bit A ⊕ B ⊕ Cin; Cout is 1 when at least two of the three inputs are 1. After solving Half Adder you can drop HA chips — two HAs plus one OR — or build the same idea from XOR/AND gates and reuse T = A ⊕ B.",
+      "Add three bits: A, B, and carry-in Cin. S is the sum bit A ⊕ B ⊕ Cin; Cout is 1 when at least two of the three inputs are 1. Compute T = A ⊕ B first, reuse T for S = T ⊕ Cin, and build Cout from the partial carries.",
     hints: [
       {
-        title: "Two half-adders chained",
-        body: "A full adder is two half adders plus an OR. Place HA₁ on A and B (S₁ and C₁). Feed S₁ and Cin into HA₂. Wire HA₂.S to S, and OR(C₁, HA₂.C) to Cout.",
-        formula: "2× HA + 1 OR",
+        title: "Reuse T = A ⊕ B",
+        body: "Let T = A ⊕ B. Then S = T ⊕ Cin. Carry pieces are (A ∧ B) and (T ∧ Cin); OR them for Cout.",
+        formula: "S = A ⊕ B ⊕ Cin",
       },
       {
-        title: "Reuse T = A ⊕ B",
-        body: "Without chips: let T = A ⊕ B. Then S = T ⊕ Cin. Carry pieces are (A ∧ B) and (T ∧ Cin); OR them for Cout.",
+        title: "Two half-adder stages in spirit",
+        body: "Conceptually this is two half adders plus an OR — but build it from XOR/AND/OR here. You will drop HA and FA chips together on the next puzzle.",
       },
       {
         title: "Build order",
-        body: "Chips: HA → HA → OR. Gates: XOR for T, XOR for S, two ANDs for the carry pieces, one OR into Cout. Par is 5 gates (or 3 parts with HA).",
+        body: "XOR for T, XOR for S, two ANDs for the carry pieces, one OR into Cout. Par is 5.",
+      },
+    ],
+  },
+
+  add2: {
+    briefing:
+      "Add two 2-bit unsigned numbers a1a0 + b1b0. Outputs s1 s0 are the sum (s1 MSB) and cout is carry out of the high bit. Use your unlocked chips: Half Adder on the low bits, Full Adder on the high bits with that carry. Inputs order: a1, a0, b1, b0.",
+    hints: [
+      {
+        title: "Ripple carry",
+        body: "Each bit stage makes a sum bit and a carry into the next higher bit. Bit 0 has no carry-in (half adder); bit 1 takes the previous carry (full adder).",
+        formula: "HA on LSB → FA on MSB",
+      },
+      {
+        title: "Half adder LSB",
+        body: "Drop HA on a0 and b0. Wire HA.S to s0 and HA.C into the FA carry-in.",
+        formula: "s0 = a0 ⊕ b0,  c1 = a0 ∧ b0",
+      },
+      {
+        title: "Full adder MSB",
+        body: "Drop FA on a1, b1, and c1. Wire FA.S to s1 and FA.Cout to cout. Par is 2 chips.",
       },
     ],
   },

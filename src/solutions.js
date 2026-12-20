@@ -23,6 +23,8 @@ export function terminalYs(count) {
 
 function nodeH(type) {
   if (type === "INPUT" || type === "OUTPUT") return 52;
+  if (type === "FA") return 84;
+  if (type === "HA") return 68;
   return GATE_DEFS[type].inputs >= 2 ? 68 : 52;
 }
 
@@ -267,6 +269,14 @@ const BUILDERS = {
   fulladder: (c, ins, outs) => {
     const r = faBlock(c, ins[0], ins[1], ins[2]);
     W(c, r.s, outs[0], 0); W(c, r.co, outs[1], 0);
+  },
+  add2: (c, [a1, a0, b1, b0], outs) => {
+    const ha = G(c, "HA"), fa = G(c, "FA");
+    W(c, a0, ha, 0); W(c, b0, ha, 1);
+    W(c, ha, outs[1], 0, 0); // s0 ← HA.S
+    W(c, a1, fa, 0); W(c, b1, fa, 1); W(c, ha, fa, 2, 1); // Cin ← HA.C
+    W(c, fa, outs[0], 0, 0); // s1 ← FA.S
+    W(c, fa, outs[2], 0, 1); // cout ← FA.Cout
   },
   mux: (c, ins, outs) => {
     const [A, B, S] = ins;

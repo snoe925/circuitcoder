@@ -55,13 +55,13 @@ npm run serve   # then open http://localhost:8000
   shift/latch → Johnson → PWM) + bench. Tick simulator with rising edges,
   timing-diagram traces, transport (run/play/scrub), click-to-cycle clocks.
 
-## Gates levels (113)
+## Gates levels (114)
 
 Core campaign (`src/levels.js`):
 1. **First Gates:** NOT → AND → OR → Meet XOR → XOR From Scratch
 2. **Universal NAND:** Meet NAND → Build a NAND Gate → NOT from NAND → AND from NAND → OR from NAND → XOR from NAND
 3. **Universal NOR:** Meet NOR → NOT from NOR → OR from NOR → AND from NOR → XOR from NOR
-4. **Building Blocks:** Meet XNOR → Equivalence → Half Adder → Full Adder → 2:1 MUX → Majority Vote → 2-bit Equality
+4. **Building Blocks:** Meet XNOR → Equivalence → Half Adder → Full Adder → 2-bit Adder → 2:1 MUX → Majority Vote → 2-bit Equality
 
 Pack 2 (`src/pack2.js`, 90 levels): Fluency → NAND/NOR Workshops → De Morgan &
 Parity → Everyday Logic stories → Routing → Arithmetic → Codes & Detectors →

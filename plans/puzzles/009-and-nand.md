@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Level** | 9 of 113 |
+| **Level** | 9 of 114 |
 | **ID** | `and-nand` |
 | **Chapter** | 2 · Universal NAND |
 | **Tag** | Double flip |

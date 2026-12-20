@@ -280,7 +280,7 @@ function extraColumns(level) {
   if (id === "comp1") {
     return [{ header: "Compare", value: (t) => (t.in[0] > t.in[1] ? "A>B" : t.in[0] === t.in[1] ? "A=B" : "A<B") }];
   }
-  if (["halfadder", "fulladder", "ha-nand", "ha-nor", "ha-noxor", "dbg-carry"].includes(id)) {
+  if (["halfadder", "fulladder", "add2", "ha-nand", "ha-nor", "ha-noxor", "dbg-carry"].includes(id)) {
     return [{ header: "Sum", value: (t) => t.in.reduce((s, v) => s + v, 0) }];
   }
   if (id === "halfsub") {
@@ -596,8 +596,22 @@ const CURATED = {
     notes: [
       "Par is 5: 2 XOR + 2 AND + 1 OR.",
       "The shared T signal is the key gate-count insight.",
+      "Build from gates here; the FA chip unlocks for the next level (2-bit Adder).",
     ],
     hint: "Compute T = A ⊕ B once. S = T ⊕ Cin; Cout = (A ∧ B) ∨ (T ∧ Cin). Reuse T.",
+  },
+  add2: {
+    teaches: "A 2-bit ripple-carry adder composes the blocks you earned: half adder on the LSB (no carry-in), full adder on the MSB with that carry. Outputs are a 2-bit sum plus cout.",
+    mistakes: [
+      "Putting the full adder on the low bits (bit 0 has no carry-in).",
+      "Forgetting to chain HA.C into FA.Cin.",
+      "Swapping s1 and s0 significance.",
+    ],
+    notes: [
+      "Par is 2 chips: HA×1 + FA×1.",
+      "Same pattern scales to wider adders (HA then a chain of FAs).",
+    ],
+    hint: "HA on a0,b0 → s0 and c1; FA on a1,b1,c1 → s1 and cout.",
   },
   mux: {
     teaches: "A 2:1 multiplexer selects one of two data inputs using a select bit: Y = (¬S ∧ A) ∨ (S ∧ B). It teaches select polarity and branch masking.",
@@ -677,7 +691,7 @@ const CHAPTER_NOTES = {
     ],
   },
   "4 · Building Blocks": {
-    teaches: "These are the standard combinational blocks: XNOR, half adder, full adder, multiplexer, majority, and equality. They reappear in arithmetic and routing challenges.",
+    teaches: "These are the standard combinational blocks: XNOR, half adder, full adder, 2-bit ripple adder, multiplexer, majority, and equality. They reappear in arithmetic and routing challenges.",
     mistakes: [
       "Swapping multi-output pins (sum/carry, GT/EQ/LT).",
       "Recomputing a shared intermediate instead of fanning it out.",
@@ -1131,7 +1145,7 @@ function buildIndex() {
   lines.push("");
   lines.push("**Status legend:** ✅ reviewed (core campaign) · 🌱 seeded (data extracted; editorial pass pending).");
   lines.push("");
-  lines.push("**Scope:** all 149 challenges — 113 Gates campaign, 12 Clocked, 16 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.");
+  lines.push("**Scope:** all 150 challenges — 114 Gates campaign, 12 Clocked, 16 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.");
   lines.push("");
   lines.push("## Document conventions");
   lines.push("");

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Level** | 18 of 113 |
+| **Level** | 18 of 114 |
 | **ID** | `xnor` |
 | **Chapter** | 4 · Building Blocks |
 | **Tag** | Both equal |
@@ -38,7 +38,7 @@ XNOR from AND/OR/NOT is the equality sum-of-products: (A ∧ B) ∨ (¬A ∧ ¬B
 
 ## Chapter context
 
-**4 · Building Blocks.** These are the standard combinational blocks: XNOR, half adder, full adder, multiplexer, majority, and equality. They reappear in arithmetic and routing challenges.
+**4 · Building Blocks.** These are the standard combinational blocks: XNOR, half adder, full adder, 2-bit ripple adder, multiplexer, majority, and equality. They reappear in arithmetic and routing challenges.
 
 - Emphasize fan-out: one gate output can feed many inputs for free.
 - Several levels have under-par factored forms; mention them after the straightforward solution.

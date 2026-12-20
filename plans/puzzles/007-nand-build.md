@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Level** | 7 of 113 |
+| **Level** | 7 of 114 |
 | **ID** | `nand-build` |
 | **Chapter** | 2 · Universal NAND |
 | **Tag** | See inside NAND |

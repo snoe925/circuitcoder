@@ -20,8 +20,10 @@ export const CMOS_KINDS = [
 // Budgeted parts (rails/IN/PROBE are free bench infrastructure).
 // NOTE: gameplay uses the honest 2-terminal RESISTOR (wire one end to a
 // rail yourself). PULLUP/PULLDOWN remain as engine-supported legacy ideals.
-// TUBE is a switch-level pentode/triode (Usagi Electric 24V style): grid
-// high conducts plate↔cathode — same digital role as NPN, drawn as a tube.
+// TUBE is a switch-level 6AU6 pentode (Usagi Electric 24V style).
+// The control grid is the only logic terminal: grid high conducts
+// plate↔cathode, same digital role as NPN. Screen and suppressor stay
+// at fixed bias inside the glass; the heater is lit by the bench.
 export const CMOS_PARTS = ["NMOS", "PMOS", "NPN", "TUBE", "DIODE", "RESISTOR"];
 
 export function createNet() {

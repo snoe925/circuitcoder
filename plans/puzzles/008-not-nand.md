@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Level** | 8 of 113 |
+| **Level** | 8 of 114 |
 | **ID** | `not-nand` |
 | **Chapter** | 2 · Universal NAND |
 | **Tag** | Tie the inputs |

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Level** | 10 of 113 |
+| **Level** | 10 of 114 |
 | **ID** | `or-nand` |
 | **Chapter** | 2 · Universal NAND |
 | **Tag** | De Morgan's trick |

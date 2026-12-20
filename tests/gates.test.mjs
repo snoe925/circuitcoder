@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { gateSVG, GATE_ART_HEIGHT, SEG_DIGITS, sevenSegSVG } from "../src/gates.js";
 
-const ALL = ["AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR", "HA"];
+const ALL = ["AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR", "HA", "FA"];
 
 describe("gateSVG", () => {
   it("renders an SVG sized to the node box for every gate", () => {
@@ -16,7 +16,7 @@ describe("gateSVG", () => {
   });
 
   it("output leads reach the right edge at mid-height", () => {
-    for (const t of ALL.filter((x) => x !== "HA")) {
+    for (const t of ALL.filter((x) => x !== "HA" && x !== "FA")) {
       const svg = gateSVG(t);
       const y = t === "NOT" ? 26 : 34;
       assert.ok(svg.includes(`H92`), `${t} lead reaches x=92`);
@@ -24,12 +24,18 @@ describe("gateSVG", () => {
     }
   });
 
-  it("HA chip has dual leads and S/C labels", () => {
-    const svg = gateSVG("HA");
-    assert.ok(svg.includes("H92"));
-    assert.match(svg, />HA</);
-    assert.match(svg, />S</);
-    assert.match(svg, />C</);
+  it("HA and FA chips have dual leads and labeled pins", () => {
+    const ha = gateSVG("HA");
+    assert.ok(ha.includes("H92"));
+    assert.match(ha, />HA</);
+    assert.match(ha, />S</);
+    assert.match(ha, />C</);
+    const fa = gateSVG("FA");
+    assert.ok(fa.includes("H92"));
+    assert.match(fa, />FA</);
+    assert.match(fa, />S</);
+    assert.match(fa, /Cout/);
+    assert.equal(GATE_ART_HEIGHT.FA, 84);
   });
 
   it("only inverting gates get a bubble circle", () => {

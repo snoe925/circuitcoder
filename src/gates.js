@@ -17,6 +17,7 @@ export const GATE_ART_HEIGHT = {
   XOR: 68,
   XNOR: 68,
   HA: 68,
+  FA: 84,
   CLOCK: 52,
   DFF: 68,
   TFF: 68,
@@ -110,6 +111,18 @@ function art(type) {
         `<text x="62" y="34" fill="${INK}" font-size="10">S</text>` +
         `<text x="62" y="52" fill="${LEAD}" font-size="9">C</text>` +
         `<path d="M76 23H92M76 45H92" stroke="${LEAD}" stroke-width="2" fill="none"/>`
+      );
+    case "FA":
+      return (
+        `<path d="M0 21H16M0 42H16M0 63H16" stroke="${LEAD}" stroke-width="2" fill="none"/>` +
+        `<rect x="16" y="8" width="60" height="68" fill="${BODY_FILL}" stroke="${INK}" stroke-width="2"/>` +
+        `<text x="46" y="24" fill="${INK}" font-size="11" text-anchor="middle">FA</text>` +
+        `<text x="22" y="38" fill="${LEAD}" font-size="9">A</text>` +
+        `<text x="22" y="52" fill="${LEAD}" font-size="9">B</text>` +
+        `<text x="20" y="68" fill="${LEAD}" font-size="8">Cin</text>` +
+        `<text x="62" y="40" fill="${INK}" font-size="10">S</text>` +
+        `<text x="56" y="62" fill="${LEAD}" font-size="8">Cout</text>` +
+        `<path d="M76 28H92M76 56H92" stroke="${LEAD}" stroke-width="2" fill="none"/>`
       );
     default:
       throw new Error(`No gate artwork for type: ${type}`);

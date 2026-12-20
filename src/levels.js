@@ -26,6 +26,11 @@ const specMaj = ([a, b, c]) => [(a + b + c >= 2 ? 1 : 0)];
 const specEq2 = ([a1, a0, b1, b0]) => [
   a1 === b1 && a0 === b0 ? 1 : 0,
 ];
+/** Two 2-bit unsigned numbers → 2-bit sum + carry out (ripple HA then FA). */
+const specAdd2 = ([a1, a0, b1, b0]) => {
+  const sum = ((a1 << 1) | a0) + ((b1 << 1) | b0);
+  return [(sum >> 1) & 1, sum & 1, (sum >> 2) & 1]; // s1, s0, cout
+};
 
 const CORE_CH = {
   first: "1 · First Gates",
@@ -427,22 +432,47 @@ export const LEVELS_CORE = [
     name: "Full Adder",
     tag: "Add with carry",
     briefing:
-      "Add three bits: A + B + Cin. S is the sum bit (A ⊕ B ⊕ Cin), and Cout is 1 when at least two of the three inputs are 1. Hint: drop two Half Adder chips (unlocked after that puzzle) plus one OR — or build it from gates and reuse T = A ⊕ B!",
-    allowed: { AND: 4, OR: 2, NOT: 2, XOR: 3, HA: 2 },
+      "Add three bits: A + B + Cin. S is the sum bit (A ⊕ B ⊕ Cin), and Cout is 1 when at least two of the three inputs are 1. Hint: compute T = A ⊕ B first and reuse it for both S and Cout!",
+    allowed: { AND: 4, OR: 2, NOT: 2, XOR: 3 },
     par: 5,
     inputs: ["A", "B", "Cin"],
     outputs: ["S", "Cout"],
     tests: buildTests(3, specFull),
     steps: [
       {
-        title: "Two half-adders share one OR for Cout",
-        body: "A full adder is two half adders plus an OR. If you solved Half Adder, drop two HA chips: first add A+B, then add that sum to Cin, and OR the two carries for Cout.",
-        formula: "2× HA + 1 OR  (or 2 XOR + 2 AND + 1 OR = 5 gates)",
-      },
-      {
         title: "Reuse T = A ⊕ B instead of computing Carry from scratch",
         body: "Building Cout as (A∧B)∨(A∧Cin)∨(B∧Cin) takes 5 gates on its own. Instead, reuse T = A ⊕ B from the sum path!",
-        formula: "T = A ⊕ B,  S = T ⊕ Cin,  Cout = (A ∧ B) ∨ (T ∧ Cin)",
+        formula: "T = A ⊕ B,  S = T ⊕ Cin",
+      },
+      {
+        title: "Two half-adders share one OR for Cout",
+        body: "A carry happens if A and B are both 1, OR if exactly one of them is 1 (T=1) and Cin is 1. (You will reuse this block as a chip on the next level.)",
+        formula: "Cout = (A ∧ B) ∨ (T ∧ Cin)  →  2 XOR + 2 AND + 1 OR = 5 gates",
+      },
+    ],
+  },
+  {
+    id: "add2",
+    chapter: CORE_CH.blocks,
+    name: "2-bit Adder",
+    tag: "Ripple carry",
+    briefing:
+      "Add two 2-bit unsigned numbers a1a0 + b1b0. Outputs s1 s0 are the sum bits (s1 MSB) and cout is carry out of the high bit. Ripple: drop your Half Adder chip on the low bits (no carry-in), then your Full Adder chip on the high bits with that carry. Inputs order: a1, a0, b1, b0.",
+    allowed: { HA: 1, FA: 1 },
+    par: 2,
+    inputs: ["a1", "a0", "b1", "b0"],
+    outputs: ["s1", "s0", "cout"],
+    tests: buildTests(4, specAdd2),
+    steps: [
+      {
+        title: "LSB is a half adder",
+        body: "Bit 0 has no carry-in. Place HA on a0 and b0: S → s0, C → the carry into bit 1.",
+        formula: "s0 = a0 ⊕ b0,  c1 = a0 ∧ b0",
+      },
+      {
+        title: "MSB is a full adder",
+        body: "Place FA on a1, b1, and c1 from the half adder. Wire FA.S → s1 and FA.Cout → cout.",
+        formula: "s1 / cout = FA(a1, b1, c1)",
       },
     ],
   },
@@ -539,7 +569,7 @@ export function unlockedAfterSolve(levelIndex, currentUnlocked, totalLevels = LE
   return Math.max(currentUnlocked, Math.min(totalLevels, levelIndex + step));
 }
 
-/** Full campaign: Core (23) + Pack 2 (90) = 113 levels. */
+/** Full campaign: Core (24) + Pack 2 (90) = 114 levels. */
 export const LEVELS = [...LEVELS_CORE, ...LEVELS_PACK2];
 applyPlayCopy(LEVELS);
 for (const id of ["or-aoi", "and-oai"]) {

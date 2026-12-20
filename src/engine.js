@@ -35,6 +35,16 @@ export const GATE_DEFS = {
     inLabels: ["A", "B"],
     outLabels: ["S", "C"],
   },
+  // Reusable full-adder IC (unlocked after solving the Full Adder level).
+  // Pins: A=0, B=1, Cin=2 → S=0, Cout=1.
+  FA: {
+    inputs: 3,
+    outputs: 2,
+    label: "Full Adder",
+    symbol: "FA",
+    inLabels: ["A", "B", "Cin"],
+    outLabels: ["S", "Cout"],
+  },
   // PROBE is a passive observer: one input, no output, never drives the
   // net it watches. Free measurement tool (no budget, no par cost).
   PROBE: { inputs: 1, outputs: 0, label: "PROBE", symbol: "●" },
@@ -52,6 +62,7 @@ export const GATE_TYPES = Object.keys(GATE_DEFS);
 /** Combinational chips unlocked by solving a named level (stars > 0). */
 export const CHIP_UNLOCK_LEVEL = {
   HA: "halfadder",
+  FA: "fulladder",
 };
 
 let uidCounter = 1;
@@ -193,6 +204,13 @@ export function computeGateOutputs(type, inputs) {
     const a = inputs[0] ? 1 : 0;
     const b = inputs[1] ? 1 : 0;
     return [a ^ b ? 1 : 0, a & b ? 1 : 0];
+  }
+  if (type === "FA") {
+    const a = inputs[0] ? 1 : 0;
+    const b = inputs[1] ? 1 : 0;
+    const cin = inputs[2] ? 1 : 0;
+    const t = a ^ b;
+    return [t ^ cin ? 1 : 0, ((a & b) | (t & cin)) ? 1 : 0];
   }
   return [computeGate(type, inputs)];
 }

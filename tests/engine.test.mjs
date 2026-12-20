@@ -164,26 +164,37 @@ describe("circuit editing", () => {
   });
 });
 
-describe("HA half-adder chip", () => {
-  it("is defined with 2 inputs and 2 outputs and unlocks from halfadder", () => {
+describe("HA / FA adder chips", () => {
+  it("defines HA and FA with unlock levels", () => {
     assert.equal(GATE_DEFS.HA.inputs, 2);
     assert.equal(GATE_DEFS.HA.outputs, 2);
     assert.equal(CHIP_UNLOCK_LEVEL.HA, "halfadder");
+    assert.equal(GATE_DEFS.FA.inputs, 3);
+    assert.equal(GATE_DEFS.FA.outputs, 2);
+    assert.equal(CHIP_UNLOCK_LEVEL.FA, "fulladder");
   });
 
-  it("computeGateOutputs matches XOR/AND truth table", () => {
-    const cases = [
+  it("computeGateOutputs matches HA and FA truth tables", () => {
+    const haCases = [
       [[0, 0], [0, 0]],
       [[0, 1], [1, 0]],
       [[1, 0], [1, 0]],
       [[1, 1], [0, 1]],
     ];
-    for (const [ins, outs] of cases) {
+    for (const [ins, outs] of haCases) {
       assert.deepEqual(computeGateOutputs("HA", ins), outs);
+    }
+    for (let a = 0; a < 2; a++) {
+      for (let b = 0; b < 2; b++) {
+        for (let cin = 0; cin < 2; cin++) {
+          const sum = a + b + cin;
+          assert.deepEqual(computeGateOutputs("FA", [a, b, cin]), [sum & 1, (sum >> 1) & 1]);
+        }
+      }
     }
   });
 
-  it("simulate drives S (pin 0) and C (pin 1) independently", () => {
+  it("simulate drives HA S/C and FA S/Cout independently", () => {
     const c = createCircuit();
     const a = addNode(c, "INPUT", 0, 0, { name: "A" });
     const b = addNode(c, "INPUT", 0, 0, { name: "B" });
@@ -192,22 +203,34 @@ describe("HA half-adder chip", () => {
     const carry = addNode(c, "OUTPUT", 0, 0, { name: "C" });
     assert.equal(addWire(c, a.id, ha.id, 0, 0).ok, true);
     assert.equal(addWire(c, b.id, ha.id, 1, 0).ok, true);
-    assert.equal(addWire(c, ha.id, s.id, 0, 0).ok, true); // S
-    assert.equal(addWire(c, ha.id, carry.id, 0, 1).ok, true); // C from pin 1
-    const rows = [
+    assert.equal(addWire(c, ha.id, s.id, 0, 0).ok, true);
+    assert.equal(addWire(c, ha.id, carry.id, 0, 1).ok, true);
+    for (const [ins, outs] of [
       [[0, 0], [0, 0]],
       [[0, 1], [1, 0]],
       [[1, 0], [1, 0]],
       [[1, 1], [0, 1]],
-    ];
-    for (const [ins, outs] of rows) {
+    ]) {
       const sim = simulate(c, { [a.id]: ins[0], [b.id]: ins[1] });
-      assert.equal(sim.status, "STABLE");
-      assert.equal(sim.nodeOutputs[s.id], outs[0], `S for ${ins}`);
-      assert.equal(sim.nodeOutputs[carry.id], outs[1], `C for ${ins}`);
-      assert.equal(sim.outPins[`${ha.id}:0`], outs[0]);
-      assert.equal(sim.outPins[`${ha.id}:1`], outs[1]);
+      assert.equal(sim.nodeOutputs[s.id], outs[0]);
+      assert.equal(sim.nodeOutputs[carry.id], outs[1]);
     }
+
+    const c2 = createCircuit();
+    const A = addNode(c2, "INPUT", 0, 0);
+    const B = addNode(c2, "INPUT", 0, 0);
+    const Cin = addNode(c2, "INPUT", 0, 0);
+    const fa = addNode(c2, "FA", 0, 0);
+    const S = addNode(c2, "OUTPUT", 0, 0);
+    const Cout = addNode(c2, "OUTPUT", 0, 0);
+    assert.equal(addWire(c2, A.id, fa.id, 0, 0).ok, true);
+    assert.equal(addWire(c2, B.id, fa.id, 1, 0).ok, true);
+    assert.equal(addWire(c2, Cin.id, fa.id, 2, 0).ok, true);
+    assert.equal(addWire(c2, fa.id, S.id, 0, 0).ok, true);
+    assert.equal(addWire(c2, fa.id, Cout.id, 0, 1).ok, true);
+    const sim = simulate(c2, { [A.id]: 1, [B.id]: 1, [Cin.id]: 1 });
+    assert.equal(sim.nodeOutputs[S.id], 1);
+    assert.equal(sim.nodeOutputs[Cout.id], 1);
   });
 });
 

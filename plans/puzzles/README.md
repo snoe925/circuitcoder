@@ -22,7 +22,7 @@ This is an authoring script only; it is not part of the game bundle. Regenerate 
 
 **Status legend:** ✅ reviewed (core campaign) · 🌱 seeded (data extracted; editorial pass pending).
 
-**Scope:** all 149 challenges — 113 Gates campaign, 12 Clocked, 16 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.
+**Scope:** all 150 challenges — 114 Gates campaign, 12 Clocked, 16 CMOS Lab, and 8 Op-Amp Lab. Gates docs include a full par netlist; the other benches document the expected waveform, truth table, or transfer table plus the intended build in prose.
 
 ## Document conventions
 
@@ -64,7 +64,7 @@ This is an authoring script only; it is not part of the game bundle. Regenerate 
 | 15 | AND from NOR | De Morgan II | 3 | [015-and-nor.md](015-and-nor.md) |
 | 16 | XOR from NOR | Universal II | 6 | [016-nor.md](016-nor.md) |
 
-### 4 · Building Blocks (7)
+### 4 · Building Blocks (8)
 
 | # | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|
@@ -72,149 +72,150 @@ This is an authoring script only; it is not part of the game bundle. Regenerate 
 | 18 | Equivalence | Both equal | 5 | [018-xnor.md](018-xnor.md) |
 | 19 | Half Adder | Add 1-bit | 2 | [019-halfadder.md](019-halfadder.md) |
 | 20 | Full Adder | Add with carry | 5 | [020-fulladder.md](020-fulladder.md) |
-| 21 | 2:1 MUX | Choose | 4 | [021-mux.md](021-mux.md) |
-| 22 | Majority Vote | 2 of 3 | 5 | [022-majority.md](022-majority.md) |
-| 23 | 2-bit Equality | Comparator | 5 | [023-compare.md](023-compare.md) |
+| 21 | 2-bit Adder | Ripple carry | 2 | [021-add2.md](021-add2.md) |
+| 22 | 2:1 MUX | Choose | 4 | [022-mux.md](022-mux.md) |
+| 23 | Majority Vote | 2 of 3 | 5 | [023-majority.md](023-majority.md) |
+| 24 | 2-bit Equality | Comparator | 5 | [024-compare.md](024-compare.md) |
 
 ### 5 · Fluency (8)
 
 | # | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|
-| 24 | AND ×3 | Chain | 2 | [024-and3.md](024-and3.md) |
-| 25 | OR ×3 | Chain | 2 | [025-or3.md](025-or3.md) |
-| 26 | AND ×4 | Tree | 3 | [026-and4.md](026-and4.md) |
-| 27 | OR ×4 | Tree | 3 | [027-or4.md](027-or4.md) |
-| 28 | AND ×5 | Tree | 4 | [028-and5.md](028-and5.md) |
-| 29 | OR ×5 | Tree | 4 | [029-or5.md](029-or5.md) |
-| 30 | IMPLY | If-then | 2 | [030-imply.md](030-imply.md) |
-| 31 | NIMPLY | But-not | 2 | [031-nimply.md](031-nimply.md) |
+| 25 | AND ×3 | Chain | 2 | [025-and3.md](025-and3.md) |
+| 26 | OR ×3 | Chain | 2 | [026-or3.md](026-or3.md) |
+| 27 | AND ×4 | Tree | 3 | [027-and4.md](027-and4.md) |
+| 28 | OR ×4 | Tree | 3 | [028-or4.md](028-or4.md) |
+| 29 | AND ×5 | Tree | 4 | [029-and5.md](029-and5.md) |
+| 30 | OR ×5 | Tree | 4 | [030-or5.md](030-or5.md) |
+| 31 | IMPLY | If-then | 2 | [031-imply.md](031-imply.md) |
+| 32 | NIMPLY | But-not | 2 | [032-nimply.md](032-nimply.md) |
 
 ### 6 · NAND Workshop (5)
 
 | # | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|
-| 32 | XNOR from NAND | Universal | 5 | [032-xnor-nand.md](032-xnor-nand.md) |
-| 33 | MUX from NAND | Universal | 8 | [033-mux-nand.md](033-mux-nand.md) |
-| 34 | DEMUX from NAND | Universal | 5 | [034-demux-nand.md](034-demux-nand.md) |
-| 35 | Half Adder from NAND | Universal | 6 | [035-ha-nand.md](035-ha-nand.md) |
-| 36 | AND×3 from NAND | Universal | 4 | [036-and3-nand.md](036-and3-nand.md) |
+| 33 | XNOR from NAND | Universal | 5 | [033-xnor-nand.md](033-xnor-nand.md) |
+| 34 | MUX from NAND | Universal | 8 | [034-mux-nand.md](034-mux-nand.md) |
+| 35 | DEMUX from NAND | Universal | 5 | [035-demux-nand.md](035-demux-nand.md) |
+| 36 | Half Adder from NAND | Universal | 6 | [036-ha-nand.md](036-ha-nand.md) |
+| 37 | AND×3 from NAND | Universal | 4 | [037-and3-nand.md](037-and3-nand.md) |
 
 ### 7 · NOR Workshop (4)
 
 | # | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|
-| 37 | XNOR from NOR | Universal II | 7 | [037-xnor-nor.md](037-xnor-nor.md) |
-| 38 | MUX from NOR | Universal II | 9 | [038-mux-nor.md](038-mux-nor.md) |
-| 39 | DEMUX from NOR | Universal II | 7 | [039-demux-nor.md](039-demux-nor.md) |
-| 40 | Half Adder from NOR | Universal II | 9 | [040-ha-nor.md](040-ha-nor.md) |
+| 38 | XNOR from NOR | Universal II | 7 | [038-xnor-nor.md](038-xnor-nor.md) |
+| 39 | MUX from NOR | Universal II | 9 | [039-mux-nor.md](039-mux-nor.md) |
+| 40 | DEMUX from NOR | Universal II | 7 | [040-demux-nor.md](040-demux-nor.md) |
+| 41 | Half Adder from NOR | Universal II | 9 | [041-ha-nor.md](041-ha-nor.md) |
 
 ### 8 · De Morgan & Parity (8)
 
 | # | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|
-| 41 | OR the De Morgan Way | Duality | 4 | [041-or-aoi.md](041-or-aoi.md) |
-| 42 | AND the De Morgan Way | Duality | 4 | [042-and-oai.md](042-and-oai.md) |
-| 43 | XNOR via XOR | Remix | 2 | [043-xnor-x.md](043-xnor-x.md) |
-| 44 | 3-way Parity | Chain | 2 | [044-xor3.md](044-xor3.md) |
-| 45 | Evenness of 3 | Chain | 3 | [045-xnor3.md](045-xnor3.md) |
-| 46 | Nibble Parity | Chain | 3 | [046-parity4.md](046-parity4.md) |
-| 47 | 5-bit Parity | Chain | 4 | [047-parity5.md](047-parity5.md) |
-| 48 | NAND ×5 | Tree | 5 | [048-nand5.md](048-nand5.md) |
+| 42 | OR the De Morgan Way | Duality | 4 | [042-or-aoi.md](042-or-aoi.md) |
+| 43 | AND the De Morgan Way | Duality | 4 | [043-and-oai.md](043-and-oai.md) |
+| 44 | XNOR via XOR | Remix | 2 | [044-xnor-x.md](044-xnor-x.md) |
+| 45 | 3-way Parity | Chain | 2 | [045-xor3.md](045-xor3.md) |
+| 46 | Evenness of 3 | Chain | 3 | [046-xnor3.md](046-xnor3.md) |
+| 47 | Nibble Parity | Chain | 3 | [047-parity4.md](047-parity4.md) |
+| 48 | 5-bit Parity | Chain | 4 | [048-parity5.md](048-parity5.md) |
+| 49 | NAND ×5 | Tree | 5 | [049-nand5.md](049-nand5.md) |
 
 ### 9 · Everyday Logic (15)
 
 | # | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|
-| 49 | Two-Key Launch | Story | 1 | [049-twokey.md](049-twokey.md) |
-| 50 | Porch Light | Story | 2 | [050-porch.md](050-porch.md) |
-| 51 | Greenhouse Fan | Story | 2 | [051-greenhouse.md](051-greenhouse.md) |
-| 52 | Crosswalk | Story | 2 | [052-crosswalk.md](052-crosswalk.md) |
-| 53 | Burglar Alarm | Story | 2 | [053-alarm.md](053-alarm.md) |
-| 54 | Sprinkler | Story | 2 | [054-sprinkler.md](054-sprinkler.md) |
-| 55 | Elevator Door | Story | 2 | [055-elevator.md](055-elevator.md) |
-| 56 | Museum Case | Story | 3 | [056-museum.md](056-museum.md) |
-| 57 | Sump Pump | Story | 3 | [057-sump.md](057-sump.md) |
-| 58 | Coop Door | Story | 3 | [058-coop.md](058-coop.md) |
-| 59 | Fridge Beep | Story | 2 | [059-fridge.md](059-fridge.md) |
-| 60 | Fire Panel | Story | 3 | [060-fire.md](060-fire.md) |
-| 61 | Safe Lock | Story | 4 | [061-safe.md](061-safe.md) |
-| 62 | Quiz Buzzer | Story | 4 | [062-buzz.md](062-buzz.md) |
-| 63 | Veto Vote | Story | 7 | [063-veto.md](063-veto.md) |
+| 50 | Two-Key Launch | Story | 1 | [050-twokey.md](050-twokey.md) |
+| 51 | Porch Light | Story | 2 | [051-porch.md](051-porch.md) |
+| 52 | Greenhouse Fan | Story | 2 | [052-greenhouse.md](052-greenhouse.md) |
+| 53 | Crosswalk | Story | 2 | [053-crosswalk.md](053-crosswalk.md) |
+| 54 | Burglar Alarm | Story | 2 | [054-alarm.md](054-alarm.md) |
+| 55 | Sprinkler | Story | 2 | [055-sprinkler.md](055-sprinkler.md) |
+| 56 | Elevator Door | Story | 2 | [056-elevator.md](056-elevator.md) |
+| 57 | Museum Case | Story | 3 | [057-museum.md](057-museum.md) |
+| 58 | Sump Pump | Story | 3 | [058-sump.md](058-sump.md) |
+| 59 | Coop Door | Story | 3 | [059-coop.md](059-coop.md) |
+| 60 | Fridge Beep | Story | 2 | [060-fridge.md](060-fridge.md) |
+| 61 | Fire Panel | Story | 3 | [061-fire.md](061-fire.md) |
+| 62 | Safe Lock | Story | 4 | [062-safe.md](062-safe.md) |
+| 63 | Quiz Buzzer | Story | 4 | [063-buzz.md](063-buzz.md) |
+| 64 | Veto Vote | Story | 7 | [064-veto.md](064-veto.md) |
 
 ### 10 · Routing (9)
 
 | # | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|
-| 64 | 1:2 DEMUX | Route | 3 | [064-demux12.md](064-demux12.md) |
-| 65 | 4-to-2 Encoder | Code | 2 | [065-enc42.md](065-enc42.md) |
-| 66 | Priority Encoder | Code | 4 | [066-prienc.md](066-prienc.md) |
-| 67 | 2-to-4 Decoder | Route | 6 | [067-dec24.md](067-dec24.md) |
-| 68 | 4:1 MUX | Route | 13 | [068-mux41.md](068-mux41.md) |
-| 69 | 2×2 Crossbar | Route | 7 | [069-crossbar.md](069-crossbar.md) |
-| 70 | AND-OR-Invert | Compound | 3 | [070-aoi.md](070-aoi.md) |
-| 71 | OR-AND-Invert | Compound | 3 | [071-oai.md](071-oai.md) |
-| 72 | Decoder with Enable | Route | 10 | [072-dec24en.md](072-dec24en.md) |
+| 65 | 1:2 DEMUX | Route | 3 | [065-demux12.md](065-demux12.md) |
+| 66 | 4-to-2 Encoder | Code | 2 | [066-enc42.md](066-enc42.md) |
+| 67 | Priority Encoder | Code | 4 | [067-prienc.md](067-prienc.md) |
+| 68 | 2-to-4 Decoder | Route | 6 | [068-dec24.md](068-dec24.md) |
+| 69 | 4:1 MUX | Route | 13 | [069-mux41.md](069-mux41.md) |
+| 70 | 2×2 Crossbar | Route | 7 | [070-crossbar.md](070-crossbar.md) |
+| 71 | AND-OR-Invert | Compound | 3 | [071-aoi.md](071-aoi.md) |
+| 72 | OR-AND-Invert | Compound | 3 | [072-oai.md](072-oai.md) |
+| 73 | Decoder with Enable | Route | 10 | [073-dec24en.md](073-dec24en.md) |
 
 ### 11 · Arithmetic (16)
 
 | # | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|
-| 73 | Greater Than (1-bit) | Compare | 2 | [073-gt1.md](073-gt1.md) |
-| 74 | Less Than (1-bit) | Compare | 2 | [074-lt1.md](074-lt1.md) |
-| 75 | Equal (1-bit, built) | Compare | 5 | [075-eq1b.md](075-eq1b.md) |
-| 76 | 1-bit Comparator | Compare | 5 | [076-comp1.md](076-comp1.md) |
-| 77 | Half Adder, No XOR | Add | 6 | [077-ha-noxor.md](077-ha-noxor.md) |
-| 78 | Half Subtractor | Subtract | 3 | [078-halfsub.md](078-halfsub.md) |
-| 79 | Full Subtractor | Subtract | 7 | [079-fullsub.md](079-fullsub.md) |
-| 80 | 2-bit Greater-Than | Compare | 8 | [080-gt2.md](080-gt2.md) |
-| 81 | 2-bit Less-Than | Compare | 8 | [081-lt2.md](081-lt2.md) |
-| 82 | 3-bit Equality | Compare | 8 | [082-eq3.md](082-eq3.md) |
-| 83 | Negate (2-bit) | Add | 1 | [083-neg2.md](083-neg2.md) |
-| 84 | Carry Lookahead Bit | Add | 4 | [084-cla1.md](084-cla1.md) |
-| 85 | Nibble Incrementer | Add | 6 | [085-inc4.md](085-inc4.md) |
-| 86 | 2-bit Subtractor | Subtract | 10 | [086-addsub2.md](086-addsub2.md) |
-| 87 | 2×2 Multiplier | Multiply | 8 | [087-mul2.md](087-mul2.md) |
-| 88 | 3-bit Adder (sampled) | Add | 12 | [088-add3s.md](088-add3s.md) |
+| 74 | Greater Than (1-bit) | Compare | 2 | [074-gt1.md](074-gt1.md) |
+| 75 | Less Than (1-bit) | Compare | 2 | [075-lt1.md](075-lt1.md) |
+| 76 | Equal (1-bit, built) | Compare | 5 | [076-eq1b.md](076-eq1b.md) |
+| 77 | 1-bit Comparator | Compare | 5 | [077-comp1.md](077-comp1.md) |
+| 78 | Half Adder, No XOR | Add | 6 | [078-ha-noxor.md](078-ha-noxor.md) |
+| 79 | Half Subtractor | Subtract | 3 | [079-halfsub.md](079-halfsub.md) |
+| 80 | Full Subtractor | Subtract | 7 | [080-fullsub.md](080-fullsub.md) |
+| 81 | 2-bit Greater-Than | Compare | 8 | [081-gt2.md](081-gt2.md) |
+| 82 | 2-bit Less-Than | Compare | 8 | [082-lt2.md](082-lt2.md) |
+| 83 | 3-bit Equality | Compare | 8 | [083-eq3.md](083-eq3.md) |
+| 84 | Negate (2-bit) | Add | 1 | [084-neg2.md](084-neg2.md) |
+| 85 | Carry Lookahead Bit | Add | 4 | [085-cla1.md](085-cla1.md) |
+| 86 | Nibble Incrementer | Add | 6 | [086-inc4.md](086-inc4.md) |
+| 87 | 2-bit Subtractor | Subtract | 10 | [087-addsub2.md](087-addsub2.md) |
+| 88 | 2×2 Multiplier | Multiply | 8 | [088-mul2.md](088-mul2.md) |
+| 89 | 3-bit Adder (sampled) | Add | 12 | [089-add3s.md](089-add3s.md) |
 
 ### 12 · Codes & Detectors (8)
 
 | # | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|
-| 89 | Gray Code (2-bit) | Code | 1 | [089-gray2.md](089-gray2.md) |
-| 90 | Gray Code (3-bit) | Code | 2 | [090-gray3.md](090-gray3.md) |
-| 91 | Evenness of 3 (XOR box) | Code | 3 | [091-even3.md](091-even3.md) |
-| 92 | XNOR Chain | Code | 3 | [092-xnor4chain.md](092-xnor4chain.md) |
-| 93 | Bus Parity | Code | 4 | [093-busparity.md](093-busparity.md) |
-| 94 | Exactly-One Detector | Detect | 9 | [094-onehot3.md](094-onehot3.md) |
-| 95 | All-Zero Detector | Detect | 4 | [095-zero4.md](095-zero4.md) |
-| 96 | All-One Detector | Detect | 3 | [096-allone4.md](096-allone4.md) |
+| 90 | Gray Code (2-bit) | Code | 1 | [090-gray2.md](090-gray2.md) |
+| 91 | Gray Code (3-bit) | Code | 2 | [091-gray3.md](091-gray3.md) |
+| 92 | Evenness of 3 (XOR box) | Code | 3 | [092-even3.md](092-even3.md) |
+| 93 | XNOR Chain | Code | 3 | [093-xnor4chain.md](093-xnor4chain.md) |
+| 94 | Bus Parity | Code | 4 | [094-busparity.md](094-busparity.md) |
+| 95 | Exactly-One Detector | Detect | 9 | [095-onehot3.md](095-onehot3.md) |
+| 96 | All-Zero Detector | Detect | 4 | [096-zero4.md](096-zero4.md) |
+| 97 | All-One Detector | Detect | 3 | [097-allone4.md](097-allone4.md) |
 
 ### 13 · Seven Segments (7)
 
 | # | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|
-| 97 | 7-seg A | Display | 7 | [097-seg-a.md](097-seg-a.md) |
-| 98 | 7-seg B | Display | 7 | [098-seg-b.md](098-seg-b.md) |
-| 99 | 7-seg C | Display | 3 | [099-seg-c.md](099-seg-c.md) |
-| 100 | 7-seg D | Display | 12 | [100-seg-d.md](100-seg-d.md) |
-| 101 | 7-seg E | Display | 5 | [101-seg-e.md](101-seg-e.md) |
-| 102 | 7-seg F | Display | 8 | [102-seg-f.md](102-seg-f.md) |
-| 103 | 7-seg G | Display | 9 | [103-seg-g.md](103-seg-g.md) |
+| 98 | 7-seg A | Display | 7 | [098-seg-a.md](098-seg-a.md) |
+| 99 | 7-seg B | Display | 7 | [099-seg-b.md](099-seg-b.md) |
+| 100 | 7-seg C | Display | 3 | [100-seg-c.md](100-seg-c.md) |
+| 101 | 7-seg D | Display | 12 | [101-seg-d.md](101-seg-d.md) |
+| 102 | 7-seg E | Display | 5 | [102-seg-e.md](102-seg-e.md) |
+| 103 | 7-seg F | Display | 8 | [103-seg-f.md](103-seg-f.md) |
+| 104 | 7-seg G | Display | 9 | [104-seg-g.md](104-seg-g.md) |
 
 ### 14 · Debug Ward (10)
 
 | # | Challenge | Tag | Par | Doc |
 |---|---|---|---|---|
-| 104 | Broken Inverter | Debug | 1 | [104-dbg-not.md](104-dbg-not.md) |
-| 105 | AND/OR Swap | Debug | 1 | [105-dbg-swap.md](105-dbg-swap.md) |
-| 106 | Missing Inverters | Debug | 5 | [106-dbg-notmiss.md](106-dbg-notmiss.md) |
-| 107 | Tied Inputs | Debug | 1 | [107-dbg-tied.md](107-dbg-tied.md) |
-| 108 | Swapped Sum/Carry | Debug | 2 | [108-dbg-carry.md](108-dbg-carry.md) |
-| 109 | NAND-XOR Fault | Debug | 4 | [109-dbg-nandx.md](109-dbg-nandx.md) |
-| 110 | Missing Term | Debug | 5 | [110-dbg-maj.md](110-dbg-maj.md) |
-| 111 | Inverted Select | Debug | 4 | [111-dbg-muxsel.md](111-dbg-muxsel.md) |
-| 112 | Decoder Typo | Debug | 6 | [112-dbg-dec.md](112-dbg-dec.md) |
-| 113 | Flipped Parity | Debug | 3 | [113-dbg-par.md](113-dbg-par.md) |
+| 105 | Broken Inverter | Debug | 1 | [105-dbg-not.md](105-dbg-not.md) |
+| 106 | AND/OR Swap | Debug | 1 | [106-dbg-swap.md](106-dbg-swap.md) |
+| 107 | Missing Inverters | Debug | 5 | [107-dbg-notmiss.md](107-dbg-notmiss.md) |
+| 108 | Tied Inputs | Debug | 1 | [108-dbg-tied.md](108-dbg-tied.md) |
+| 109 | Swapped Sum/Carry | Debug | 2 | [109-dbg-carry.md](109-dbg-carry.md) |
+| 110 | NAND-XOR Fault | Debug | 4 | [110-dbg-nandx.md](110-dbg-nandx.md) |
+| 111 | Missing Term | Debug | 5 | [111-dbg-maj.md](111-dbg-maj.md) |
+| 112 | Inverted Select | Debug | 4 | [112-dbg-muxsel.md](112-dbg-muxsel.md) |
+| 113 | Decoder Typo | Debug | 6 | [113-dbg-dec.md](113-dbg-dec.md) |
+| 114 | Flipped Parity | Debug | 3 | [114-dbg-par.md](114-dbg-par.md) |
 
 ## All Gates challenges (flat)
 
@@ -240,99 +241,100 @@ This is an authoring script only; it is not part of the game bundle. Regenerate 
 | 18 | `xnor` | [Equivalence](018-xnor.md) | 4 · Building Blocks | 5 |
 | 19 | `halfadder` | [Half Adder](019-halfadder.md) | 4 · Building Blocks | 2 |
 | 20 | `fulladder` | [Full Adder](020-fulladder.md) | 4 · Building Blocks | 5 |
-| 21 | `mux` | [2:1 MUX](021-mux.md) | 4 · Building Blocks | 4 |
-| 22 | `majority` | [Majority Vote](022-majority.md) | 4 · Building Blocks | 5 |
-| 23 | `compare` | [2-bit Equality](023-compare.md) | 4 · Building Blocks | 5 |
-| 24 | `and3` | [AND ×3](024-and3.md) | Fluency | 2 |
-| 25 | `or3` | [OR ×3](025-or3.md) | Fluency | 2 |
-| 26 | `and4` | [AND ×4](026-and4.md) | Fluency | 3 |
-| 27 | `or4` | [OR ×4](027-or4.md) | Fluency | 3 |
-| 28 | `and5` | [AND ×5](028-and5.md) | Fluency | 4 |
-| 29 | `or5` | [OR ×5](029-or5.md) | Fluency | 4 |
-| 30 | `imply` | [IMPLY](030-imply.md) | Fluency | 2 |
-| 31 | `nimply` | [NIMPLY](031-nimply.md) | Fluency | 2 |
-| 32 | `xnor-nand` | [XNOR from NAND](032-xnor-nand.md) | NAND Workshop | 5 |
-| 33 | `mux-nand` | [MUX from NAND](033-mux-nand.md) | NAND Workshop | 8 |
-| 34 | `demux-nand` | [DEMUX from NAND](034-demux-nand.md) | NAND Workshop | 5 |
-| 35 | `ha-nand` | [Half Adder from NAND](035-ha-nand.md) | NAND Workshop | 6 |
-| 36 | `and3-nand` | [AND×3 from NAND](036-and3-nand.md) | NAND Workshop | 4 |
-| 37 | `xnor-nor` | [XNOR from NOR](037-xnor-nor.md) | NOR Workshop | 7 |
-| 38 | `mux-nor` | [MUX from NOR](038-mux-nor.md) | NOR Workshop | 9 |
-| 39 | `demux-nor` | [DEMUX from NOR](039-demux-nor.md) | NOR Workshop | 7 |
-| 40 | `ha-nor` | [Half Adder from NOR](040-ha-nor.md) | NOR Workshop | 9 |
-| 41 | `or-aoi` | [OR the De Morgan Way](041-or-aoi.md) | De Morgan & Parity | 4 |
-| 42 | `and-oai` | [AND the De Morgan Way](042-and-oai.md) | De Morgan & Parity | 4 |
-| 43 | `xnor-x` | [XNOR via XOR](043-xnor-x.md) | De Morgan & Parity | 2 |
-| 44 | `xor3` | [3-way Parity](044-xor3.md) | De Morgan & Parity | 2 |
-| 45 | `xnor3` | [Evenness of 3](045-xnor3.md) | De Morgan & Parity | 3 |
-| 46 | `parity4` | [Nibble Parity](046-parity4.md) | De Morgan & Parity | 3 |
-| 47 | `parity5` | [5-bit Parity](047-parity5.md) | De Morgan & Parity | 4 |
-| 48 | `nand5` | [NAND ×5](048-nand5.md) | De Morgan & Parity | 5 |
-| 49 | `twokey` | [Two-Key Launch](049-twokey.md) | Everyday Logic | 1 |
-| 50 | `porch` | [Porch Light](050-porch.md) | Everyday Logic | 2 |
-| 51 | `greenhouse` | [Greenhouse Fan](051-greenhouse.md) | Everyday Logic | 2 |
-| 52 | `crosswalk` | [Crosswalk](052-crosswalk.md) | Everyday Logic | 2 |
-| 53 | `alarm` | [Burglar Alarm](053-alarm.md) | Everyday Logic | 2 |
-| 54 | `sprinkler` | [Sprinkler](054-sprinkler.md) | Everyday Logic | 2 |
-| 55 | `elevator` | [Elevator Door](055-elevator.md) | Everyday Logic | 2 |
-| 56 | `museum` | [Museum Case](056-museum.md) | Everyday Logic | 3 |
-| 57 | `sump` | [Sump Pump](057-sump.md) | Everyday Logic | 3 |
-| 58 | `coop` | [Coop Door](058-coop.md) | Everyday Logic | 3 |
-| 59 | `fridge` | [Fridge Beep](059-fridge.md) | Everyday Logic | 2 |
-| 60 | `fire` | [Fire Panel](060-fire.md) | Everyday Logic | 3 |
-| 61 | `safe` | [Safe Lock](061-safe.md) | Everyday Logic | 4 |
-| 62 | `buzz` | [Quiz Buzzer](062-buzz.md) | Everyday Logic | 4 |
-| 63 | `veto` | [Veto Vote](063-veto.md) | Everyday Logic | 7 |
-| 64 | `demux12` | [1:2 DEMUX](064-demux12.md) | Routing | 3 |
-| 65 | `enc42` | [4-to-2 Encoder](065-enc42.md) | Routing | 2 |
-| 66 | `prienc` | [Priority Encoder](066-prienc.md) | Routing | 4 |
-| 67 | `dec24` | [2-to-4 Decoder](067-dec24.md) | Routing | 6 |
-| 68 | `mux41` | [4:1 MUX](068-mux41.md) | Routing | 13 |
-| 69 | `crossbar` | [2×2 Crossbar](069-crossbar.md) | Routing | 7 |
-| 70 | `aoi` | [AND-OR-Invert](070-aoi.md) | Routing | 3 |
-| 71 | `oai` | [OR-AND-Invert](071-oai.md) | Routing | 3 |
-| 72 | `dec24en` | [Decoder with Enable](072-dec24en.md) | Routing | 10 |
-| 73 | `gt1` | [Greater Than (1-bit)](073-gt1.md) | Arithmetic | 2 |
-| 74 | `lt1` | [Less Than (1-bit)](074-lt1.md) | Arithmetic | 2 |
-| 75 | `eq1b` | [Equal (1-bit, built)](075-eq1b.md) | Arithmetic | 5 |
-| 76 | `comp1` | [1-bit Comparator](076-comp1.md) | Arithmetic | 5 |
-| 77 | `ha-noxor` | [Half Adder, No XOR](077-ha-noxor.md) | Arithmetic | 6 |
-| 78 | `halfsub` | [Half Subtractor](078-halfsub.md) | Arithmetic | 3 |
-| 79 | `fullsub` | [Full Subtractor](079-fullsub.md) | Arithmetic | 7 |
-| 80 | `gt2` | [2-bit Greater-Than](080-gt2.md) | Arithmetic | 8 |
-| 81 | `lt2` | [2-bit Less-Than](081-lt2.md) | Arithmetic | 8 |
-| 82 | `eq3` | [3-bit Equality](082-eq3.md) | Arithmetic | 8 |
-| 83 | `neg2` | [Negate (2-bit)](083-neg2.md) | Arithmetic | 1 |
-| 84 | `cla1` | [Carry Lookahead Bit](084-cla1.md) | Arithmetic | 4 |
-| 85 | `inc4` | [Nibble Incrementer](085-inc4.md) | Arithmetic | 6 |
-| 86 | `addsub2` | [2-bit Subtractor](086-addsub2.md) | Arithmetic | 10 |
-| 87 | `mul2` | [2×2 Multiplier](087-mul2.md) | Arithmetic | 8 |
-| 88 | `add3s` | [3-bit Adder (sampled)](088-add3s.md) | Arithmetic | 12 |
-| 89 | `gray2` | [Gray Code (2-bit)](089-gray2.md) | Codes & Detectors | 1 |
-| 90 | `gray3` | [Gray Code (3-bit)](090-gray3.md) | Codes & Detectors | 2 |
-| 91 | `even3` | [Evenness of 3 (XOR box)](091-even3.md) | Codes & Detectors | 3 |
-| 92 | `xnor4chain` | [XNOR Chain](092-xnor4chain.md) | Codes & Detectors | 3 |
-| 93 | `busparity` | [Bus Parity](093-busparity.md) | Codes & Detectors | 4 |
-| 94 | `onehot3` | [Exactly-One Detector](094-onehot3.md) | Codes & Detectors | 9 |
-| 95 | `zero4` | [All-Zero Detector](095-zero4.md) | Codes & Detectors | 4 |
-| 96 | `allone4` | [All-One Detector](096-allone4.md) | Codes & Detectors | 3 |
-| 97 | `seg-a` | [7-seg A](097-seg-a.md) | Seven Segments | 7 |
-| 98 | `seg-b` | [7-seg B](098-seg-b.md) | Seven Segments | 7 |
-| 99 | `seg-c` | [7-seg C](099-seg-c.md) | Seven Segments | 3 |
-| 100 | `seg-d` | [7-seg D](100-seg-d.md) | Seven Segments | 12 |
-| 101 | `seg-e` | [7-seg E](101-seg-e.md) | Seven Segments | 5 |
-| 102 | `seg-f` | [7-seg F](102-seg-f.md) | Seven Segments | 8 |
-| 103 | `seg-g` | [7-seg G](103-seg-g.md) | Seven Segments | 9 |
-| 104 | `dbg-not` | [Broken Inverter](104-dbg-not.md) | Debug Ward | 1 |
-| 105 | `dbg-swap` | [AND/OR Swap](105-dbg-swap.md) | Debug Ward | 1 |
-| 106 | `dbg-notmiss` | [Missing Inverters](106-dbg-notmiss.md) | Debug Ward | 5 |
-| 107 | `dbg-tied` | [Tied Inputs](107-dbg-tied.md) | Debug Ward | 1 |
-| 108 | `dbg-carry` | [Swapped Sum/Carry](108-dbg-carry.md) | Debug Ward | 2 |
-| 109 | `dbg-nandx` | [NAND-XOR Fault](109-dbg-nandx.md) | Debug Ward | 4 |
-| 110 | `dbg-maj` | [Missing Term](110-dbg-maj.md) | Debug Ward | 5 |
-| 111 | `dbg-muxsel` | [Inverted Select](111-dbg-muxsel.md) | Debug Ward | 4 |
-| 112 | `dbg-dec` | [Decoder Typo](112-dbg-dec.md) | Debug Ward | 6 |
-| 113 | `dbg-par` | [Flipped Parity](113-dbg-par.md) | Debug Ward | 3 |
+| 21 | `add2` | [2-bit Adder](021-add2.md) | 4 · Building Blocks | 2 |
+| 22 | `mux` | [2:1 MUX](022-mux.md) | 4 · Building Blocks | 4 |
+| 23 | `majority` | [Majority Vote](023-majority.md) | 4 · Building Blocks | 5 |
+| 24 | `compare` | [2-bit Equality](024-compare.md) | 4 · Building Blocks | 5 |
+| 25 | `and3` | [AND ×3](025-and3.md) | Fluency | 2 |
+| 26 | `or3` | [OR ×3](026-or3.md) | Fluency | 2 |
+| 27 | `and4` | [AND ×4](027-and4.md) | Fluency | 3 |
+| 28 | `or4` | [OR ×4](028-or4.md) | Fluency | 3 |
+| 29 | `and5` | [AND ×5](029-and5.md) | Fluency | 4 |
+| 30 | `or5` | [OR ×5](030-or5.md) | Fluency | 4 |
+| 31 | `imply` | [IMPLY](031-imply.md) | Fluency | 2 |
+| 32 | `nimply` | [NIMPLY](032-nimply.md) | Fluency | 2 |
+| 33 | `xnor-nand` | [XNOR from NAND](033-xnor-nand.md) | NAND Workshop | 5 |
+| 34 | `mux-nand` | [MUX from NAND](034-mux-nand.md) | NAND Workshop | 8 |
+| 35 | `demux-nand` | [DEMUX from NAND](035-demux-nand.md) | NAND Workshop | 5 |
+| 36 | `ha-nand` | [Half Adder from NAND](036-ha-nand.md) | NAND Workshop | 6 |
+| 37 | `and3-nand` | [AND×3 from NAND](037-and3-nand.md) | NAND Workshop | 4 |
+| 38 | `xnor-nor` | [XNOR from NOR](038-xnor-nor.md) | NOR Workshop | 7 |
+| 39 | `mux-nor` | [MUX from NOR](039-mux-nor.md) | NOR Workshop | 9 |
+| 40 | `demux-nor` | [DEMUX from NOR](040-demux-nor.md) | NOR Workshop | 7 |
+| 41 | `ha-nor` | [Half Adder from NOR](041-ha-nor.md) | NOR Workshop | 9 |
+| 42 | `or-aoi` | [OR the De Morgan Way](042-or-aoi.md) | De Morgan & Parity | 4 |
+| 43 | `and-oai` | [AND the De Morgan Way](043-and-oai.md) | De Morgan & Parity | 4 |
+| 44 | `xnor-x` | [XNOR via XOR](044-xnor-x.md) | De Morgan & Parity | 2 |
+| 45 | `xor3` | [3-way Parity](045-xor3.md) | De Morgan & Parity | 2 |
+| 46 | `xnor3` | [Evenness of 3](046-xnor3.md) | De Morgan & Parity | 3 |
+| 47 | `parity4` | [Nibble Parity](047-parity4.md) | De Morgan & Parity | 3 |
+| 48 | `parity5` | [5-bit Parity](048-parity5.md) | De Morgan & Parity | 4 |
+| 49 | `nand5` | [NAND ×5](049-nand5.md) | De Morgan & Parity | 5 |
+| 50 | `twokey` | [Two-Key Launch](050-twokey.md) | Everyday Logic | 1 |
+| 51 | `porch` | [Porch Light](051-porch.md) | Everyday Logic | 2 |
+| 52 | `greenhouse` | [Greenhouse Fan](052-greenhouse.md) | Everyday Logic | 2 |
+| 53 | `crosswalk` | [Crosswalk](053-crosswalk.md) | Everyday Logic | 2 |
+| 54 | `alarm` | [Burglar Alarm](054-alarm.md) | Everyday Logic | 2 |
+| 55 | `sprinkler` | [Sprinkler](055-sprinkler.md) | Everyday Logic | 2 |
+| 56 | `elevator` | [Elevator Door](056-elevator.md) | Everyday Logic | 2 |
+| 57 | `museum` | [Museum Case](057-museum.md) | Everyday Logic | 3 |
+| 58 | `sump` | [Sump Pump](058-sump.md) | Everyday Logic | 3 |
+| 59 | `coop` | [Coop Door](059-coop.md) | Everyday Logic | 3 |
+| 60 | `fridge` | [Fridge Beep](060-fridge.md) | Everyday Logic | 2 |
+| 61 | `fire` | [Fire Panel](061-fire.md) | Everyday Logic | 3 |
+| 62 | `safe` | [Safe Lock](062-safe.md) | Everyday Logic | 4 |
+| 63 | `buzz` | [Quiz Buzzer](063-buzz.md) | Everyday Logic | 4 |
+| 64 | `veto` | [Veto Vote](064-veto.md) | Everyday Logic | 7 |
+| 65 | `demux12` | [1:2 DEMUX](065-demux12.md) | Routing | 3 |
+| 66 | `enc42` | [4-to-2 Encoder](066-enc42.md) | Routing | 2 |
+| 67 | `prienc` | [Priority Encoder](067-prienc.md) | Routing | 4 |
+| 68 | `dec24` | [2-to-4 Decoder](068-dec24.md) | Routing | 6 |
+| 69 | `mux41` | [4:1 MUX](069-mux41.md) | Routing | 13 |
+| 70 | `crossbar` | [2×2 Crossbar](070-crossbar.md) | Routing | 7 |
+| 71 | `aoi` | [AND-OR-Invert](071-aoi.md) | Routing | 3 |
+| 72 | `oai` | [OR-AND-Invert](072-oai.md) | Routing | 3 |
+| 73 | `dec24en` | [Decoder with Enable](073-dec24en.md) | Routing | 10 |
+| 74 | `gt1` | [Greater Than (1-bit)](074-gt1.md) | Arithmetic | 2 |
+| 75 | `lt1` | [Less Than (1-bit)](075-lt1.md) | Arithmetic | 2 |
+| 76 | `eq1b` | [Equal (1-bit, built)](076-eq1b.md) | Arithmetic | 5 |
+| 77 | `comp1` | [1-bit Comparator](077-comp1.md) | Arithmetic | 5 |
+| 78 | `ha-noxor` | [Half Adder, No XOR](078-ha-noxor.md) | Arithmetic | 6 |
+| 79 | `halfsub` | [Half Subtractor](079-halfsub.md) | Arithmetic | 3 |
+| 80 | `fullsub` | [Full Subtractor](080-fullsub.md) | Arithmetic | 7 |
+| 81 | `gt2` | [2-bit Greater-Than](081-gt2.md) | Arithmetic | 8 |
+| 82 | `lt2` | [2-bit Less-Than](082-lt2.md) | Arithmetic | 8 |
+| 83 | `eq3` | [3-bit Equality](083-eq3.md) | Arithmetic | 8 |
+| 84 | `neg2` | [Negate (2-bit)](084-neg2.md) | Arithmetic | 1 |
+| 85 | `cla1` | [Carry Lookahead Bit](085-cla1.md) | Arithmetic | 4 |
+| 86 | `inc4` | [Nibble Incrementer](086-inc4.md) | Arithmetic | 6 |
+| 87 | `addsub2` | [2-bit Subtractor](087-addsub2.md) | Arithmetic | 10 |
+| 88 | `mul2` | [2×2 Multiplier](088-mul2.md) | Arithmetic | 8 |
+| 89 | `add3s` | [3-bit Adder (sampled)](089-add3s.md) | Arithmetic | 12 |
+| 90 | `gray2` | [Gray Code (2-bit)](090-gray2.md) | Codes & Detectors | 1 |
+| 91 | `gray3` | [Gray Code (3-bit)](091-gray3.md) | Codes & Detectors | 2 |
+| 92 | `even3` | [Evenness of 3 (XOR box)](092-even3.md) | Codes & Detectors | 3 |
+| 93 | `xnor4chain` | [XNOR Chain](093-xnor4chain.md) | Codes & Detectors | 3 |
+| 94 | `busparity` | [Bus Parity](094-busparity.md) | Codes & Detectors | 4 |
+| 95 | `onehot3` | [Exactly-One Detector](095-onehot3.md) | Codes & Detectors | 9 |
+| 96 | `zero4` | [All-Zero Detector](096-zero4.md) | Codes & Detectors | 4 |
+| 97 | `allone4` | [All-One Detector](097-allone4.md) | Codes & Detectors | 3 |
+| 98 | `seg-a` | [7-seg A](098-seg-a.md) | Seven Segments | 7 |
+| 99 | `seg-b` | [7-seg B](099-seg-b.md) | Seven Segments | 7 |
+| 100 | `seg-c` | [7-seg C](100-seg-c.md) | Seven Segments | 3 |
+| 101 | `seg-d` | [7-seg D](101-seg-d.md) | Seven Segments | 12 |
+| 102 | `seg-e` | [7-seg E](102-seg-e.md) | Seven Segments | 5 |
+| 103 | `seg-f` | [7-seg F](103-seg-f.md) | Seven Segments | 8 |
+| 104 | `seg-g` | [7-seg G](104-seg-g.md) | Seven Segments | 9 |
+| 105 | `dbg-not` | [Broken Inverter](105-dbg-not.md) | Debug Ward | 1 |
+| 106 | `dbg-swap` | [AND/OR Swap](106-dbg-swap.md) | Debug Ward | 1 |
+| 107 | `dbg-notmiss` | [Missing Inverters](107-dbg-notmiss.md) | Debug Ward | 5 |
+| 108 | `dbg-tied` | [Tied Inputs](108-dbg-tied.md) | Debug Ward | 1 |
+| 109 | `dbg-carry` | [Swapped Sum/Carry](109-dbg-carry.md) | Debug Ward | 2 |
+| 110 | `dbg-nandx` | [NAND-XOR Fault](110-dbg-nandx.md) | Debug Ward | 4 |
+| 111 | `dbg-maj` | [Missing Term](111-dbg-maj.md) | Debug Ward | 5 |
+| 112 | `dbg-muxsel` | [Inverted Select](112-dbg-muxsel.md) | Debug Ward | 4 |
+| 113 | `dbg-dec` | [Decoder Typo](113-dbg-dec.md) | Debug Ward | 6 |
+| 114 | `dbg-par` | [Flipped Parity](114-dbg-par.md) | Debug Ward | 3 |
 
 ## Clocked (12)
 

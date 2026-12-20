@@ -211,6 +211,22 @@ export function circuitExpr(circuit, nodeId, names = {}, path = new Set(), fromP
       }
       break;
     }
+    case "FA": {
+      const a = feed(0), b = feed(1), cin = feed(2);
+      const tText = `${paren(a.text, a.prec, PREC.xor)} ⊕ ${paren(b.text, b.prec, PREC.xor)}`;
+      if (fromPin === 1) {
+        // Cout = (A∧B) ∨ ((A⊕B)∧Cin)
+        const ab = `${paren(a.text, a.prec, PREC.and)} ∧ ${paren(b.text, b.prec, PREC.and)}`;
+        const tc = `(${tText}) ∧ ${paren(cin.text, cin.prec, PREC.and)}`;
+        out = { text: `(${ab}) ∨ (${tc})`, prec: PREC.or };
+      } else {
+        out = {
+          text: `(${tText}) ⊕ ${paren(cin.text, cin.prec, PREC.xor)}`,
+          prec: PREC.xor,
+        };
+      }
+      break;
+    }
     default: out = { text: "?", prec: PREC.atom };
   }
   path.delete(nodeId);

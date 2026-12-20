@@ -27,6 +27,16 @@ describe("tube teach graphics", () => {
     assert.match(tubeTeachHtml(), /Inside the tube/);
   });
 
+  it("explains the pentode and the bench-lit heater", () => {
+    const html = tubeTeachHtml();
+    assert.match(html, /pentode/);
+    assert.match(html, /control grid/);
+    assert.match(html, /screen/);
+    assert.match(html, /suppressor/);
+    assert.match(html, /bench keeps every heater lit/);
+    assert.match(tubeInternalsSvg(), /bench-lit/);
+  });
+
   it("isTubeTeachLevel keys off teach or Tubes tag", () => {
     assert.equal(isTubeTeachLevel({ teach: "tube" }), true);
     assert.equal(isTubeTeachLevel({ tag: "Tubes" }), true);

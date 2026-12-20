@@ -146,20 +146,28 @@ function mosArt(kind) {
     + `<path d="M${cx - 8} ${mid - 13}V${mid + 13}" stroke="#e8eefc" stroke-width="3"/>`
     + bubble + arrow + `</svg>`;
 }
-/** Classic triode envelope: plate (top), grid (left), cathode (bottom). */
+/**
+ * Glass bottle around a conventional indirectly-heated symbol:
+ * solid plate bar, dashed control grid, cathode with feet, glowing heater point.
+ * The heater is a glow, not a pin. Screen and suppressor stay inside the glass.
+ */
 function tubeArt() {
   const { w, h } = CMOS_SIZE.TUBE;
-  const cx = w / 2, mid = h / 2 + 6; // sit below the title so the envelope clears it
-  const r = 24;
+  const cx = w / 2;
+  const gy = h / 2; // dashed grid meets pin G
   return `<svg class="cdev-art" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">`
-    + `<circle cx="${cx}" cy="${mid}" r="${r}" fill="#16213c" stroke="#e8eefc" stroke-width="2"/>`
-    + `<path d="M0 ${mid}H${cx - r}" stroke="#8ea2c8" stroke-width="2"/>`
-    + `<path d="M${cx} 0V${mid - r}" stroke="#8ea2c8" stroke-width="2"/>`
-    + `<path d="M${cx} ${mid + r}V${h}" stroke="#8ea2c8" stroke-width="2"/>`
-    + `<path d="M${cx - 12} ${mid - 12}H${cx + 12}" stroke="#e8eefc" stroke-width="3"/>`
-    + `<path d="M${cx - 14} ${mid}H${cx + 8}" stroke="#e8eefc" stroke-width="2" stroke-dasharray="3 3"/>`
-    + `<path d="M${cx - 10} ${mid + 12}H${cx + 10}" stroke="#e8eefc" stroke-width="3"/>`
-    + `<path d="M${cx - 6} ${mid + 12}V${mid + 17}H${cx + 6}V${mid + 12}" fill="none" stroke="#8ea2c8" stroke-width="1.5"/>`
+    + `<path d="M20 54C20 38 28 30 42 28C56 30 64 38 64 54L64 74C64 86 54 92 42 92C30 92 20 86 20 74Z" fill="#0b1224" stroke="#d5deef" stroke-width="1.75"/>`
+    + `<path d="M28 42C26 54 26 68 29 80" fill="none" stroke="#9fb4d8" stroke-width="1.25" stroke-opacity="0.5"/>`
+    + `<ellipse cx="${cx}" cy="78" rx="13" ry="7" fill="#f59e0b" fill-opacity="0.14"/>`
+    + `<path d="M${cx} 0V42" stroke="#8ea2c8" stroke-width="2"/>`
+    + `<path d="M31 42H53" stroke="#e8eefc" stroke-width="3.5" stroke-linecap="round"/>`
+    + `<path d="M0 ${gy}H20" stroke="#8ea2c8" stroke-width="2"/>`
+    + `<path d="M27 ${gy}H57" stroke="#e8eefc" stroke-width="2" stroke-dasharray="3.2 2.6" stroke-linecap="round"/>`
+    + `<path d="M33 66H51" stroke="#e8eefc" stroke-width="3.5" stroke-linecap="round"/>`
+    + `<path d="M37 66V72M47 66V72" stroke="#e8eefc" stroke-width="2" stroke-linecap="round"/>`
+    + `<path d="M${cx} 66V${h}" stroke="#8ea2c8" stroke-width="2"/>`
+    + `<circle class="tube-heater-halo" cx="${cx}" cy="77" r="5.5" fill="#fbbf24"/>`
+    + `<circle cx="${cx}" cy="77" r="2.1" fill="#fffbeb"/>`
     + `</svg>`;
 }
 function diodeArt() {

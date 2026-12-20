@@ -108,7 +108,21 @@ body {
 .kind-VDD { border-color: #b91c1c; }
 .kind-GND { border-color: var(--muted); }
 .kind-TUBE { border-color: #94a3b8; }
-.cdev.kind-TUBE .node-title { position: relative; z-index: 1; }
+.cdev.kind-TUBE .cdev-art {
+  position: absolute; left: 0; top: 0; pointer-events: none;
+}
+.cdev.kind-TUBE .node-title {
+  position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
+  z-index: 2; background: #16213c; padding: 0 4px; line-height: 1.1;
+}
+.tube-heater-halo { animation: tube-glow 2.2s ease-in-out infinite; }
+@keyframes tube-glow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.85; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tube-heater-halo { animation: none; opacity: 0.45; }
+}
 .term-vdd { color: #f87171 !important; }
 .node-lamp.on-static { background: #064e3b; border-color: var(--on); color: #d1fae5; }
 /* Seven-segment live display (seg puzzle levels) */
@@ -142,9 +156,6 @@ body {
 .tube-teach-figs {
   display: grid; gap: 10px;
   grid-template-columns: 1fr;
-}
-@media (min-width: 900px) {
-  .tube-teach-figs { grid-template-columns: 1fr 1fr; }
 }
 .tube-teach-fig { margin: 0; }
 .tube-teach-fig figcaption {

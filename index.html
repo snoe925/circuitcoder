@@ -57,6 +57,7 @@
         </div>
         <button id="concept-hint-close" class="btn concept-hint-close" type="button" title="Hide this hint (it returns when you reopen the level)">Close hint ✕</button>
       </div>
+      <button type="button" class="btn primary" id="choose-challenge">Choose challenge</button>
       <div class="palette-head">
         <span id="palette-label">Parts</span>
         <span class="hint" id="palette-hint">INPUT/OUTPUT terminals are pre-placed on the left/right — wire them up.</span>
@@ -125,7 +126,10 @@
           </div>
           <details id="hint-details" class="hint-box" hidden>
             <summary>Hint: Karnaugh map</summary>
-            <p class="muted">Same info as the table above, regrouped — spot the rectangles to plan your gates.</p>
+            <p>Pick one output. Each square shows what that output should be for one combination of inputs. Look for neighboring 1s, not diagonal ones.</p>
+            <p><b>Try a pair:</b> Suppose two neighboring 1s represent ABC = 100 and 101. A stays 1 and B stays 0. Only C changes, so both cases are covered by <b>A AND (NOT B)</b>. You can leave C out of this pair.</p>
+            <p><b>Now try the whole map:</b> Cover every 1 with rectangles of 1, 2, 4, 8 or 16 cells. Keep 0s out. Opposite edges touch, and groups can overlap. Try large groups first: each time a group doubles, one more input drops out.</p>
+            <p>For each group, AND together the inputs that stay fixed, using NOT for those fixed at 0. OR the groups together so any one of them can switch the output on.</p>
             <pre id="kmap-pre"></pre>
           </details>
         </div>
@@ -138,6 +142,25 @@
     </aside>
   </main>
 
+  <style>
+    #choose-challenge { display: none; }
+    body:has(#freeplay:checked):has(#spec-challenge:not([hidden])):has(.phone-tabs) #choose-challenge { width: 100%; min-height: 44px; }
+    @media (max-width: 768px) {
+      body:has(#freeplay:checked):has(#spec-challenge:not([hidden])) #choose-challenge { display: block; }
+    }
+  </style>
+  <script>
+    document.getElementById('choose-challenge').addEventListener('click', () => {
+      const menu = document.getElementById('menu-btn');
+      if (menu.getAttribute('aria-expanded') === 'true') menu.click();
+      const levels = document.querySelector('.phone-tab[data-tab="levels"]');
+      if (levels.getClientRects().length) levels.click();
+      requestAnimationFrame(() => {
+        const target = levels.getClientRects().length ? levels : document.querySelector('.sidebar');
+        target.scrollIntoView({block: 'start'});
+      });
+    });
+  </script>
   <div id="help-modal" class="modal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-label="How to play">
       <h2>How to play</h2>
